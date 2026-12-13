@@ -1,0 +1,3559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Chủ Nhiệm Điện Tử – Lớp 12A07 | Trường THPT Số 1 Tư Nghĩa</title>
+<style>
+  :root {
+    --navy-dark: #08203e;
+    --navy: #0b2545;
+    --navy-mid: #13315c;
+    --gold: #f59e0b;
+    --gold-bright: #fbbf24;
+    --cream: #fdf5e6;
+    --mint: #e3f3f4;
+    --bg: #f0f4f8;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --crimson: #dc2626;
+    --teal: #0d9488;
+    --emerald: #059669;
+    --rose: #e11d48;
+    --indigo: #4338ca;
+    --card: #ffffff;
+    --border-hard: 2px solid #1e293b;
+    --shadow-hard: 4px 4px 0px #1e293b;
+    --shadow-hard-sm: 2px 2px 0px #1e293b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1. TOP NAVY HEADER */
+  .top-header {
+    background: linear-gradient(90deg, #081c36 0%, #0b2545 60%, #10325c 100%);
+    color: #fff;
+    padding: 12px 22px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 14px; }
+  .badge-12a7 {
+    min-width: 50px; height: 50px; padding: 0 6px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b);
+    color: var(--navy-dark); font-weight: 900; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fef08a; box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4); flex-shrink: 0;
+  }
+  .brand-sub {
+    display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--gold-bright);
+    letter-spacing: 0.5px; text-transform: uppercase;
+    background: rgba(255,255,255,0.08); padding: 2px 10px; border-radius: 999px;
+    border: 1px solid rgba(251, 191, 36, 0.35); margin-bottom: 3px;
+  }
+  .brand-title { font-size: 1.32rem; font-weight: 800; letter-spacing: 0.3px; line-height: 1.2; }
+
+  .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .gv-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1); padding: 5px 14px 5px 7px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .gv-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #fde047, #f59e0b); color: var(--navy-dark);
+    font-weight: 900; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gv-info small { display: block; font-size: 0.72rem; color: #cbd5e1; line-height: 1.1; }
+  .gv-info strong { font-size: 0.9rem; color: #fff; }
+
+  .pin-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #17375e; color: #fff;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.15s;
+  }
+  .pin-pill:hover { background: #1e4675; }
+  .pin-pill.unlocked-admin { background: #9f1239; border-color: #fda4af; }
+  .pin-pill.unlocked-bcs { background: #065f46; border-color: #34d399; }
+
+  /* 2. TWO-COLUMN HERO SECTION */
+  .hero-wrap {
+    max-width: 1380px; width: 100%; margin: 14px auto 0; padding: 0 18px;
+  }
+  .hero-section {
+    display: grid; grid-template-columns: 1fr 1.12fr; gap: 14px;
+  }
+  @media (max-width: 960px) { .hero-section { grid-template-columns: 1fr; } }
+
+  .hero-left {
+    background: linear-gradient(145deg, #071d38 0%, #08203e 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    border: 1.5px solid #1e3a5f; box-shadow: 0 6px 16px rgba(8, 32, 62, 0.14);
+  }
+  .slogan-headline {
+    font-size: 1.2rem; font-weight: 800; color: var(--gold-bright);
+    line-height: 1.45; letter-spacing: 0.25px;
+  }
+  .hero-left-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 0.86rem; color: #cbd5e1; padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .year-tag { color: var(--gold-bright); font-weight: 700; }
+
+  .hero-right {
+    background: #f8fafc; border-radius: 16px; padding: 18px 22px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    border: 1.5px solid #cbd5e1; border-top: 3px solid #14b8a6;
+    box-shadow: 0 4px 14px rgba(15, 41, 74, 0.05);
+  }
+  .quote-top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .quote-badge {
+    background: #ccfbf1; color: #0f766e;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700;
+  }
+  .quote-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+  .q-btn {
+    background: #fff; border: 1px solid #cbd5e1; color: var(--ink);
+    padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .q-btn:hover { background: #e2e8f0; }
+  .quote-body {
+    font-size: 1rem; font-style: italic; color: #1e293b; font-weight: 500; line-height: 1.5;
+  }
+  .hero-right-bottom {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-top: 8px; border-top: 1px dashed #cbd5e1;
+  }
+  .live-widgets {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+    background: #fff; padding: 5px 12px; border-radius: 10px; border: 1px solid #e2e8f0;
+  }
+  .widget-unit { display: flex; align-items: center; gap: 7px; }
+  .widget-icon { font-size: 1.25rem; }
+  .widget-main { font-weight: 800; font-size: 0.95rem; color: var(--navy); line-height: 1.15; }
+  .widget-sub { font-size: 0.76rem; color: var(--muted); }
+  .quote-author-txt { font-size: 0.88rem; font-weight: 700; color: #0f766e; }
+
+  /* 3. MAIN CONTAINER & PILL SEARCH BAR */
+  .main-container {
+    max-width: 1380px; width: 100%; margin: 18px auto 36px; padding: 0 18px; flex: 1;
+  }
+  .search-wrap { position: relative; margin-bottom: 20px; }
+  .search-pill {
+    width: 100%;
+    padding: 13px 22px 13px 48px;
+    border-radius: 999px;
+    border: var(--border-hard);
+    box-shadow: var(--shadow-hard);
+    font-size: 0.98rem;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-pill:focus { border-color: var(--teal); }
+  .search-icon {
+    position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    font-size: 1.15rem; color: var(--crimson); pointer-events: none;
+  }
+  .search-results-dropdown {
+    display: none; position: absolute; top: 56px; left: 0; right: 0;
+    background: #fff; border: var(--border-hard); box-shadow: var(--shadow-hard);
+    border-radius: 16px; padding: 10px; z-index: 90; max-height: 340px; overflow-y: auto;
+  }
+  .search-results-dropdown.open { display: block; }
+  .sr-item {
+    padding: 9px 12px; border-radius: 8px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .sr-item:hover { background: #f1f5f9; }
+
+  /* 4. 8 NEO-BRUTALISM CATEGORY CARDS (4x2 GRID GỌN NGẮN) */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 1000px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  @media (max-width: 960px) {
+    .cards-grid {
+      max-width: 540px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  .cat-card {
+    border: var(--border-hard);
+    box-shadow: var(--shadow-hard);
+    border-radius: 14px;
+    padding: 5px;
+    cursor: pointer;
+    transition: transform 0.14s, box-shadow 0.14s;
+    position: relative;
+    user-select: none;
+  }
+  .cat-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #1e293b; }
+  .cat-card.cream { background: var(--cream); }
+  .cat-card.mint { background: var(--mint); }
+  .cat-card.active-card { outline: 3px solid var(--crimson); }
+
+  .cat-card-inner {
+    border: 1.5px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+    height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  }
+  .cat-icon { font-size: 1.65rem; line-height: 1; margin-bottom: 1px; }
+  .cat-title { font-size: 1.2rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .cat-count { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  @media (max-width: 480px) {
+    .cat-card-inner { padding: 9px 6px; }
+    .cat-icon { font-size: 1.45rem; }
+    .cat-title { font-size: 1.04rem; }
+  }
+  .cat-lock {
+    position: absolute; top: 10px; right: 12px;
+    background: #fee2e2; color: var(--crimson);
+    font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+  }
+
+  /* VERTICAL DROPDOWN MENU DIRECTLY UNDER EACH OF THE 8 CARDS */
+  .cat-card-wrap {
+    position: relative;
+  }
+  .cat-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    min-width: 280px;
+    background: #fff;
+    border: var(--border-hard);
+    box-shadow: var(--shadow-hard);
+    border-radius: 16px;
+    padding: 14px 16px;
+    z-index: 80;
+    animation: fadeIn 0.15s ease-out;
+  }
+  .cat-dropdown.open { display: block; }
+  @media (max-width: 640px) {
+    .cat-card-wrap { position: static; }
+    .cat-dropdown {
+      left: 0;
+      right: 0;
+      top: auto;
+      margin-top: 8px;
+      min-width: 0;
+    }
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .cat-dropdown-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1.5px dashed #cbd5e1;
+  }
+  .cat-dropdown-title { font-size: 1rem; font-weight: 800; color: var(--crimson); }
+  .cat-dropdown-search {
+    width: 100%; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    font-size: 0.85rem; margin-bottom: 8px; background: #f8fafc;
+  }
+  .cat-dropdown-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sub-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: #f8fafc; border: 1.5px solid #e2e8f0;
+    padding: 9px 12px; border-radius: 10px;
+    font-size: 0.92rem; font-weight: 700; color: var(--ink);
+    cursor: pointer; text-align: left; transition: 0.14s;
+  }
+  .sub-btn:hover { background: var(--mint); border-color: var(--ink); transform: translateX(2px); }
+
+  /* WORKSPACE PANEL */
+  .workspace-panel {
+    display: none;
+    background: #fff;
+    border: var(--border-hard);
+    box-shadow: var(--shadow-hard);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+  }
+  .workspace-panel.open { display: block; }
+  .ws-topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid #e2e8f0;
+  }
+  .ws-title { font-size: 1.22rem; font-weight: 800; color: var(--navy); }
+
+  /* UI CONTROLS & TABLES */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: 9px; font-size: 0.9rem; font-weight: 700;
+    border: 1.5px solid transparent; cursor: pointer; transition: 0.14s; text-decoration: none;
+  }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-mid); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #0f766e; }
+  .btn-amber { background: var(--gold); color: var(--navy-dark); }
+  .btn-rose { background: var(--rose); color: #fff; }
+  .btn-indigo { background: var(--indigo); color: #fff; }
+  .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-hard { background: var(--cream); color: var(--ink); border: var(--border-hard); box-shadow: var(--shadow-hard-sm); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  input, select, textarea {
+    width: 100%; padding: 8px 11px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    font-size: 0.94rem; font-family: inherit; color: var(--ink); background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); }
+  label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+
+  .stat-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px;
+  }
+  .stat-box small { color: var(--muted); font-weight: 700; display: block; }
+  .stat-box strong { font-size: 1.6rem; color: var(--navy); display: block; margin: 2px 0; }
+
+  .alert-note {
+    padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.92rem;
+    background: #fef3c7; border-left: 4px solid #d97706; color: #92400e;
+  }
+  .alert-note.info { background: #ccfbf1; border-left-color: #0d9488; color: #115e59; }
+  .alert-note.danger { background: #ffe4e6; border-left-color: #e11d48; color: #9f1239; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { background: #f1f5f9; color: var(--navy); font-weight: 800; white-space: nowrap; }
+  tr:hover td { background: #f8fafc; }
+
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge-plus { background: #d1fae5; color: #059669; }
+  .badge-minus { background: #ffe4e6; color: #e11d48; }
+  .badge-gold { background: #fef3c7; color: #d97706; }
+  .badge-navy { background: #e0e7ff; color: #0b2545; }
+  .badge-teal { background: #ccfbf1; color: #0d9488; }
+
+  .chk-item { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer; padding: 3px 5px; border-radius: 5px; }
+  .chk-item:hover { background: #e2e8f0; }
+  .chk-item input { width: auto; }
+
+  /* Danh sách thả theo Tổ trong phần ghi nhận */
+  .merit-group-accordion {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .merit-group-accordion summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 12px;
+    background: #f1f5f9;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    user-select: none;
+  }
+  .merit-group-accordion summary::-webkit-details-marker { display: none; }
+  .merit-group-accordion[open] summary {
+    border-bottom: 1px dashed #cbd5e1;
+    background: #e0f2fe;
+  }
+  .merit-group-grid {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 6px;
+  }
+
+  /* Seating Chart */
+  .board-banner { background: #065f46; color: #fff; text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 12px; border: 3px solid #92400e; }
+  .teacher-desk { width: 220px; background: #fef3c7; border: 2px solid #d97706; color: #92400e; text-align: center; padding: 7px; border-radius: 8px; font-weight: 700; margin-bottom: 14px; }
+  .classroom-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .classroom-grid { grid-template-columns: repeat(2, 1fr); } }
+  .seat-col-title { text-align: center; font-weight: 700; color: var(--navy); background: #e2e8f0; padding: 5px; border-radius: 7px; margin-bottom: 8px; }
+  .desk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; background: #f1f5f9; padding: 6px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #cbd5e1; }
+  .seat-slot { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 7px 5px; text-align: center; cursor: pointer; min-height: 54px; display: flex; flex-direction: column; justify-content: center; }
+  .seat-slot.selected { border-color: #d97706; background: #fef3c7; }
+  .seat-slot.empty { background: #f8fafc; border-style: dashed; color: #94a3b8; }
+  .seat-name { font-size: 0.84rem; font-weight: 700; color: var(--navy); }
+  .seat-sub { font-size: 0.72rem; color: var(--muted); }
+
+  /* AI Chat Box */
+  .ai-chat-box {
+    border: 1.5px solid #cbd5e1; border-radius: 12px; background: #f8fafc;
+    padding: 14px; margin-top: 10px;
+  }
+  .ai-messages {
+    max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;
+  }
+  .ai-msg {
+    padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; line-height: 1.55; max-width: 94%;
+  }
+  .ai-msg.bot { background: #fff; border: 1px solid #cbd5e1; align-self: flex-start; }
+  .ai-msg.user { background: var(--navy); color: #fff; align-self: flex-end; }
+
+  /* Modal & Footer */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; border: var(--border-hard); box-shadow: var(--shadow-hard);
+    border-radius: 16px; max-width: 640px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto;
+  }
+
+  .app-footer {
+    text-align: center; padding: 14px 18px; font-size: 0.86rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;
+  }
+  .status-pill {
+    background: #d1fae5; color: #065f46; font-weight: 700; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem;
+  }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
+    padding: 11px 16px; border-radius: 10px; font-weight: 700; z-index: 1200; display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .code-block {
+    background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px;
+    font-family: Consolas, monospace; font-size: 0.8rem; overflow-x: auto; white-space: pre; margin-top: 8px;
+  }
+
+  /* Top 3 Vinh danh & Cảnh báo Cần cố gắng */
+  .top3-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .top3-item {
+    background: #ffffff;
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 3px 3px 0px #b45309;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .top3-item.rank-1 {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-color: #d97706;
+  }
+  .top3-warn-item {
+    background: #ffffff;
+    border: 2px solid #e11d48;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 3px 3px 0px #9f1239;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .top3-name-lg {
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.25;
+    margin: 3px 0;
+    letter-spacing: 0.2px;
+  }
+  .top3-warn-item .top3-name-lg { color: #9f1239; }
+  .top3-details {
+    margin-top: 8px;
+    border-top: 1px dashed rgba(15, 23, 42, 0.2);
+    padding-top: 6px;
+  }
+  .top3-details summary {
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--navy);
+    user-select: none;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #cbd5e1;
+  }
+  .top3-warn-item .top3-details summary { color: #9f1239; border-color: #fda4af; }
+  .top3-details[open] summary { margin-bottom: 6px; }
+  .top3-detail-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .top3-warn-item .top3-detail-list { color: #881337; }
+  .warn-alert-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffe4e6;
+    color: #be123c;
+    border: 1.5px solid #fb7185;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .honor-medal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1.5px solid #f59e0b;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  #fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1500;
+    display: none;
+  }
+
+  .new-year-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 2px solid #d97706;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .readonly-hidden { display: none !important; }
+
+  @media print {
+    .top-header, .hero-wrap, .search-wrap, .cards-grid, .cat-dropdown, .no-print, .app-footer, #fireworksCanvas { display: none !important; }
+    .workspace-panel { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. THANH ĐẦU TRANG XANH NAVY ĐẬM -->
+<header class="top-header">
+  <div class="header-inner">
+    <div class="brand-left">
+      <div class="badge-12a7" id="headerBadgeShort">12A7</div>
+      <div>
+        <div class="brand-sub" id="headerBrandSub">TRƯỜNG THPT SỐ 1 TƯ NGHĨA • QUẢNG NGÃI • NĂM HỌC 2026 – 2027</div>
+        <div class="brand-title" id="headerBrandTitle">SỔ CHỦ NHIỆM ĐIỆN TỬ – LỚP 12A07</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="gv-chip">
+        <div class="gv-avatar">GV</div>
+        <div class="gv-info">
+          <small>Giáo viên chủ nhiệm</small>
+          <strong>Cô Lê Thị Bích Huyền</strong>
+        </div>
+      </div>
+      <button class="pin-pill" id="pinStatusBtn" onclick="openPinOrLockModal()">
+        <span id="pinIcon">🔒</span>
+        <span id="pinRoleText">Học sinh 12A07 (Chỉ xem)</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 2. KHỐI HERO 2 CỘT -->
+<div class="hero-wrap">
+  <section class="hero-section">
+    <div class="hero-left">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div class="slogan-headline" id="sloganTextDisplay">“12A07 – ĐOÀN KẾT VỮNG BƯỚC, BẢN LĨNH TIÊN PHONG, CHINH PHỤC ƯỚC MƠ 2027!”</div>
+        <button class="q-btn admin-only readonly-hidden" style="background:var(--gold-bright); border-color:var(--gold); color:var(--navy-dark);" onclick="openSloganModal()">✏️ Sửa</button>
+      </div>
+      <div class="hero-left-meta">
+        <span id="heroMemberCountText">Tập thể 43 thành viên • Kỷ luật – Tự giác – Sáng tạo</span>
+        <span class="year-tag" id="heroCohortTag">★ Niên khóa 2024–2027</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="quote-top-bar">
+        <span class="quote-badge" id="quoteCounterBadge">✨ Góc Châm Ngôn Tuổi 18 (1/15)</span>
+        <div class="quote-controls">
+          <button class="q-btn" id="btnPauseQuote" onclick="toggleQuotePause()">⏸ Tạm dừng</button>
+          <button class="q-btn" onclick="nextQuote()">Câu tiếp ›</button>
+          <button class="q-btn editor-only readonly-hidden" onclick="openAddQuoteModal()">+ Thêm</button>
+        </div>
+      </div>
+      <div class="quote-body" id="quoteContentDisplay">“Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ một phần lớn ở công học tập của các em.”</div>
+      <div class="hero-right-bottom">
+        <div class="live-widgets">
+          <div class="widget-unit">
+            <span class="widget-icon">🕒</span>
+            <div>
+              <div class="widget-main" id="liveClockTime">08:45:00</div>
+              <div class="widget-sub" id="liveClockDate">Chủ Nhật, 13/12/2026</div>
+            </div>
+          </div>
+          <div class="widget-unit">
+            <span class="widget-icon">⛅</span>
+            <div>
+              <div class="widget-main">29°C</div>
+              <div class="widget-sub">Ít mây • Q.Ngãi</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-author-txt" id="quoteAuthorDisplay">— Chủ tịch Hồ Chí Minh</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 3. KHÔNG GIAN CHÍNH -->
+<main class="main-container">
+  <!-- Thanh tìm kiếm nhanh không dấu -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-pill" id="smartSearchInput"
+           placeholder="Tìm chức năng hoặc tên học sinh... gõ không dấu cũng được (VD: ho so, diem danh, vi pham, quy lop, lop moi, so do)"
+           oninput="handleSmartSearch(this.value)" onfocus="handleSmartSearch(this.value)">
+    <div class="search-results-dropdown" id="searchDropdown"></div>
+  </div>
+
+  <!-- Lưới 8 Thẻ Danh Mục Lớn (4x2 Neo-Brutalism) kèm Danh sách thả dọc -->
+  <div class="cards-grid" id="categoryCardsGrid"></div>
+
+  <!-- Khu vực làm việc chi tiết -->
+  <div class="workspace-panel" id="workspacePanel">
+    <div class="ws-topbar">
+      <div class="ws-title" id="workspaceTitle">Chi tiết chức năng</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
+        <button class="btn btn-sm btn-teal" onclick="pullFromSheets(false)">🔄 Đồng bộ Sheets</button>
+        <button class="btn btn-sm btn-hard" onclick="closeWorkspace()">← Quay lại 8 danh mục</button>
+      </div>
+    </div>
+    <div id="workspaceContent"></div>
+  </div>
+</main>
+
+<!-- 4. CHÂN TRANG -->
+<footer class="app-footer">
+  <span id="footerClassText">Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Điện Tử Lớp 12A07 (v4.1)</span>
+  <span class="status-pill" id="footerSyncPill">📱 Sẵn sàng sử dụng • Đồng bộ 2 chiều Google Sheets</span>
+</footer>
+
+<!-- MODAL XÁC THỰC PIN -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal-box" style="max-width:485px;">
+    <h3 style="color:var(--navy); margin-bottom:8px;">🔐 Xác Thực Phân Quyền Sổ Chủ Nhiệm</h3>
+    <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
+      • <b>GVCN Cô Lê Thị Bích Huyền:</b> <code>202607</code> (Toàn quyền tất cả 8 mục & Lớp mới)<br>
+      • <b>Lớp trưởng (Nguyễn Thanh Duyên Hậu):</b> <code>120700</code> (Xem & chấm điểm toàn lớp)<br>
+      • <b>Lớp phó học tập (Nguyễn Khánh Bình):</b> <code>120706</code> (Xem & chấm điểm toàn lớp)<br>
+      • <b>Tổ trưởng Tổ 1–4:</b> <code>120701</code>, <code>120702</code>, <code>120703</code>, <code>120704</code><br>
+      • <b>Thủ quỹ lớp (Phạm Xuân Phương):</b> <code>120705</code> (Quản lý Quỹ lớp)
+    </p>
+    <input type="password" id="pinInput" placeholder="Nhập mã PIN 6 chữ số..." onkeydown="if(event.key==='Enter') submitPin()">
+    <p id="pinErrText" style="color:var(--rose); font-size:0.86rem; margin-top:6px; display:none;">Mã PIN không chính xác!</p>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeModal('pinModal')">Đóng</button>
+      <button class="btn btn-navy" onclick="submitPin()">Mở khóa</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL KHÓA LẠI -->
+<div class="modal-backdrop" id="lockConfirmModal">
+  <div class="modal-box" style="max-width:420px;">
+    <h3 style="color:var(--navy); margin-bottom:8px;">Khóa Quyền Ghi Chép?</h3>
+    <p id="lockConfirmDesc" style="font-size:0.92rem; color:var(--muted); margin-bottom:14px;"></p>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-outline" onclick="closeModal('lockConfirmModal')">Tiếp tục làm việc</button>
+      <button class="btn btn-rose" onclick="confirmLockRole()">Khóa về Chỉ xem</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SỬA SLOGAN -->
+<div class="modal-backdrop" id="sloganModal">
+  <div class="modal-box" style="max-width:500px;">
+    <h3 style="color:var(--navy); margin-bottom:10px;">✏️ Cập Nhật Slogan Hành Động Của Lớp</h3>
+    <textarea id="sloganInputBox" rows="3"></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline" onclick="closeModal('sloganModal')">Hủy</button>
+      <button class="btn btn-navy" onclick="saveSloganModal()">Lưu Slogan</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL THÊM CHÂM NGÔN -->
+<div class="modal-backdrop" id="quoteModal">
+  <div class="modal-box" style="max-width:480px;">
+    <h3 style="color:var(--navy); margin-bottom:10px;">✨ Thêm Câu Châm Ngôn Mới</h3>
+    <div style="margin-bottom:10px;"><label>Nội dung câu nói</label><textarea id="newQuoteText" rows="3" placeholder="Nhập câu danh ngôn / châm ngôn..."></textarea></div>
+    <div style="margin-bottom:12px;"><label>Tác giả / Nguồn</label><input type="text" id="newQuoteAuthor" placeholder="VD: Chủ tịch Hồ Chí Minh"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-outline" onclick="closeModal('quoteModal')">Hủy</button>
+      <button class="btn btn-teal" onclick="saveNewQuote()">Thêm câu nói</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CHI TIẾT HỒ SƠ HỌC SINH -->
+<div class="modal-backdrop" id="studentModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="stuModalHeading" style="color:var(--navy);">Hồ sơ chi tiết học sinh</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('studentModal')">Đóng</button>
+    </div>
+    <div id="stuModalContent"></div>
+  </div>
+</div>
+
+<!-- MODAL KHỞI TẠO LỚP & NĂM HỌC MỚI -->
+<div class="modal-backdrop" id="newSchoolYearModal">
+  <div class="modal-box" style="max-width:680px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1.5px dashed #cbd5e1; padding-bottom:8px;">
+      <h3 style="color:var(--navy);">🆕 Khởi Tạo Lớp & Năm Học Mới (Dùng Cho Các Năm Sau)</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('newSchoolYearModal')">✕</button>
+    </div>
+    <div class="alert-note">
+      <b>Mẹo an toàn:</b> Trước khi chuyển sang lớp/năm học mới, cô nên bấm nút <b>"💾 Tải sao lưu lớp hiện tại (.JSON)"</b> để lưu toàn bộ hồ sơ lớp cũ vào máy tính làm kỷ niệm và hồ sơ lưu trữ.
+    </div>
+    <div style="margin-bottom:12px;">
+      <button class="btn btn-sm btn-outline" onclick="exportFullBackupJSON()">💾 Tải sao lưu lớp hiện tại (.JSON) trước khi đổi</button>
+    </div>
+    <div class="form-grid">
+      <div>
+        <label>Tên lớp mới (*)</label>
+        <input type="text" id="nyClassName" placeholder="VD: 10A01 hoặc 11A05">
+      </div>
+      <div>
+        <label>Năm học mới (*)</label>
+        <input type="text" id="nySchoolYear" placeholder="VD: 2027 – 2028">
+      </div>
+      <div>
+        <label>Niên khóa</label>
+        <input type="text" id="nyCohort" placeholder="VD: 2027–2030">
+      </div>
+    </div>
+    <div class="form-grid">
+      <div>
+        <label>Google Sheet ID mới (Tùy chọn)</label>
+        <input type="text" id="nySheetId" placeholder="Dán ID từ link Google Sheets của lớp mới (để trống nếu chưa tạo)">
+      </div>
+      <div>
+        <label>Google Apps Script URL mới (Tùy chọn)</label>
+        <input type="text" id="nyAppsScriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label>Slogan hành động của lớp mới (Có thể sửa lại sau)</label>
+      <input type="text" id="nySlogan" placeholder="VD: “10A01 – ĐOÀN KẾT VỮNG BƯỚC, TỰ TIN TỎA SÁNG!”">
+    </div>
+    <div style="margin-bottom:10px;">
+      <label>Dán danh sách học sinh lớp mới từ Excel / Google Sheets (*):</label>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:5px;">
+        Hỗ trợ dán trực tiếp từ cột <b>Họ và tên</b> (tự chia đều 4 Tổ) hoặc dán nhiều cột: <code>STT | Tổ | MSHS | Họ và tên | Chức vụ | Ngày sinh | Giới tính | SĐT | Địa chỉ | Bố | Mẹ</code>
+      </p>
+      <textarea id="nyStudentPaste" rows="6" placeholder="Ví dụ dán từng dòng:&#10;1	Tổ 1	HS001	Nguyễn Văn An	Tổ trưởng&#10;2	Tổ 1	HS002	Trần Thị Bình	Lớp trưởng&#10;3	Tổ 2	HS003	Lê Hoàng Cường	Thành viên"></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline" onclick="closeModal('newSchoolYearModal')">Hủy bỏ</button>
+      <button class="btn btn-navy" onclick="applyNewSchoolYearSetup()">🚀 Khởi tạo Lớp & Năm học mới ngay</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NHẬP LIỆU DÙNG CHUNG (KHÔNG DÙNG PROMPT/ALERT) -->
+<div class="modal-backdrop" id="genericFormModal">
+  <div class="modal-box" style="max-width:500px;">
+    <h3 id="genModalTitle" style="color:var(--navy); margin-bottom:12px;">Cập nhật thông tin</h3>
+    <div id="genModalBody"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeModal('genericFormModal')">Hủy</button>
+      <button class="btn btn-navy" id="genModalSubmitBtn">Lưu lại</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fireworksCanvas"></canvas>
+<div class="toast" id="toastBox"></div>
+
+<script>
+// ==================== 1. DỮ LIỆU GỐC 43 HỌC SINH (PHAN HOÀNG NHÂN -> TỔ 4 TỪ THÁNG 12) ====================
+const DEFAULT_STUDENTS = [
+  { stt: 1, group: "Tổ 1", id: "TN149A07251", name: "Bùi Tá Hải", role: "Tổ trưởng", dob: "29/09/2009", gender: "Nam", phone: "0396.094.016", address: "Thôn Phú Văn, Xã Tư Nghĩa, Quảng Ngãi", dad: "Bùi Tá Hoàng (1965 - Nông dân - 0353.778.513)", mom: "Lê Thị Thu Đồng (1969 - Nông dân - 0974.485.510)", family: "Bình thường", combo: "A00", target: "Kỹ thuật in ấn, CNTT, Kỹ thuật điện - ĐH SPKT TP.HCM / ĐN", finance: "3-5 triệu/tháng", region: "TP.HCM / Miền Trung" },
+  { stt: 2, group: "Tổ 1", id: "TN149A07271", name: "Hồ Văn Quân", role: "Thành viên", dob: "08/07/2009", gender: "Nam", phone: "0384.644.376", address: "Hải Môn, Xã Vệ Giang, Quảng Ngãi", dad: "Hồ Văn Dương (1977 - Nông dân - 0399.548.853)", mom: "Phan Thị Đức (1980 - Nông dân - 0372.126.053)", family: "Bình thường", combo: "A00", target: "Kỹ thuật Điện - ĐH Sư phạm Kỹ thuật TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 3, group: "Tổ 1", id: "TN149A07248", name: "Kiều Nhất Dư", role: "Thành viên", dob: "13/11/2009", gender: "Nam", phone: "0762.736.454", address: "Thôn An Đại, Xã Vệ Giang, Quảng Ngãi", dad: "Kiều Hoàng Lâm (1970 - Nông dân - 0796.765.239)", mom: "Phạm Thị Lịch (1974 - Nông dân - 0937.876.387)", family: "Bình thường", combo: "A00", target: "Điện - Điện tử, Cơ khí - ĐH Bách khoa ĐN / SPKT ĐN", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 4, group: "Tổ 1", id: "TN149A07285", name: "Kiều Quang Vỹ", role: "Thành viên", dob: "23/07/2009", gender: "Nam", phone: "0346.717.076", address: "Thôn An Đại 1, Xã Vệ Giang, Quảng Ngãi", dad: "Kiều Quang Chuân (1976 - Nông dân - 0338.674.219)", mom: "Nguyễn Thị Thùy Loan (1983 - Nông dân - 0985.856.474)", family: "Bình thường", combo: "A00", target: "Xây dựng - ĐH Sư phạm Kỹ thuật TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 5, group: "Tổ 1", id: "TN149A07259", name: "Lê Huỳnh Trà My", role: "Thành viên", dob: "23/04/2009", gender: "Nữ", phone: "0764.435.124", address: "89 Phạm Văn Đồng, TT. Sông Vệ, Quảng Ngãi", dad: "Lê Viễn Đông (1978 - Nông dân - 0909.443.624)", mom: "Huỳnh Thị Kim Nhàn (1976 - Kinh doanh - 0938.764.324)", family: "Bình thường", combo: "B00", target: "Ngành Y, Điều dưỡng - ĐH Y Dược ĐN / TP.HCM", finance: "5-8 triệu/tháng", region: "Miền Trung" },
+  { stt: 6, group: "Tổ 1", id: "TN149A07270", name: "Nguyễn Anh Quân", role: "Thành viên", dob: "21/06/2009", gender: "Nam", phone: "0384.265.352", address: "Thôn An Hà 3, Xã Tư Nghĩa, Quảng Ngãi", dad: "Nguyễn Oanh Vũ (1948 - GV lái xe - 0907.239.059)", mom: "Bùi Thị Nhung (1978 - Cấp dưỡng - 0358.904.217)", family: "Bình thường", combo: "A01", target: "Tự động hóa - ĐH Thủ Dầu Một", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 7, group: "Tổ 1", id: "TN149A07247", name: "Nguyễn Khánh Bình", role: "Lớp phó học tập", dob: "23/01/2009", gender: "Nam", phone: "0976.101.809", address: "Hẻm 197 Nguyễn Nghiêm, Thanh Hà, Tư Nghĩa", dad: "Nguyễn Hữu Khánh (1972 - Lái xe - 0387.495.457)", mom: "Nguyễn Thị Hồng Phương (1982 - Buôn bán - 0976.743.711)", family: "Bình thường", combo: "A00", target: "Kỹ thuật Điện - ĐH Sư phạm Huế", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 8, group: "Tổ 1", id: "TN149A07280", name: "Nguyễn Thanh Trường", role: "Thành viên", dob: "07/10/2009", gender: "Nam", phone: "0346.569.104", address: "Thôn Đồng Viên, Xã Vệ Giang, Quảng Ngãi", dad: "Nguyễn Thanh Hải (1978 - Nông dân - 0385.902.772)", mom: "Nguyễn Thị Thanh Thúy (1982 - Nông dân - 0983.393.452)", family: "Bình thường", combo: "A00", target: "Xây dựng CT Giao thông, Logistics - ĐH GTVT TP.HCM", finance: "5-8 triệu/tháng", region: "TP.HCM" },
+  { stt: 9, group: "Tổ 1", id: "TN149A07269", name: "Phạm Xuân Phương", role: "Thủ quỹ", dob: "19/01/2009", gender: "Nữ", phone: "0374.462.643", address: "Hẻm 151 Từ Ty, An Nghĩa, Xã Tư Nghĩa", dad: "Phạm Hồng Nhật (1976 - Thợ mộc - 0358.618.643)", mom: "Nguyễn Thị Thanh Danh (1977 - Phụ hồ - 0388.930.751)", family: "Bình thường", combo: "A00", target: "Tổ chức sự kiện, Truyền thông - ĐH KHXH&NV TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 10, group: "Tổ 1", id: "TN149A07260", name: "Trần Huỳnh Ly Na", role: "Thành viên", dob: "19/09/2009", gender: "Nữ", phone: "0342.016.759", address: "Xóm 7, Điền Trang, Xã Tư Nghĩa, Quảng Ngãi", dad: "Trần Công Thơm (1982 - Điện lạnh - 0935.543.459)", mom: "Huỳnh Thị Lê (1986 - Giáo viên - 0328.813.205)", family: "Bình thường", combo: "D01", target: "Giáo dục tiểu học, Truyền thông - ĐH Sư phạm TP.HCM / ĐN", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 11, group: "Tổ 1", id: "TN149A07253", name: "Lê Thanh Hiền", role: "Thành viên", dob: "31/08/2009", gender: "Nam", phone: "0979.493.096", address: "Đội 7, Thế Bình, Xã Vệ Giang, Quảng Ngãi", dad: "Lê Hưng (1980 - Nông dân - 0979.610.252)", mom: "Lê Thị Hoa (1985 - Thợ may - 0336.554.546)", family: "Cần tư vấn định hướng", combo: "A00", target: "Chưa chốt ngành - ĐH Bách khoa TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+
+  { stt: 12, group: "Tổ 2", id: "TN149A07262", name: "Lê Thanh Ngân", role: "Tổ trưởng", dob: "20/06/2009", gender: "Nữ", phone: "0362.237.820", address: "Thôn Nghĩa Phương, Xã Vệ Giang, Quảng Ngãi", dad: "Lê Văn Tân (1981 - Nông dân - 0363.464.760)", mom: "Trần Thị Việt (1990 - Nông dân - 0375.640.577)", family: "Bình thường", combo: "A00", target: "Sư phạm - ĐH Quy Nhơn", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 13, group: "Tổ 2", id: "TN149A07261", name: "Đỗ Hoài Nam", role: "Thành viên", dob: "08/10/2009", gender: "Nam", phone: "0968.613.775", address: "Đội 8, Thế Bình, Xã Vệ Giang, Quảng Ngãi", dad: "Đỗ Tấn Phương (1980 - Nông dân - 0374.988.256)", mom: "Lê Thị Giang (1979 - Nông dân - 0377.396.898)", family: "Cần hỗ trợ học tập", combo: "C01", target: "Kỹ thuật Điện tử viễn thông - ĐH Công nghiệp TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 14, group: "Tổ 2", id: "TN149A07277", name: "Hồ Thị Hương Trang", role: "Thành viên", dob: "03/05/2009", gender: "Nữ", phone: "0896.233.853", address: "44/21 La Hà Thạch Trận, Xã Tư Nghĩa", dad: "Hồ Long Trung (1981 - Lái xe - 0975.551.379)", mom: "Nguyễn Thị Hương Trầm (1984 - Buôn bán - 0868.830.079)", family: "Bình thường", combo: "C01, C03", target: "Du lịch, Tài chính ngân hàng, Sư phạm - ĐH Sài Gòn", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 15, group: "Tổ 2", id: "TN149A07279", name: "Lê Thanh Trí", role: "Thành viên", dob: "20/05/2009", gender: "Nam", phone: "0947.209.104", address: "Thôn Nam Hà, Xã An Phú, Quảng Ngãi", dad: "Lê Thanh Nhân (1984 - Du lịch - 0978.252.530)", mom: "Trương Thị Điều Anh (1984 - Buôn bán - 0352.158.595)", family: "Cần cải thiện", combo: "C01", target: "Thương mại điện tử - ĐH Ngân hàng TP.HCM", finance: "5-8 triệu/tháng", region: "TP.HCM" },
+  { stt: 16, group: "Tổ 2", id: "TN149A07268", name: "Nguyễn Văn Phúc", role: "Thành viên", dob: "04/09/2009", gender: "Nam", phone: "0395.236.857", address: "Xóm 9, La Châu, Xã Tư Nghĩa, Quảng Ngãi", dad: "Nguyễn Văn Diễm (1973 - Sửa xe - 0708.741.529)", mom: "Trần Thị Thanh Hiền (1980 - Buôn bán - 0397.527.039)", family: "Cần cải thiện", combo: "D30", target: "Logistics, Du lịch - ĐH Công nghệ TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 17, group: "Tổ 2", id: "TN149A07254", name: "Trần Quốc Huy", role: "Thành viên", dob: "28/02/2009", gender: "Nam", phone: "0378.112.797", address: "Xã An Phú, Quảng Ngãi", dad: "Trần Ngọc Vương (1978 - Nông dân - 0395.000.688)", mom: "Đinh Thị Thanh Vân (1982 - Nông dân - 0392.888.629)", family: "Bình thường", combo: "T01", target: "Giáo dục thể chất, Quản lý thể thao - ĐH TDTT ĐN", finance: "5-8 triệu/tháng", region: "Miền Trung" },
+  { stt: 18, group: "Tổ 2", id: "TN149A07249", name: "Trương Mỹ Duyên", role: "Thành viên", dob: "01/03/2009", gender: "Nữ", phone: "0337.442.501", address: "Xóm 4, Xã Tư Nghĩa, Quảng Ngãi", dad: "Trương Quang Quý (1975 - Nông dân - 0378.968.722)", mom: "Nguyễn Thị Thu Tuyết (1976 - Nông dân - 0373.650.407)", family: "Bình thường", combo: "A00", target: "Điều dưỡng - ĐH Y Dược Huế", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 19, group: "Tổ 2", id: "TN149A07274", name: "Vi Minh Thiện", role: "Cờ đỏ", dob: "11/04/2009", gender: "Nam", phone: "0345.557.880", address: "Xóm 3, Tân Hội, Xã Tư Nghĩa, Quảng Ngãi", dad: "Vi Minh Hùng (1980 - Nông dân - 0935.597.962)", mom: "Nguyễn Thị Đặng (1984 - Nông dân - 0869.794.090)", family: "Bình thường", combo: "A00", target: "Kỹ thuật - ĐH Bách khoa TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 20, group: "Tổ 2", id: "TN149A06218", name: "Võ Ngọc Ánh Ngân", role: "Thành viên", dob: "01/01/2009", gender: "Nữ", phone: "0968.001.864", address: "Xã Tư Nghĩa, Quảng Ngãi", dad: "Võ Tấn Sơn (1980 - Nông dân - 0336.891.242)", mom: "Trần Thị Thanh Thảo (1980 - Nông dân - 0777.994.879)", family: "Bình thường", combo: "A00, C03", target: "Kinh tế, Quản trị kinh doanh - ĐH Kinh tế TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 21, group: "Tổ 2", id: "TN149A07250", name: "Xa Nguyễn Kiều Duyên", role: "Thành viên", dob: "28/10/2009", gender: "Nữ", phone: "0342.942.469", address: "Xóm 5, An Hà 3, Xã Tư Nghĩa, Quảng Ngãi", dad: "Xa Hồng Phước (1980 - Kỹ sư điện - 0914.005.030)", mom: "Nguyễn Thị Phấn (1985 - Làm spa - 0839.686.257)", family: "Bình thường", combo: "C02", target: "Sư phạm mỹ thuật - ĐH Sư phạm Đà Nẵng", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 22, group: "Tổ 2", id: "TN149A07256", name: "Võ Duy Nguyên Khang", role: "Thành viên", dob: "24/10/2009", gender: "Nam", phone: "0989.873.776", address: "67 La Hà Thạch Trận, Xã Tư Nghĩa", dad: "Võ Duy Khải (1981 - Giáo viên - 0987.115.225)", mom: "Nguyễn Thị Ngọc Hòa (1988 - Giáo viên - 0973.422.232)", family: "Bình thường", combo: "C01", target: "Kỹ thuật ô tô - ĐH Sư phạm Kỹ thuật TP.HCM", finance: "5-8 triệu/tháng", region: "TP.HCM" },
+
+  { stt: 23, group: "Tổ 3", id: "TN149A07263", name: "Phạm Hoàng Ngân", role: "Tổ trưởng", dob: "28/12/2009", gender: "Nữ", phone: "0329.049.676", address: "Thôn Đông Hà, Xã An Phú, Quảng Ngãi", dad: "Phạm Văn Bê (1970 - Nông dân - 0373.713.477)", mom: "Lê Thị Ý (1972 - Nông dân - 0775.572.499)", family: "Cần tư vấn định hướng", combo: "A00", target: "Tài chính - Ngân hàng, QTKD, TMĐT (Đang cân nhắc)", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 24, group: "Tổ 3", id: "TN149A07282", name: "Huỳnh Hữu Tuyến", role: "Lớp phó lao động", dob: "01/12/2009", gender: "Nam", phone: "0968.719.267", address: "Thôn Mỹ Hòa, Xã Vệ Giang, Quảng Ngãi", dad: "Huỳnh Ngọc Mến (1975 - Nông dân - 0857.240.509)", mom: "Trần Thị Thu Bình (1978 - Nông dân - 0336.394.160)", family: "Cần nhắc nhở chuyên cần", combo: "A00", target: "Kỹ thuật điện - ĐH Bách khoa Đà Nẵng", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 25, group: "Tổ 3", id: "TN149A07281", name: "Bùi Phan Cát Tường", role: "Thành viên", dob: "26/09/2009", gender: "Nữ", phone: "0906.431.437", address: "Đội 8, Thế Bình, Xã Vệ Giang, Quảng Ngãi", dad: "Bùi Tương (1982 - Dược sĩ - 0985.029.102)", mom: "Phan Thị Hoài Nữ (1985 - Kế toán - 0368.832.203)", family: "Bình thường", combo: "C03, C01", target: "Truyền thông, Marketing, QTKD - ĐH KHXH&NV / UFM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 26, group: "Tổ 3", id: "TN149A07276", name: "Đặng Nguyễn Bảo Trân", role: "Thành viên", dob: "19/09/2009", gender: "Nữ", phone: "0962.027.873", address: "Thôn An Đại, Xã Vệ Giang, Quảng Ngãi", dad: "Đặng Quang Minh (1984 - Xây dựng - 0977.647.439)", mom: "Nguyễn Thị Lệ Thúy (1987 - Buôn bán - 0378.894.938)", family: "Bình thường", combo: "C01", target: "Thương mại điện tử - ĐH Công Thương TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 27, group: "Tổ 3", id: "TN149A07246", name: "Hồ Phạm Nguyên Bảo", role: "Thành viên", dob: "16/07/2009", gender: "Nam", phone: "0346.915.549", address: "Xã Vệ Giang, Quảng Ngãi", dad: "Hồ Hồng Minh Tâm (1985 - Xây dựng - 0976.621.634)", mom: "Phạm Thị Thủy (1990 - Chăn nuôi - 0346.915.549)", family: "Bình thường", combo: "X14", target: "Công nghệ hàng không - Học viện Hàng không VN", finance: "5-8 triệu/tháng", region: "TP.HCM" },
+  { stt: 28, group: "Tổ 3", id: "TN149A07266", name: "Nguyễn Đức Nhân", role: "Thành viên", dob: "13/01/2009", gender: "Nam", phone: "0337.995.144", address: "Thôn La Hà 3, Xã Tư Nghĩa, Quảng Ngãi", dad: "Nguyễn Quang Quid (1975 - Công nhân - 0917.009.152)", mom: "Tô Thị Ngọc Diệu (1977 - Thợ may - 0917.049.874)", family: "Bình thường", combo: "A00", target: "Quân đội - Trường Sĩ quan Không quân", finance: "Dưới 3 triệu/tháng", region: "Miền Trung" },
+  { stt: 29, group: "Tổ 3", id: "TN149A07273", name: "Nguyễn Như Quỳnh", role: "Thành viên", dob: "22/09/2009", gender: "Nữ", phone: "0365.282.376", address: "Thôn Điện An, Xã Tư Nghĩa, Quảng Ngãi", dad: "Nguyễn Thanh Tùng (1985 - Kinh doanh - 0977.306.322)", mom: "Trần Thị Tình (1985 - Thợ may - 0825.626.541)", family: "Bình thường", combo: "C01", target: "Kinh tế - ĐH Kinh tế Đà Nẵng", finance: "5-8 triệu/tháng", region: "Miền Trung" },
+  { stt: 30, group: "Tổ 3", id: "TN149A07267", name: "Phạm Ngọc Bảo Nhiên", role: "Thành viên", dob: "31/08/2009", gender: "Nữ", phone: "0762.520.809", address: "Thôn Điện An 4, Xã Tư Nghĩa, Quảng Ngãi", dad: "Phạm Văn Điệp (1978 - Nông dân - 0935.464.144)", mom: "Phan Thị Nhạn (1978 - Nông dân - 0902.303.124)", family: "Bình thường", combo: "C01, C03", target: "Sư phạm - ĐH Sư phạm Huế", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 31, group: "Tổ 3", id: "TN149A07278", name: "Võ Đình Trí", role: "Thành viên", dob: "03/01/2009", gender: "Nam", phone: "0983.977.421", address: "Thôn An Đại 1, Xã Vệ Giang, Quảng Ngãi", dad: "Võ Đình Minh (1985 - Nông dân - 0967.697.487)", mom: "Võ Thị Kim Linh (1986 - Nông dân - 0869.146.771)", family: "Bình thường", combo: "A00", target: "Công nghệ và Kỹ thuật - ĐH SPKT TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 32, group: "Tổ 3", id: "TN149A07284", name: "Cao Thị Ni Vy", role: "Thư ký lớp", dob: "19/05/2009", gender: "Nữ", phone: "0333.789.201", address: "Thôn An Hà 1, Xã Tư Nghĩa, Quảng Ngãi", dad: "Cao Hồng Quang (1970 - Nông dân - 0972.616.149)", mom: "Phạm Thị Sương (1972 - Nông dân - 0869.667.888)", family: "Bình thường", combo: "A01, D01, C01", target: "Quản trị kinh doanh - ĐH Kinh tế Đà Nẵng", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+
+  { stt: 33, group: "Tổ 4", id: "TN149A07257", name: "Nguyễn Văn Kiệt", role: "Tổ trưởng", dob: "08/02/2009", gender: "Nam", phone: "0355.400.744", address: "Thôn La Hà, Xã Tư Nghĩa, Quảng Ngãi", dad: "Nguyễn Văn Kiện (1978 - Nông dân - 0359.343.594)", mom: "Trần Thị Liên Thi (1982 - Giáo viên - 0378.735.811)", family: "Bình thường", combo: "A00", target: "Quân đội, Sư phạm - Trường SQ Thông tin / ĐH SP Đà Nẵng", finance: "3-5 triệu/tháng", region: "Miền Trung" },
+  { stt: 34, group: "Tổ 4", id: "TN149A07264", name: "Lê Nguyễn Phúc Nguyên", role: "Thành viên", dob: "17/04/2009", gender: "Nam", phone: "0981.719.523", address: "Thôn Điền Chánh, Xã Nghĩa Giang, Quảng Ngãi", dad: "Lê Thành Nhân (1974 - Thợ điện - 0935.711.916)", mom: "Nguyễn Thị Bích Tuệ (1977 - Công nhân - 0368.850.410)", family: "Bình thường", combo: "A00", target: "Kỹ thuật - Công nghệ - ĐH Công Thương TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 35, group: "Tổ 4", id: "TN149A07283", name: "Mai Ngọc Tuyển", role: "Thành viên", dob: "2009", gender: "Nam", phone: "0345.433.076", address: "Xã Vệ Giang, Quảng Ngãi", dad: "Mai Ngọc Dược (1973 - Nông dân - 0354.550.007)", mom: "Lê Thị Thúy (1978 - Nông dân - 0345.655.476)", family: "Bình thường", combo: "A00", target: "Kỹ thuật năng lượng - ĐH Bách khoa TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 36, group: "Tổ 4", id: "TN149A07258", name: "Mai Phước Trọng Kỳ", role: "Thành viên", dob: "27/08/2009", gender: "Nam", phone: "0373.001.552", address: "Thôn Điện An 4, Xã Tư Nghĩa, Quảng Ngãi", dad: "Mai Xuân Tỷ (1962 - Nông dân - 0984.136.562)", mom: "Bùi Thị Diệu (1967 - Nông dân - 0937.110.246)", family: "Bình thường", combo: "A00", target: "Tự động hóa - ĐH Công nghiệp TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 37, group: "Tổ 4", id: "TN149A07252", name: "Nguyễn Thanh Duyên Hậu", role: "Lớp trưởng", dob: "12/02/2009", gender: "Nữ", phone: "0783.834.052", address: "Thôn An Hà 3, Xã Tư Nghĩa, Quảng Ngãi", dad: "Nguyễn Bơi (1976 - Đã mất)", mom: "Nguyễn Thị Bảo Quyên (1982 - Nông dân - 0702.442.723)", family: "Hoàn cảnh đặc biệt: Bố đã mất", combo: "A00", target: "Giáo viên tiểu học - ĐH Sư phạm TP.HCM", finance: "Dưới 3 triệu/tháng", region: "TP.HCM" },
+  { stt: 38, group: "Tổ 4", id: "TN149A07272", name: "Nguyễn Xuân Quyền", role: "Thành viên", dob: "24/10/2009", gender: "Nam", phone: "0355.436.009", address: "Thôn Năng Tây, Xã Vệ Giang, Quảng Ngãi", dad: "Nguyễn Đại Dương (Nông dân)", mom: "Huỳnh Thị Ánh (1984 - Nông dân - 0365.441.166)", family: "Bình thường", combo: "A03", target: "Điều khiển & Tự động hóa - ĐH KHTN TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 39, group: "Tổ 4", id: "TN149A07275", name: "Phạm Bùi Bảo Thy", role: "Bí thư", dob: "03/11/2009", gender: "Nữ", phone: "0378.187.554", address: "Thôn Điện An 4, Xã Tư Nghĩa, Quảng Ngãi", dad: "Phạm Thanh Tùng (1978 - Nông dân - 0942.220.569)", mom: "Bùi Thị Liễu (1985 - Công nhân - 0365.151.939)", family: "Bình thường", combo: "A00", target: "Truyền thông đa phương tiện - ĐH Văn Lang / Văn hóa TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 40, group: "Tổ 4", id: "TN149A07245", name: "Phan Trần Văn Ánh", role: "Thành viên", dob: "13/06/2009", gender: "Nam", phone: "0382.757.295", address: "233/05 Nguyễn Nghiêm, Thanh Hà, Tư Nghĩa", dad: "Phan Văn Chung (1973 - Nông dân - 0935.351.065)", mom: "Trần Thị Trúc (1973 - Nông dân - 0979.303.176)", family: "Bình thường", combo: "C01", target: "Kỹ sư ô tô - ĐH Giao thông Vận tải TP.HCM", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 41, group: "Tổ 4", id: "TN149A07255", name: "Trần Ngọc Huyền", role: "Thành viên", dob: "28/08/2009", gender: "Nữ", phone: "0392.875.376", address: "Xóm 10, La Châu, Xã Tư Nghĩa, Quảng Ngãi", dad: "Trần Văn Diệp (1977 - Nông dân - 0935.838.021)", mom: "Nguyễn Thị Thúy (1980 - Nông dân - 0364.536.968)", family: "Bình thường", combo: "A00", target: "Kinh tế - ĐH Kinh tế TP.HCM (UEH)", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 42, group: "Tổ 4", id: "TN149A07286", name: "Trần Vân Yến", role: "Thành viên", dob: "13/02/2009", gender: "Nữ", phone: "0393.895.594", address: "Xã An Phú, Quảng Ngãi", dad: "Trần Quang Kiên (1975 - Đánh bắt hải sản - 0388.597.476)", mom: "Nguyễn Thị Mười (1981 - Buôn bán - 0968.323.019)", family: "Bình thường", combo: "A00", target: "Kinh tế - ĐH Kinh tế - Luật (UEL)", finance: "3-5 triệu/tháng", region: "TP.HCM" },
+  { stt: 43, group: "Tổ 4", id: "TN149A07265", name: "Phan Hoàng Nhân", role: "Thành viên", dob: "24/05/2009", gender: "Nam", phone: "0857.240.509", address: "Thôn Thanh Hà, Xã Tư Nghĩa, Quảng Ngãi", dad: "Phan Hoàng Lân (1979 - Sửa xe - 0914.783.765)", mom: "Trương Thị Nhị (1985 - Thợ may - 0917.537.545)", family: "Chuyển sang Tổ 4 từ Tháng 12", combo: "A00", target: "Quân đội - Trường Sĩ quan Lục quân", finance: "Dưới 3 triệu/tháng", region: "TP.HCM" }
+];
+
+// 29 TIÊU CHÍ CHUẨN GOOGLE SHEETS (GỐC 40Đ/THÁNG)
+const CRITERIA_LIST = [
+  { type: "Cộng", label: "Xung phong phát biểu/đóng góp ý kiến", pts: 1 },
+  { type: "Cộng", label: "Đạt điểm 9-10", pts: 1 },
+  { type: "Cộng", label: "Sử dụng AI có trách nhiệm", pts: 1 },
+  { type: "Cộng", label: "Đạt HS Giỏi", pts: 3 },
+  { type: "Cộng", label: "Đạt chứng chỉ ngoại ngữ/tin học", pts: 3 },
+  { type: "Cộng", label: "Đạt HS Xuất sắc", pts: 5 },
+  { type: "Cộng", label: "Tham gia ngoại khóa/CLB", pts: 2 },
+  { type: "Cộng", label: "Ứng xử văn minh trên MXH", pts: 2 },
+  { type: "Cộng", label: "Đạt giải cuộc thi", pts: 4 },
+  { type: "Cộng", label: "Tự phê bình/khắc phục khuyết điểm", pts: 2 },
+  { type: "Cộng", label: "Ban cán sự hoàn thành tốt nhiệm vụ", pts: 2 },
+  { type: "Cộng", label: "Nhặt được của rơi/giúp đỡ bạn bè", pts: 5 },
+  { type: "Trừ", label: "Nghỉ học có phép", pts: -1 },
+  { type: "Trừ", label: "Đi học trễ", pts: -1 },
+  { type: "Trừ", label: "Trễ hạn", pts: -2 },
+  { type: "Trừ", label: "Sai đồng phục/bảng tên", pts: -2 },
+  { type: "Trừ", label: "Không trực nhật/vứt rác sai quy định", pts: -2 },
+  { type: "Trừ", label: "Nghỉ học không phép", pts: -3 },
+  { type: "Trừ", label: "Tác phong sai quy định", pts: -3 },
+  { type: "Trừ", label: "Mang thức ăn vào lớp", pts: -3 },
+  { type: "Trừ", label: "Làm việc riêng trong giờ", pts: -3 },
+  { type: "Trừ", label: "Trốn học/trốn sinh hoạt", pts: -5 },
+  { type: "Trừ", label: "Sử dụng thiết bị điện tử sai quy định", pts: -5 },
+  { type: "Trừ", label: "Sử dụng AI không khai báo", pts: -5 },
+  { type: "Trừ", label: "Nói tục/chửi thề", pts: -5 },
+  { type: "Trừ", label: "Vô lễ với giáo viên/nhân viên", pts: -10 },
+  { type: "Trừ", label: "Gian lận thi cử/AI", pts: -15 },
+  { type: "Trừ", label: "Bắt nạt/cô lập bạn bè", pts: -15 },
+  { type: "Trừ", label: "Đăng tin sai lệch trên MXH", pts: -20 }
+];
+
+// DỮ LIỆU THỰC TẾ ĐÃ XÁC MINH TỪ GOOGLE SHEETS
+const VERIFIED_SHEET_LOGS = [
+  { id: "S9_01", date: "09/09/2026", week: "Tuần 1", month: "9", group: "Tổ 4", name: "Nguyễn Thanh Duyên Hậu", content: "Ban cán sự hoàn thành tốt nhiệm vụ", pts: 2, checker: "Nguyễn Văn Kiệt", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_02", date: "10/09/2026", week: "Tuần 1", month: "9", group: "Tổ 1", name: "Nguyễn Khánh Bình", content: "Xung phong phát biểu/đóng góp ý kiến", pts: 1, checker: "Bùi Tá Hải", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_03", date: "10/09/2026", week: "Tuần 1", month: "9", group: "Tổ 3", name: "Nguyễn Đức Nhân", content: "Xung phong phát biểu/đóng góp ý kiến", pts: 1, checker: "Phạm Hoàng Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_04", date: "14/09/2026", week: "Tuần 2", month: "9", group: "Tổ 3", name: "Huỳnh Hữu Tuyến", content: "Nghỉ học không phép", pts: -3, checker: "Phạm Hoàng Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_05", date: "15/09/2026", week: "Tuần 2", month: "9", group: "Tổ 4", name: "Mai Ngọc Tuyển", content: "Sai đồng phục/bảng tên", pts: -2, checker: "Nguyễn Văn Kiệt", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_06", date: "18/09/2026", week: "Tuần 2", month: "9", group: "Tổ 3", name: "Huỳnh Hữu Tuyến", content: "Trễ hạn", pts: -2, checker: "Phạm Hoàng Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "Link KS" },
+  { id: "S9_07", date: "18/09/2026", week: "Tuần 2", month: "9", group: "Tổ 2", name: "Đỗ Hoài Nam", content: "Trễ hạn", pts: -2, checker: "Lê Thanh Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "Link KS" },
+  { id: "S9_08", date: "18/09/2026", week: "Tuần 2", month: "9", group: "Tổ 2", name: "Võ Duy Nguyên Khang", content: "Trễ hạn", pts: -2, checker: "Lê Thanh Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "Link KS" },
+  { id: "S9_09", date: "18/09/2026", week: "Tuần 2", month: "9", group: "Tổ 3", name: "Phan Hoàng Nhân", content: "Trễ hạn", pts: -2, checker: "Phạm Hoàng Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "Link KS" },
+  { id: "S9_10", date: "18/09/2026", week: "Tuần 2", month: "9", group: "Tổ 4", name: "Lê Nguyễn Phúc Nguyên", content: "Trễ hạn", pts: -2, checker: "Nguyễn Văn Kiệt", verifier: "Nguyễn Thanh Duyên Hậu", note: "Link KS" },
+  { id: "S9_11", date: "18/09/2026", week: "Tuần 2", month: "9", group: "Tổ 4", name: "Nguyễn Thanh Duyên Hậu", content: "Xung phong phát biểu/đóng góp ý kiến", pts: 1, checker: "Nguyễn Văn Kiệt", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_12", date: "19/09/2026", week: "Tuần 2", month: "9", group: "Tổ 3", name: "Đặng Nguyễn Bảo Trân", content: "Nghỉ học có phép", pts: -1, checker: "Phạm Hoàng Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_13", date: "19/09/2026", week: "Tuần 2", month: "9", group: "Tổ 1", name: "Phạm Xuân Phương", content: "Ban cán sự hoàn thành tốt nhiệm vụ", pts: 2, checker: "Bùi Tá Hải", verifier: "Nguyễn Thanh Duyên Hậu", note: "" },
+  { id: "S9_14", date: "21/09/2026", week: "Tuần 3", month: "9", group: "Tổ 3", name: "Nguyễn Như Quỳnh", content: "Nghỉ học có phép", pts: -1, checker: "Phạm Hoàng Ngân", verifier: "Nguyễn Thanh Duyên Hậu", note: "" }
+];
+
+const CAREER_SURVEY_LINKS = [
+  { name: "UEH – Hiểu về bạn (Trường ĐH Kinh tế TP.HCM)", desc: "Trắc nghiệm sở thích nghề nghiệp Holland (60 câu) & tính cách MBTI (50 câu).", url: "https://hieuveban.ueh.edu.vn/phuong-phap-dinh-huong-nghe-nghiep" },
+  { name: "Hướng nghiệp SiF (Chia sẻ bởi Hướng nghiệp Sông An)", desc: "Trắc nghiệm sở thích nghề nghiệp theo mô hình Holland (RIASEC) cho lứa tuổi 16–22.", url: "https://www.huongnghiepsif.vn/huong-dan-trac-nghiem/" },
+  { name: "VNUR.VN – Trắc nghiệm hướng nghiệp", desc: "Khám phá nhóm nghề, tính cách, thế mạnh học tập và gợi ý ngành phù hợp.", url: "https://vnur.vn/trac-nghiem-huong-nghiep/" },
+  { name: "Edu-index (Huongnghiep360)", desc: "Tích hợp trắc nghiệm MBTI, Holland (RIASEC), Đa trí tuệ & tra cứu trường đào tạo.", url: "https://huongnghiep360.com/kham-pha/huong-nghiep" },
+  { name: "Hướng Nghiệp Á Âu", desc: "Trắc nghiệm định hướng nghề nghiệp miễn phí theo mật mã Holland Code (RIASEC).", url: "https://huongnghiepaau.edu.vn/trac-nghiem-nghe-nghiep" },
+  { name: "Thầy Quyết Hướng Nghiệp", desc: "Trắc nghiệm Holland (54 câu) & MBTI (60 câu) kèm hướng dẫn đọc kết quả chọn ngành.", url: "https://thayquyethuongnghiep.vn/trac-nghiem" }
+];
+
+const DEFAULT_QUOTES = [
+  { text: "Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ một phần lớn ở công học tập của các em.", author: "Chủ tịch Hồ Chí Minh" },
+  { text: "Học tập là hạt giống của kiến thức, kiến thức là hạt giống của hạnh phúc.", author: "Ngạn ngữ Gruzia" },
+  { text: "Kỷ luật là cầu nối giữa mục tiêu và thành tựu.", author: "Jim Rohn" },
+  { text: "Giáo dục là vũ khí mạnh nhất mà người ta có thể sử dụng để thay đổi cả thế giới.", author: "Nelson Mandela" },
+  { text: "Học không biết chán, dạy người không biết mỏi.", author: "Khổng Tử" },
+  { text: "Thiên tài chỉ có 1% là cảm hứng và 99% là mồ hôi nỗ lực.", author: "Thomas Edison" },
+  { text: "Tương lai thuộc về những ai tin vào vẻ đẹp của những giấc mơ của mình.", author: "Eleanor Roosevelt" },
+  { text: "Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng tập thể lớp.", author: "Ngạn ngữ châu Phi" },
+  { text: "Người thầy tốt nhất là người khơi dậy cảm hứng cho học trò.", author: "Khuyết danh" },
+  { text: "Đừng đợi đến khi hoàn hảo mới bắt đầu, hãy bắt đầu để trở nên hoàn hảo.", author: "Zig Ziglar" },
+  { text: "Thành công không phải là chìa khóa mở cánh cửa hạnh phúc. Hạnh phúc là chìa khóa dẫn tới thành công.", author: "Albert Schweitzer" },
+  { text: "Mỗi ngày tiến bộ 1%, sau một năm bạn sẽ mạnh mẽ hơn gấp 37 lần.", author: "James Clear" },
+  { text: "Tri thức là sức mạnh, nhân cách là ánh sáng.", author: "Châm ngôn giáo dục" },
+  { text: "Không có áp lực, không có kim cương. Thành công rực rỡ bắt đầu từ sự kiên trì hôm nay.", author: "Châm ngôn giáo dục" },
+  { text: "Hãy hướng về phía mặt trời, bóng tối sẽ ngả về phía sau bạn.", author: "Ngạn ngữ" }
+];
+
+const DEFAULT_PINS = [
+  { id: "ADMIN", role: "GVCN (Toàn quyền)", name: "Cô Lê Thị Bích Huyền", scope: "Toàn bộ 8 danh mục & Lớp mới", pin: "202607", level: "admin", groupScope: "ALL" },
+  { id: "LT", role: "Lớp trưởng", name: "Nguyễn Thanh Duyên Hậu", scope: "Xem & chấm điểm toàn lớp", pin: "120700", level: "leader", groupScope: "ALL" },
+  { id: "LPHT", role: "Lớp phó học tập", name: "Nguyễn Khánh Bình", scope: "Xem & chấm điểm thi đua, chuyên cần toàn lớp", pin: "120706", level: "academic", groupScope: "ALL" },
+  { id: "TT1", role: "Tổ trưởng Tổ 1", name: "Bùi Tá Hải", scope: "Thành viên Tổ 1", pin: "120701", level: "group", groupScope: "Tổ 1" },
+  { id: "TT2", role: "Tổ trưởng Tổ 2", name: "Lê Thanh Ngân", scope: "Thành viên Tổ 2", pin: "120702", level: "group", groupScope: "Tổ 2" },
+  { id: "TT3", role: "Tổ trưởng Tổ 3", name: "Phạm Hoàng Ngân", scope: "Thành viên Tổ 3", pin: "120703", level: "group", groupScope: "Tổ 3" },
+  { id: "TT4", role: "Tổ trưởng Tổ 4", name: "Nguyễn Văn Kiệt", scope: "Thành viên Tổ 4", pin: "120704", level: "group", groupScope: "Tổ 4" },
+  { id: "TQ", role: "Thủ quỹ lớp", name: "Phạm Xuân Phương", scope: "Quản lý Quỹ lớp", pin: "120705", level: "treasurer", groupScope: "ALL" }
+];
+
+const EXAM_COMBINATIONS_LIST = [
+  { code: "A00", subjects: "Toán – Vật lí – Hóa học", fields: "Kỹ thuật, Công nghệ, CNTT, Tự động hóa, Quân đội, Kinh tế" },
+  { code: "A01", subjects: "Toán – Vật lí – Tiếng Anh", fields: "CNTT, Kỹ thuật điện – điện tử, Logistics, Kinh tế quốc tế" },
+  { code: "A03", subjects: "Toán – Vật lí – Lịch sử", fields: "Điều khiển & Tự động hóa, Kỹ thuật, Khoa học tự nhiên" },
+  { code: "B00", subjects: "Toán – Hóa học – Sinh học", fields: "Y khoa, Điều dưỡng, Dược học, Kỹ thuật y sinh, Công nghệ sinh học" },
+  { code: "C00", subjects: "Ngữ văn – Lịch sử – Địa lí", fields: "Sư phạm, Luật, Báo chí – Truyền thông, Du lịch, Công an/Quân đội" },
+  { code: "C01", subjects: "Ngữ văn – Toán – Vật lí", fields: "Kỹ thuật, Thương mại điện tử, Kinh tế, Sư phạm, Du lịch" },
+  { code: "C02", subjects: "Ngữ văn – Toán – Hóa học", fields: "Sư phạm, Công nghệ thực phẩm, Môi trường, Kinh tế" },
+  { code: "C03", subjects: "Ngữ văn – Toán – Lịch sử", fields: "Quản trị kinh doanh, Truyền thông, Marketing, Sư phạm, Luật" },
+  { code: "D01", subjects: "Ngữ văn – Toán – Tiếng Anh", fields: "Kinh tế, Tài chính – Ngân hàng, Ngôn ngữ Anh, Truyền thông, Sư phạm" },
+  { code: "D07", subjects: "Toán – Hóa học – Tiếng Anh", fields: "Công nghệ hóa học, Kinh tế, Dược, Logistics" },
+  { code: "D30", subjects: "Ngữ văn – Toán – Tiếng Đức (hoặc Ngoại ngữ khác)", fields: "Du lịch, Kinh tế quốc tế, Logistics, Ngoại ngữ" },
+  { code: "X14 (Nhóm mới)", subjects: "Toán – Vật lí – Tin học", fields: "Công nghệ hàng không, Khoa học máy tính, Trí tuệ nhân tạo (AI)" },
+  { code: "T01 (Năng khiếu)", subjects: "Toán – Sinh học – Năng khiếu TDTT", fields: "Giáo dục thể chất, Huấn luyện thể thao, Quản lý thể thao" }
+];
+
+const DEFAULT_ADMISSION_LINKS = [
+  { school: "Cổng Thông Tin Tuyển Sinh – Bộ GD&ĐT", area: "Toàn quốc", note: "Tra cứu quy chế thi tốt nghiệp THPT, lịch xét tuyển & đề án các trường", url: "https://thisinh.thitotnghiepthpt.edu.vn/" },
+  { school: "ĐHQG TP.HCM (Kỳ thi Đánh giá năng lực)", area: "TP.HCM", note: "Cổng đăng ký thi ĐGNL và tra cứu đề án tuyển sinh các trường thành viên ĐHQG", url: "https://thinangluc.vnuhcm.edu.vn/" },
+  { school: "ĐH Bách khoa – ĐHQG TP.HCM (HCMUT)", area: "TP.HCM", note: "Đề án tuyển sinh các ngành Kỹ thuật, Năng lượng, CNTT", url: "https://tuyensinh.hcmut.edu.vn/" },
+  { school: "ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)", area: "TP.HCM", note: "Tuyển sinh Kỹ thuật điện, Ô tô, In ấn, Truyền thông, Logistics", url: "https://tuyensinh.hcmute.edu.vn/" },
+  { school: "ĐH Kinh tế TP.HCM (UEH)", area: "TP.HCM", note: "Đề án tuyển sinh Kinh tế, Quản trị kinh doanh, Tài chính, TMĐT", url: "https://tuyensinh.ueh.edu.vn/" },
+  { school: "ĐH Kinh tế - Luật – ĐHQG TP.HCM (UEL)", area: "TP.HCM", note: "Đề án tuyển sinh Kinh tế, Kinh doanh quốc tế, Luật", url: "https://tuyensinh.uel.edu.vn/" },
+  { school: "ĐH Sư phạm TP.HCM (HCMUE)", area: "TP.HCM", note: "Tuyển sinh Giáo dục tiểu học, Sư phạm (Chính sách miễn học phí NĐ 116)", url: "https://tuyensinh.hcmue.edu.vn/" },
+  { school: "ĐH KHXH&NV – ĐHQG TP.HCM (HCMUSSH)", area: "TP.HCM", note: "Tuyển sinh Truyền thông, Báo chí, Tổ chức sự kiện, Du lịch", url: "https://tuyensinh.hcmussh.edu.vn/" },
+  { school: "ĐH Công nghiệp TP.HCM (IUH) & ĐH Công Thương (HUIT)", area: "TP.HCM", note: "Cổng tuyển sinh Tự động hóa, Điện tử viễn thông, TMĐT, Logistics", url: "https://tuyensinh.iuh.edu.vn/" },
+  { school: "ĐH Giao thông Vận tải TP.HCM (UTH)", area: "TP.HCM", note: "Đề án tuyển sinh Kỹ thuật ô tô, Xây dựng CT giao thông, Logistics", url: "https://tuyensinh.ut.edu.vn/" },
+  { school: "Đại học Đà Nẵng (Bách khoa, Kinh tế, Sư phạm, Y Dược)", area: "Miền Trung", note: "Cổng thông tin tuyển sinh chung các trường thành viên ĐH Đà Nẵng", url: "https://ts.udn.vn/" },
+  { school: "Đại học Huế (ĐH Y Dược, ĐH Sư phạm Huế)", area: "Miền Trung", note: "Đề án tuyển sinh Y khoa, Điều dưỡng, Sư phạm khu vực Miền Trung", url: "https://tuyensinh.hueuni.edu.vn/" },
+  { school: "Trường Đại học Quy Nhơn (QNU)", area: "Miền Trung", note: "Đề án tuyển sinh Sư phạm, Kinh tế, Kỹ thuật khu vực Nam Trung Bộ", url: "https://tuyensinh.qnu.edu.vn/" },
+  { school: "Tuyển sinh Quân sự – Bộ Quốc phòng (SQ Thông tin, Không quân, Lục quân)", area: "Toàn quốc", note: "Thông tin sơ tuyển, tiêu chuẩn sức khỏe và chỉ tiêu các trường Sĩ quan", url: "https://tuyensinhquansu.vn/" }
+];
+
+const DEFAULT_INCOME_CATEGORIES = [
+  "Quỹ lớp Học kỳ I",
+  "Quỹ lớp Học kỳ II",
+  "Thu tiền photo tài liệu / đề ôn tập",
+  "Thu hoạt động phong trào / ngoại khóa",
+  "Khoản thu khác"
+];
+
+const DEFAULT_EXPENSE_CATEGORIES = [
+  "Photo tài liệu, đề kiểm tra",
+  "Trang trí lớp học & Vệ sinh",
+  "Hoạt động phong trào (20/11, 26/3, Văn nghệ)",
+  "Phần thưởng thi đua Tuần / Tháng",
+  "Thăm hỏi, động viên học sinh",
+  "Khoản chi khác"
+];
+
+// ==================== 2. CẤU TRÚC 8 DANH MỤC LỚN ====================
+function getCategoriesConfig() {
+  const stuCount = state.students.length || 43;
+  return [
+    {
+      id: "cat-1", title: "Tổ chức lớp", icon: "🗂️", theme: "cream",
+      items: [
+        { id: "fn-profiles", icon: "🎓", label: `Hồ sơ chi tiết ${stuCount} học sinh`, keywords: "ho so hoc sinh cha me sdt dia chi to chuc lop" },
+        { id: "fn-groups-list", icon: "👥", label: "Danh sách 4 Tổ & Thành viên", keywords: "to 1 to 2 to 3 to 4 thanh vien to danh sach to chuc lop" },
+        { id: "fn-bcs", icon: "🛡️", label: "Ban cán sự & 4 Tổ trưởng", keywords: "ban can su to truong nhiem vu" },
+        { id: "fn-seating", icon: "🪑", label: "Sơ đồ chỗ ngồi lớp học (48 chỗ)", keywords: "so do cho ngoi ban ghe" }
+      ]
+    },
+    {
+      id: "cat-2", title: "Nề nếp", icon: "📋", theme: "mint",
+      items: [
+        { id: "fn-attendance", icon: "🕒", label: "Điểm danh sĩ số (Sáng/Chiều)", keywords: "diem danh si so chuyen can vang tre" },
+        { id: "fn-discipline", icon: "⚖️", label: "Theo dõi Nề nếp – Kỷ luật", keywords: "ne nep ky luat vi pham dong phuc tac phong" }
+      ]
+    },
+    {
+      id: "cat-3", title: "Thi đua - Xếp loại", icon: "🏆", theme: "cream",
+      items: [
+        { id: "fn-merit-input", icon: "✍️", label: "Nhập Vi phạm × Số lần & Chấm điểm", keywords: "cham diem thi dua cong diem tru diem vi pham" },
+        { id: "fn-merit-summary", icon: "📊", label: "Tổng kết Tuần/Tháng/HK & Vinh danh", keywords: "tong ket tuan thang hoc ky vinh danh top 3 bang vang zalo" },
+        { id: "fn-merit-stats", icon: "📈", label: "Thống kê lỗi vi phạm từng HS", keywords: "thong ke loi vi pham tung hoc sinh" }
+      ]
+    },
+    {
+      id: "cat-4", title: "Tư vấn hướng nghiệp", icon: "🎓", theme: "mint",
+      items: [
+        { id: "fn-career-combos", icon: "🏛️", label: "Các tổ hợp xét tuyển ĐH & Link Đề án tuyển sinh", keywords: "to hop thi dai hoc de an tuyen sinh a00 d01 c00" },
+        { id: "fn-career-ai", icon: "🤖", label: "Trắc nghiệm hướng nghiệp & Trợ lý AI 2027", keywords: "trac nghiem huong nghiep ai chon truong chon nganh nguyen vong" },
+        { id: "fn-academic", icon: "📚", label: "Kết quả học tập & Môn cần hỗ trợ", keywords: "ket qua hoc tap mon ho tro" }
+      ]
+    },
+    {
+      id: "cat-5", title: "Kế hoạch – Quỹ lớp", icon: "📅", theme: "cream",
+      items: [
+        { id: "fn-quick-dash", icon: "⚡", label: "Bảng điều khiển nhanh 1–2 phút mỗi ngày", keywords: "dieu khien nhanh canh bao si so" },
+        { id: "fn-plan", icon: "🗓️", label: "Kế hoạch Tuần – Tháng – Học kỳ", keywords: "ke hoach tuan thang hoc ky" },
+        { id: "fn-fund", icon: "💰", label: "Quản lý Quỹ lớp (Thu & Chi riêng biệt)", keywords: "quy lop thu chi thu quy" }
+      ]
+    },
+    {
+      id: "cat-6", title: "Kết nối", icon: "💬", theme: "mint",
+      items: [
+        { id: "fn-feedback", icon: "💌", label: "Hòm thư Góp ý & Nhắn gửi GVCN", keywords: "gop y nhan gui gvcn an danh" },
+        { id: "fn-parent", icon: "📞", label: "Nhật ký liên lạc Phụ huynh (GVCN)", keywords: "lien lac phu huynh goi dien" },
+        { id: "fn-counseling", icon: "❤️", label: "Sổ theo dõi Tâm tư & Hỗ trợ HS (GVCN)", keywords: "tam tu ho tro hoan canh" }
+      ]
+    },
+    {
+      id: "cat-7", title: "Minh chứng – Báo cáo", icon: "📁", theme: "cream",
+      items: [
+        { id: "fn-notices", icon: "📢", label: "Thông báo, dặn dò chung của lớp", keywords: "thong bao dan do chung" },
+        { id: "fn-evidence", icon: "🗂️", label: "Kho minh chứng & Biên bản lớp", keywords: "kho minh chung bien ban sinh hoat" }
+      ]
+    },
+    {
+      id: "cat-8", title: "Tiện ích", icon: "⚙️", theme: "mint",
+      items: [
+        { id: "fn-sync", icon: "🔄", label: "Đồng bộ 2 chiều Google Trang tính", keywords: "dong bo google sheets apps script sao chep" },
+        { id: "fn-pins", icon: "🔑", label: "Quản lý phân quyền & Mã PIN (GVCN)", keywords: "quan ly phan quyen ma pin" },
+        { id: "fn-newyear", icon: "🆕", label: "Khởi tạo Lớp & Năm học mới", keywords: "khoi tao lop nam hoc moi" }
+      ]
+    }
+  ];
+}
+
+// ==================== 3. TRẠNG THÁI & LƯU TRỮ DỮ LIỆU ====================
+const STORAGE_KEY = "scn_dien_tu_12a07_v4_1";
+
+let state = {
+  classMeta: { className: "12A07", schoolYear: "2026 – 2027", cohort: "2024–2027", sheetId: "14WrPe_8z4YR-4PHzz2HJok3k6ozWud3KqNDWzWtMBEc" },
+  slogan: "“12A07 – ĐOÀN KẾT VỮNG BƯỚC, BẢN LĨNH TIÊN PHONG, CHINH PHỤC ƯỚC MƠ 2027!”",
+  quotes: [],
+  pins: [],
+  students: [],
+  logs: [],
+  attendance: [],
+  discipline: [],
+  bcsTasks: [],
+  plans: [],
+  funds: [],
+  incomeCategories: [],
+  expenseCategories: [],
+  feedbacks: [],
+  parentContacts: [],
+  counseling: [],
+  notices: [],
+  evidences: [],
+  seats: [],
+  flippedView: false,
+  appsScriptUrl: ""
+};
+
+let authSession = { level: "viewer", userName: "Học sinh 12A07", roleTitle: "Chỉ xem", groupScope: "ALL" };
+let quoteIndex = 0;
+let quotePaused = false;
+let activeCategoryId = null;
+let selectedSeatIdx = null;
+let selectedMeritCodes = new Set();
+
+function buildInitialSeats(students) {
+  const arr = new Array(48).fill(null);
+  ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4"].forEach((g, colIdx) => {
+    students.filter(s => s.group === g).forEach((m, mIdx) => {
+      if (mIdx < 12) arr[colIdx * 12 + mIdx] = m.id;
+    });
+  });
+  return arr;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      Object.assign(state, p);
+      if (!state.incomeCategories || !state.incomeCategories.length) state.incomeCategories = [...DEFAULT_INCOME_CATEGORIES];
+      if (!state.expenseCategories || !state.expenseCategories.length) state.expenseCategories = [...DEFAULT_EXPENSE_CATEGORIES];
+      if (!Array.isArray(state.feedbacks)) state.feedbacks = [];
+    } else {
+      resetToDefaults();
+    }
+  } catch (e) {
+    resetToDefaults();
+  }
+}
+
+function resetToDefaults() {
+  state.classMeta = { className: "12A07", schoolYear: "2026 – 2027", cohort: "2024–2027", sheetId: "14WrPe_8z4YR-4PHzz2HJok3k6ozWud3KqNDWzWtMBEc" };
+  state.slogan = "“12A07 – ĐOÀN KẾT VỮNG BƯỚC, BẢN LĨNH TIÊN PHONG, CHINH PHỤC ƯỚC MƠ 2027!”";
+  state.quotes = JSON.parse(JSON.stringify(DEFAULT_QUOTES));
+  state.pins = JSON.parse(JSON.stringify(DEFAULT_PINS));
+  state.students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+  state.logs = JSON.parse(JSON.stringify(VERIFIED_SHEET_LOGS));
+  state.attendance = [
+    { id: "AT1", date: "14/09/2026", session: "Sáng", group: "Tổ 3", name: "Huỳnh Hữu Tuyến", status: "Vắng không phép", reason: "Ghi nhận từ bảng theo dõi T9", recorder: "Phạm Hoàng Ngân" },
+    { id: "AT2", date: "19/09/2026", session: "Sáng", group: "Tổ 3", name: "Đặng Nguyễn Bảo Trân", status: "Vắng có phép", reason: "Gia đình xin phép nghỉ ốm", recorder: "Phạm Hoàng Ngân" }
+  ];
+  state.discipline = [
+    { id: "DC1", date: "15/09/2026", category: "Trang phục", group: "Tổ 4", name: "Mai Ngọc Tuyển", content: "Quên đeo bảng tên đầu giờ", recorder: "Nguyễn Văn Kiệt", status: "Đã xác minh", action: "Nhắc nhở thực hiện đúng nội quy", result: "Đã khắc phục" },
+    { id: "DC2", date: "18/09/2026", category: "Học tập", group: "Tổ 3", name: "Huỳnh Hữu Tuyến", content: "Trễ hạn nộp Link KS", recorder: "Phạm Hoàng Ngân", status: "Chờ GVCN xác minh", action: "Chờ GVCN kiểm tra", result: "Đang theo dõi" }
+  ];
+  state.bcsTasks = [
+    { role: "Lớp trưởng", name: "Nguyễn Thanh Duyên Hậu", group: "Tổ 4", task: "Điều hành chung, xác nhận thi đua 4 tổ", status: "Hoàn thành tốt", comment: "Chủ động, bao quát lớp tốt" },
+    { role: "Bí thư", name: "Phạm Bùi Bảo Thy", group: "Tổ 4", task: "Phụ trách phong trào Đoàn, ngoại khóa", status: "Hoàn thành tốt", comment: "Tích cực tổ chức hoạt động" },
+    { role: "Lớp phó học tập", name: "Nguyễn Khánh Bình", group: "Tổ 1", task: "Theo dõi chuyên cần học tập & chấm điểm", status: "Hoàn thành tốt", comment: "Gương mẫu, trách nhiệm" },
+    { role: "Lớp phó lao động", name: "Huỳnh Hữu Tuyến", group: "Tổ 3", task: "Phân công trực nhật, vệ sinh lớp", status: "Cần cố gắng", comment: "Cần gương mẫu hơn về giờ giấc" },
+    { role: "Thư ký lớp", name: "Cao Thị Ni Vy", group: "Tổ 3", task: "Ghi biên bản SHL & sổ đầu bài", status: "Hoàn thành tốt", comment: "Cẩn thận, đầy đủ" },
+    { role: "Thủ quỹ", name: "Phạm Xuân Phương", group: "Tổ 1", task: "Quản lý thu chi quỹ lớp minh bạch", status: "Hoàn thành tốt", comment: "Rõ ràng, chính xác" },
+    { role: "Cờ đỏ", name: "Vi Minh Thiện", group: "Tổ 2", task: "Kiểm tra tác phong, đồng phục", status: "Hoàn thành tốt", comment: "Công tâm, đúng giờ" },
+    { role: "Tổ trưởng Tổ 1", name: "Bùi Tá Hải", group: "Tổ 1", task: "Theo dõi và chấm thi đua Tổ 1", status: "Hoàn thành tốt", comment: "Tổ 1 ổn định" },
+    { role: "Tổ trưởng Tổ 2", name: "Lê Thanh Ngân", group: "Tổ 2", task: "Theo dõi và chấm thi đua Tổ 2", status: "Hoàn thành tốt", comment: "Báo cáo đúng hạn" },
+    { role: "Tổ trưởng Tổ 3", name: "Phạm Hoàng Ngân", group: "Tổ 3", task: "Theo dõi và chấm thi đua Tổ 3", status: "Hoàn thành tốt", comment: "Theo sát tình hình tổ" },
+    { role: "Tổ trưởng Tổ 4", name: "Nguyễn Văn Kiệt", group: "Tổ 4", task: "Theo dõi và chấm thi đua Tổ 4", status: "Hoàn thành tốt", comment: "Tổ 4 dẫn đầu thi đua" }
+  ];
+  state.plans = [
+    { id: "PL1", time: "Thứ 2 hằng tuần", content: "Kiểm tra đồng phục, bảng tên đầu tuần", owner: "Lớp trưởng & Cờ đỏ", status: "Đang thực hiện" },
+    { id: "PL2", time: "Thứ 6 hằng tuần", content: "Chốt bảng theo dõi thi đua trên Google Sheets", owner: "4 Tổ trưởng", status: "Chưa thực hiện" },
+    { id: "PL3", time: "Thứ 7 (Tiết SHL)", content: "Tổng kết tuần, tuyên dương Top 3 & gửi biên bản Zalo PH", owner: "GVCN Cô Bích Huyền", status: "Chưa thực hiện" }
+  ];
+  state.incomeCategories = [...DEFAULT_INCOME_CATEGORIES];
+  state.expenseCategories = [...DEFAULT_EXPENSE_CATEGORIES];
+  state.funds = [
+    { id: "FD1", date: "08/09/2026", type: "Thu", category: "Quỹ lớp Học kỳ I", desc: "Thu quỹ lớp đầu năm (43 HS × 100.000đ)", amount: 4300000, person: "Phạm Xuân Phương" },
+    { id: "FD2", date: "15/09/2026", type: "Chi", category: "Trang trí lớp học & Vệ sinh", desc: "Mua chổi, khăn lau bảng, sổ đầu bài", amount: 320000, person: "Phạm Xuân Phương" }
+  ];
+  state.feedbacks = [
+    { id: "FB1", date: "12/12/2026", senderType: "Học sinh lớp 12A07", senderName: "Ẩn danh", content: "Em mong lớp mình tổ chức thêm buổi chia sẻ kinh nghiệm ôn thi khối A00 và D01 trước kỳ thi HK I ạ!", reply: "Cô cảm ơn ý kiến rất hay của em! Tiết SHL tuần tới cô sẽ mời các bạn học tốt chia sẻ phương pháp ôn tập nhé." }
+  ];
+  state.parentContacts = [
+    { date: "20/09/2026", student: "Huỳnh Hữu Tuyến (Tổ 3)", content: "Trao đổi với phụ huynh về chuyên cần và nộp khảo sát đúng hạn", result: "Phụ huynh phối hợp nhắc nhở", followUp: "Theo dõi thêm trong tháng" }
+  ];
+  state.counseling = [
+    { student: "Nguyễn Thanh Duyên Hậu (Tổ 4)", category: "Hoàn cảnh & Hướng nghiệp", note: "Bố đã mất, mẹ làm nông; định hướng Sư phạm Tiểu học ĐH SP TP.HCM", action: "Tư vấn chính sách miễn học phí NĐ 116", result: "Em học tập tốt, gương mẫu" }
+  ];
+  state.notices = [
+    { id: "NT1", date: "13/12/2026", title: "Nhắc nhở ôn tập kiểm tra cuối Học kỳ I", content: "Các tổ trưởng đôn đốc thành viên hoàn thành đề cương ôn tập đúng hạn, giữ trật tự giờ truy bài." }
+  ];
+  state.evidences = [
+    { type: "Bảng theo dõi thi đua", title: "Bảng Theo Dõi Thi Đua Lớp 12A07 (Google Sheets)", date: "2026–2027", note: "Gồm 43 HS, 29 tiêu chí chuẩn (Gốc 40đ/tháng)", url: "https://docs.google.com/spreadsheets/d/14WrPe_8z4YR-4PHzz2HJok3k6ozWud3KqNDWzWtMBEc/edit" }
+  ];
+  state.seats = buildInitialSeats(state.students);
+  state.flippedView = false;
+  state.appsScriptUrl = "";
+  saveState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const box = document.getElementById("toastBox");
+  if (!box) return;
+  box.textContent = msg;
+  box.style.display = "block";
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => { box.style.display = "none"; }, 3200);
+}
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
+}
+
+function formatDateVN(iso) {
+  if (!iso || !iso.includes("-")) return iso;
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function removeVietnameseTones(str) {
+  return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+}
+
+// ==================== 4. ĐỒNG HỒ, CHÂM NGÔN, SLOGAN & 8 THẺ DANH MỤC ====================
+function applyClassIdentityUI() {
+  const cls = state.classMeta.className || "12A07";
+  const yr = state.classMeta.schoolYear || "2026 – 2027";
+  const cohort = state.classMeta.cohort || "2024–2027";
+  document.getElementById("headerBadgeShort").textContent = cls.replace(/\s+/g, "").slice(0, 5);
+  document.getElementById("headerBrandSub").textContent = `TRƯỜNG THPT SỐ 1 TƯ NGHĨA • QUẢNG NGÃI • NĂM HỌC ${yr}`;
+  document.getElementById("headerBrandTitle").textContent = `SỔ CHỦ NHIỆM ĐIỆN TỬ – LỚP ${cls}`;
+  document.getElementById("heroMemberCountText").textContent = `Tập thể ${state.students.length} thành viên • Kỷ luật – Tự giác – Sáng tạo`;
+  document.getElementById("heroCohortTag").textContent = `★ Niên khóa ${cohort}`;
+  document.getElementById("footerClassText").textContent = `Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Điện Tử Lớp ${cls} (v4.1)`;
+}
+
+function updateLiveClock() {
+  const now = new Date();
+  const days = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mo = String(now.getMonth() + 1).padStart(2, "0");
+  const yy = now.getFullYear();
+  document.getElementById("liveClockTime").textContent = `${hh}:${mm}:${ss}`;
+  document.getElementById("liveClockDate").textContent = `${days[now.getDay()]}, ${dd}/${mo}/${yy}`;
+}
+
+function renderQuoteAndSlogan() {
+  document.getElementById("sloganTextDisplay").textContent = state.slogan;
+  const total = state.quotes.length || 1;
+  const q = state.quotes[quoteIndex % total] || DEFAULT_QUOTES[0];
+  document.getElementById("quoteCounterBadge").textContent = `✨ Góc Châm Ngôn Tuổi 18 (${(quoteIndex % total) + 1}/${total})`;
+  document.getElementById("quoteContentDisplay").textContent = `“${q.text}”`;
+  document.getElementById("quoteAuthorDisplay").textContent = `— ${q.author}`;
+}
+
+function nextQuote() {
+  quoteIndex = (quoteIndex + 1) % (state.quotes.length || 1);
+  renderQuoteAndSlogan();
+}
+
+function toggleQuotePause() {
+  quotePaused = !quotePaused;
+  document.getElementById("btnPauseQuote").textContent = quotePaused ? "▶ Tiếp tục" : "⏸ Tạm dừng";
+}
+
+function openSloganModal() {
+  if (authSession.level !== "admin") return;
+  document.getElementById("sloganInputBox").value = state.slogan;
+  document.getElementById("sloganModal").classList.add("open");
+}
+
+function saveSloganModal() {
+  const val = document.getElementById("sloganInputBox").value.trim();
+  if (!val) return;
+  state.slogan = val;
+  saveState();
+  renderQuoteAndSlogan();
+  closeModal("sloganModal");
+  showToast("Đã cập nhật Slogan mới!");
+}
+
+function openAddQuoteModal() {
+  document.getElementById("newQuoteText").value = "";
+  document.getElementById("newQuoteAuthor").value = "";
+  document.getElementById("quoteModal").classList.add("open");
+}
+
+function saveNewQuote() {
+  const txt = document.getElementById("newQuoteText").value.trim();
+  const auth = document.getElementById("newQuoteAuthor").value.trim() || "Khuyết danh";
+  if (!txt) return;
+  state.quotes.push({ text: txt, author: auth });
+  quoteIndex = state.quotes.length - 1;
+  saveState();
+  renderQuoteAndSlogan();
+  closeModal("quoteModal");
+  showToast("Đã thêm câu châm ngôn mới!");
+}
+
+function renderCategoryCards() {
+  const cats = getCategoriesConfig();
+  const grid = document.getElementById("categoryCardsGrid");
+  grid.innerHTML = cats.map(cat => `
+    <div class="cat-card-wrap">
+      <div class="cat-card ${cat.theme} ${activeCategoryId === cat.id ? 'active-card' : ''}" onclick="toggleCategoryDropdown('${cat.id}')">
+        <div class="cat-card-inner">
+          <div class="cat-icon">${cat.icon}</div>
+          <div class="cat-title">${cat.title}</div>
+          <div class="cat-count">${cat.items.length} mục ▾</div>
+        </div>
+      </div>
+      <div class="cat-dropdown ${activeCategoryId === cat.id ? 'open' : ''}" id="dd-${cat.id}">
+        <div class="cat-dropdown-header">
+          <span class="cat-dropdown-title">${cat.icon} ${cat.title}</span>
+          <button class="btn btn-sm btn-outline" onclick="event.stopPropagation(); closeAllDropdowns()">✕</button>
+        </div>
+        <div class="cat-dropdown-list">
+          ${cat.items.map(it => `
+            <button class="sub-btn" onclick="event.stopPropagation(); closeAllDropdowns(); openFunction('${it.id}')">
+              <span>${it.icon}</span>
+              <span>${it.label}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleCategoryDropdown(catId) {
+  activeCategoryId = (activeCategoryId === catId) ? null : catId;
+  renderCategoryCards();
+}
+
+function closeAllDropdowns() {
+  activeCategoryId = null;
+  renderCategoryCards();
+}
+
+function closeWorkspace() {
+  document.getElementById("workspacePanel").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleSmartSearch(rawVal) {
+  const dd = document.getElementById("searchDropdown");
+  const q = removeVietnameseTones(String(rawVal || "").trim());
+  if (!q) {
+    dd.classList.remove("open");
+    return;
+  }
+  const hits = [];
+  getCategoriesConfig().forEach(cat => {
+    cat.items.forEach(it => {
+      if (removeVietnameseTones(`${cat.title} ${it.label} ${it.keywords}`).includes(q)) {
+        hits.push({ type: "func", id: it.id, label: it.label, icon: it.icon, sub: cat.title });
+      }
+    });
+  });
+  state.students.forEach(s => {
+    if (removeVietnameseTones(`${s.name} ${s.id} ${s.group} ${s.role}`).includes(q)) {
+      hits.push({ type: "stu", id: s.id, label: `${s.name} (${s.group})`, icon: "👤", sub: `${s.id} • ${s.role}` });
+    }
+  });
+
+  if (!hits.length) {
+    dd.innerHTML = `<div style="padding:10px; color:var(--muted);">Không tìm thấy kết quả phù hợp.</div>`;
+  } else {
+    dd.innerHTML = hits.slice(0, 12).map(h => `
+      <div class="sr-item" onclick="document.getElementById('searchDropdown').classList.remove('open'); ${h.type === 'func' ? `openFunction('${h.id}')` : `openStudentModal('${h.id}')`}">
+        <span>${h.icon} <b>${h.label}</b></span>
+        <span class="badge badge-gold">${h.sub}</span>
+      </div>
+    `).join("");
+  }
+  dd.classList.add("open");
+}
+
+// ==================== 5. PHÂN QUYỀN MÃ PIN ====================
+function openPinOrLockModal() {
+  if (authSession.level === "viewer") {
+    document.getElementById("pinInput").value = "";
+    document.getElementById("pinErrText").style.display = "none";
+    document.getElementById("pinModal").classList.add("open");
+    setTimeout(() => document.getElementById("pinInput").focus(), 80);
+  } else {
+    document.getElementById("lockConfirmDesc").textContent = `Bạn đang đăng nhập với quyền: ${authSession.roleTitle} – ${authSession.userName}. Bạn có muốn khóa về chế độ Chỉ xem không?`;
+    document.getElementById("lockConfirmModal").classList.add("open");
+  }
+}
+
+function submitPin() {
+  const val = document.getElementById("pinInput").value.trim();
+  const found = state.pins.find(p => p.pin === val);
+  if (!found) {
+    document.getElementById("pinErrText").style.display = "block";
+    return;
+  }
+  authSession = { level: found.level, userName: found.name, roleTitle: found.role, groupScope: found.groupScope || "ALL" };
+  closeModal("pinModal");
+  updateRoleUI();
+  showToast(`Đã mở khóa quyền: ${found.role} (${found.name})`);
+}
+
+function confirmLockRole() {
+  authSession = { level: "viewer", userName: `Học sinh ${state.classMeta.className}`, roleTitle: "Chỉ xem", groupScope: "ALL" };
+  selectedSeatIdx = null;
+  closeModal("lockConfirmModal");
+  updateRoleUI();
+  showToast("Đã khóa về chế độ Chỉ xem.");
+}
+
+function updateRoleUI() {
+  const btn = document.getElementById("pinStatusBtn");
+  const icon = document.getElementById("pinIcon");
+  const txt = document.getElementById("pinRoleText");
+  btn.className = "pin-pill";
+
+  if (authSession.level === "admin") {
+    btn.classList.add("unlocked-admin");
+    icon.textContent = "👑";
+    txt.textContent = `GVCN: ${authSession.userName}`;
+  } else if (authSession.level !== "viewer") {
+    btn.classList.add("unlocked-bcs");
+    icon.textContent = "🔓";
+    txt.textContent = `${authSession.roleTitle}: ${authSession.userName}`;
+  } else {
+    icon.textContent = "🔒";
+    txt.textContent = `Học sinh ${state.classMeta.className} (Chỉ xem)`;
+  }
+
+  const isAdmin = authSession.level === "admin";
+  const isEditor = authSession.level !== "viewer";
+  document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("readonly-hidden", !isAdmin));
+  document.querySelectorAll(".editor-only").forEach(el => el.classList.toggle("readonly-hidden", !isEditor));
+}
+
+function getScopedStudents() {
+  if (authSession.level === "group" && authSession.groupScope !== "ALL") {
+    return state.students.filter(s => s.group === authSession.groupScope);
+  }
+  return state.students;
+}
+
+function buildGroupedStudentOptions(studentsList, groupFilter = "ALL") {
+  const groups = groupFilter === "ALL" ? ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4"] : [groupFilter];
+  return groups.map(g => {
+    const members = studentsList.filter(s => s.group === g);
+    if (!members.length) return "";
+    const opts = members.map(s => {
+      const roleTag = s.role && s.role !== "Thành viên" ? ` (${s.role})` : "";
+      return `<option value="${s.id}">${s.name}${roleTag}</option>`;
+    }).join("");
+    return `<optgroup label="${g} (${members.length} HS)">${opts}</optgroup>`;
+  }).join("");
+}
+
+function filterSingleSelectByGroup(groupSelId, stuSelId) {
+  const gVal = document.getElementById(groupSelId).value;
+  const scoped = getScopedStudents();
+  document.getElementById(stuSelId).innerHTML = buildGroupedStudentOptions(scoped, gVal);
+}
+
+// ==================== 6. TÍNH TOÁN THI ĐUA (ĐIỂM GỐC 40Đ) ====================
+function computeMeritAnalytics(filteredLogs, baseScore = 40) {
+  const map = {};
+  state.students.forEach(s => {
+    map[s.name] = { ...s, plusPts: 0, minusPts: 0, meritCount: 0, demeritCount: 0, totalScore: baseScore, items: [] };
+  });
+  filteredLogs.forEach(l => {
+    const st = map[l.name];
+    if (!st) return;
+    const p = Number(l.pts) || 0;
+    if (p > 0) { st.plusPts += p; st.meritCount++; }
+    else if (p < 0) { st.minusPts += p; st.demeritCount++; }
+    st.totalScore += p;
+    st.items.push(l);
+  });
+  const stuArr = Object.values(map).sort((a, b) => b.totalScore - a.totalScore || b.plusPts - a.plusPts);
+  // Xác định Tổ của từng HS theo giai đoạn (Phan Hoàng Nhân: Tháng 9,10,11 ở Tổ 3; từ Tháng 12 sang Tổ 4)
+  const isT9To11 = filteredLogs.length > 0 && filteredLogs.every(l => ["9", "10", "11"].includes(String(l.month)));
+  const getEffectiveGroup = (stu) => {
+    if (stu.name === "Phan Hoàng Nhân" && isT9To11) return "Tổ 3";
+    return stu.group;
+  };
+  const groups = ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4"].map(gName => {
+    const mem = stuArr.filter(s => getEffectiveGroup(s) === gName);
+    const plusPts = mem.reduce((a, b) => a + b.plusPts, 0);
+    const minusPts = mem.reduce((a, b) => a + b.minusPts, 0);
+    const avgScore = +(mem.reduce((a, b) => a + b.totalScore, 0) / (mem.length || 1)).toFixed(2);
+    return { group: gName, count: mem.length, plusPts, minusPts, avgScore };
+  }).sort((a, b) => b.avgScore - a.avgScore);
+  return { stuArr, groups };
+}
+
+function formatGroupedDetailItems(itemsList) {
+  const grouped = {};
+  itemsList.forEach(it => {
+    const key = `${it.content}|${it.pts}`;
+    if (!grouped[key]) grouped[key] = { content: it.content, pts: it.pts, count: 0, dates: [] };
+    grouped[key].count++;
+    if (it.date) grouped[key].dates.push(it.date);
+  });
+  return Object.values(grouped).map(g => {
+    const sign = g.pts > 0 ? `+${g.pts}đ` : `${g.pts}đ`;
+    const times = g.count > 1 ? ` × ${g.count} lần` : "";
+    return `<li><b>${g.content}</b> (${sign}${times}) <small style="color:var(--muted);">[${g.dates.join(", ")}]</small></li>`;
+  }).join("");
+}
+
+function triggerFireworksCelebration() {
+  const canvas = document.getElementById("fireworksCanvas");
+  if (!canvas) return;
+  canvas.style.display = "block";
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext("2d");
+  const particles = [];
+  const colors = ["#fbbf24", "#f59e0b", "#ef4444", "#10b981", "#3b82f6", "#ec4899"];
+
+  for (let b = 0; b < 5; b++) {
+    const cx = canvas.width * (0.2 + Math.random() * 0.6);
+    const cy = canvas.height * (0.18 + Math.random() * 0.35);
+    for (let i = 0; i < 42; i++) {
+      const angle = (Math.PI * 2 * i) / 42;
+      const speed = 2 + Math.random() * 4.5;
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+
+  let frame = 0;
+  function animate() {
+    frame++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.06;
+      p.alpha -= 0.016;
+      if (p.alpha > 0) {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    if (frame < 75) requestAnimationFrame(animate);
+    else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.display = "none";
+    }
+  }
+  animate();
+}
+
+// ==================== 7. ĐIỀU HƯỚNG & HIỂN THỊ TỪNG CHỨC NĂNG ====================
+function openFunction(fnId) {
+  const ws = document.getElementById("workspacePanel");
+  const titleEl = document.getElementById("workspaceTitle");
+  const bodyEl = document.getElementById("workspaceContent");
+  const cls = state.classMeta.className || "12A07";
+  const yr = state.classMeta.schoolYear || "2026 – 2027";
+  const stuCount = state.students.length;
+  const isAdmin = authSession.level === "admin";
+  const isEditor = authSession.level !== "viewer";
+  const todayISO = new Date().toISOString().split("T")[0];
+
+  ws.classList.add("open");
+
+  if (fnId === "fn-profiles") {
+    titleEl.textContent = `Hồ Sơ Chi Tiết ${stuCount} Học Sinh – Lớp ${cls} (${yr})`;
+    bodyEl.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <select id="profFilterGroup" style="width:auto;" onchange="renderProfilesTable()">
+          <option value="ALL">Tất cả 4 Tổ</option>
+          <option value="Tổ 1">Tổ 1</option><option value="Tổ 2">Tổ 2</option><option value="Tổ 3">Tổ 3</option><option value="Tổ 4">Tổ 4</option>
+        </select>
+        <select id="profFilterRole" style="width:auto;" onchange="renderProfilesTable()">
+          <option value="ALL">Tất cả học sinh</option>
+          <option value="BCS">Ban cán sự & Tổ trưởng</option>
+          <option value="SPECIAL">Hoàn cảnh / Lưu ý</option>
+        </select>
+        <input type="text" id="profSearchIn" placeholder="🔍 Tìm tên học sinh, MSHS, địa chỉ..." style="max-width:280px;" oninput="renderProfilesTable()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>STT</th><th>Họ và tên (MSHS)</th><th>Ngày sinh / GT</th><th>Tổ / Chức vụ</th><th>Thông tin Gia đình</th><th>Địa chỉ</th><th>Định hướng ĐH</th><th>Chi tiết</th></tr></thead>
+          <tbody id="profilesTbody"></tbody>
+        </table>
+      </div>
+    `;
+    renderProfilesTable();
+  }
+
+  else if (fnId === "fn-groups-list") {
+    titleEl.textContent = `Danh Sách 4 Tổ & Thành Viên Lớp ${cls} (${stuCount} Học Sinh)`;
+    bodyEl.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <input type="text" id="groupMemberSearchIn" placeholder="🔍 Tìm nhanh tên thành viên trong 4 Tổ..." style="max-width:300px;" oninput="filterFourGroupsAccordion(this.value)">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-teal" onclick="toggleAllFourGroups(true)">📂 Mở tất cả 4 Tổ</button>
+          <button class="btn btn-sm btn-outline" onclick="toggleAllFourGroups(false)">📁 Thu gọn tất cả</button>
+        </div>
+      </div>
+      <div id="fourGroupsAccordionContainer">
+        ${buildFourGroupsAccordionHtml()}
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-bcs") {
+    titleEl.textContent = `Ban Cán Sự Lớp & Đội Ngũ 4 Tổ Trưởng – Lớp ${cls} (${yr})`;
+    bodyEl.innerHTML = `
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead><tr><th>Chức vụ</th><th>Họ và tên</th><th>Tổ</th><th>Nhiệm vụ được giao</th><th>Tiến độ</th><th>Nhận xét của GVCN</th>${isAdmin ? '<th>Đánh giá</th>' : ''}</tr></thead>
+          <tbody>
+            ${state.bcsTasks.map((b, i) => `
+              <tr>
+                <td><span class="badge badge-teal">${b.role}</span></td>
+                <td><b>${b.name}</b></td>
+                <td>${b.group}</td>
+                <td>${b.task}</td>
+                <td><span class="badge ${b.status === 'Hoàn thành tốt' ? 'badge-plus' : 'badge-gold'}">${b.status}</span></td>
+                <td>${b.comment}</td>
+                ${isAdmin ? `<td><button class="btn btn-sm btn-outline" onclick="openBcsEvalModal(${i})">Sửa</button></td>` : ''}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <h4 style="color:var(--navy); margin-bottom:10px;">👥 Danh Sách Thành Viên 4 Tổ (Bấm vào từng Tổ để thả xuống)</h4>
+      ${buildFourGroupsAccordionHtml()}
+    `;
+  }
+
+  else if (fnId === "fn-seating") {
+    titleEl.textContent = `Sơ Đồ Chỗ Ngồi Lớp ${cls} (4 Dãy × 6 Bàn Đôi = 48 Vị Trí)`;
+    const canEditSeat = isEditor && authSession.level !== "treasurer";
+    bodyEl.innerHTML = `
+      ${canEditSeat ? `
+        <div class="alert-note info no-print">
+          <b>Chế độ chỉnh sửa chỗ ngồi đang bật:</b> Cô có thể <b>kéo thả</b> thẻ học sinh sang ghế khác, hoặc <b>bấm chọn ghế 1 &rarr; bấm ghế 2</b> để hoán đổi, hoặc bấm nút <b>✏️ Gán/Đổi HS</b> ở thanh dưới để chọn tên học sinh xếp vào ghế bất kỳ.
+        </div>
+      ` : `
+        <div class="alert-note no-print">
+          <b>Chế độ Chỉ xem:</b> Mở khóa bằng mã PIN GVCN (<code>202607</code>) hoặc Ban cán sự để thay đổi vị trí chỗ ngồi.
+        </div>
+      `}
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;" class="no-print">
+        <button class="btn btn-sm btn-outline" onclick="state.flippedView=!state.flippedView; renderSeatsGrid()">🔄 Đảo góc nhìn (Bục giảng / Cuối lớp)</button>
+        ${canEditSeat ? `
+          <button class="btn btn-sm btn-teal" onclick="openAssignSeatModal()">✏️ Gán / Đổi HS vào ghế</button>
+          <button class="btn btn-sm btn-outline" onclick="clearSelectedSeatSlot()">🧹 Xóa trống ghế đang chọn</button>
+          <button class="btn btn-sm btn-outline" onclick="state.seats=buildInitialSeats(state.students); selectedSeatIdx=null; saveState(); renderSeatsGrid(); showToast('Đã xếp lại theo Tổ 1–4!')">Xếp theo Tổ 1–4</button>
+          <button class="btn btn-sm btn-navy" onclick="saveState(); showToast('Đã lưu sơ đồ chỗ ngồi!')">💾 Lưu sơ đồ</button>
+        ` : ''}
+        <button class="btn btn-sm btn-outline" onclick="window.print()">🖨️ In Sơ Đồ</button>
+      </div>
+      <div id="seatSelectionBanner" style="display:none; background:#fef3c7; border:1.5px solid #d97706; border-radius:10px; padding:8px 12px; margin-bottom:10px; font-weight:700; color:#92400e;" class="no-print"></div>
+      <div id="seatTopAnchor">
+        <div class="board-banner">BẢNG XANH LỚP ${cls}</div>
+        <div class="teacher-desk">BÀN GIÁO VIÊN & MÁY TÍNH</div>
+      </div>
+      <div class="classroom-grid" id="seatsGridContainer"></div>
+      <div id="seatBottomAnchor" style="display:none; margin-top:14px;">
+        <div class="teacher-desk" style="margin-left:auto;">BÀN GIÁO VIÊN & MÁY TÍNH</div>
+        <div class="board-banner" style="margin-top:10px; margin-bottom:0;">BẢNG XANH LỚP ${cls}</div>
+      </div>
+    `;
+    renderSeatsGrid();
+  }
+
+  else if (fnId === "fn-attendance") {
+    titleEl.textContent = `Điểm Danh Sĩ Số & Chuyên Cần Hằng Ngày – Lớp ${cls}`;
+    const scoped = getScopedStudents();
+    const canAtt = isEditor && authSession.level !== "treasurer";
+    bodyEl.innerHTML = `
+      ${canAtt ? `
+        <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:16px;">
+          <div class="form-grid">
+            <div><label>Ngày điểm danh</label><input type="date" id="attDateIn" value="${todayISO}"></div>
+            <div><label>Buổi học</label><select id="attSessionIn"><option>Sáng</option><option>Chiều</option></select></div>
+            <div>
+              <label>Lọc theo Tổ</label>
+              <select id="attGroupFilter" onchange="filterSingleSelectByGroup('attGroupFilter','attStuIn')">
+                <option value="ALL">Tất cả 4 Tổ</option>
+                <option value="Tổ 1">Tổ 1</option><option value="Tổ 2">Tổ 2</option><option value="Tổ 3">Tổ 3</option><option value="Tổ 4">Tổ 4</option>
+              </select>
+            </div>
+            <div><label>Học sinh (Danh sách theo Tổ)</label><select id="attStuIn">${buildGroupedStudentOptions(scoped)}</select></div>
+            <div>
+              <label>Trạng thái</label>
+              <select id="attStatusIn">
+                <option>Vắng có phép</option><option>Vắng không phép</option><option>Đi muộn</option><option>Về sớm</option><option>Có mặt</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:10px;"><label>Lý do / Xác nhận từ phụ huynh</label><input type="text" id="attReasonIn" placeholder="VD: Gia đình xin phép nghỉ ốm..."></div>
+          <button class="btn btn-teal" onclick="addAttendance()">💾 Lưu Điểm Danh</button>
+        </div>
+      ` : ''}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ngày</th><th>Buổi</th><th>Tổ</th><th>Họ và tên</th><th>Tình trạng</th><th>Lý do</th><th>Người ghi</th></tr></thead>
+          <tbody>
+            ${state.attendance.map(a => `
+              <tr>
+                <td>${a.date}</td><td>${a.session}</td><td>${a.group}</td><td><b>${a.name}</b></td>
+                <td><span class="badge ${a.status === 'Vắng không phép' ? 'badge-minus' : (a.status === 'Có mặt' ? 'badge-plus' : 'badge-gold')}">${a.status}</span></td>
+                <td>${a.reason || '—'}</td><td>${a.recorder}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-discipline") {
+    titleEl.textContent = `Theo Dõi Nề Nếp – Kỷ Luật Lớp ${cls}`;
+    const scoped = getScopedStudents();
+    const canDisc = isEditor && authSession.level !== "treasurer";
+    bodyEl.innerHTML = `
+      ${canDisc ? `
+        <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:16px;">
+          <div class="form-grid">
+            <div><label>Ngày ghi nhận</label><input type="date" id="discDateIn" value="${todayISO}"></div>
+            <div><label>Nhóm nề nếp</label><select id="discCatIn"><option>Trang phục</option><option>Tác phong</option><option>Vệ sinh</option><option>Học tập</option><option>Ý thức</option><option>Tiến bộ</option></select></div>
+            <div>
+              <label>Lọc theo Tổ</label>
+              <select id="discGroupFilter" onchange="filterSingleSelectByGroup('discGroupFilter','discStuIn')">
+                <option value="ALL">Tất cả 4 Tổ</option>
+                <option value="Tổ 1">Tổ 1</option><option value="Tổ 2">Tổ 2</option><option value="Tổ 3">Tổ 3</option><option value="Tổ 4">Tổ 4</option>
+              </select>
+            </div>
+            <div><label>Học sinh (Danh sách theo Tổ)</label><select id="discStuIn">${buildGroupedStudentOptions(scoped)}</select></div>
+          </div>
+          <div style="margin-bottom:10px;"><label>Nội dung sự việc</label><input type="text" id="discContentIn" placeholder="Mô tả khách quan sự việc..."></div>
+          <button class="btn btn-navy" onclick="addDiscipline()">Gửi Ghi Nhận Nề Nếp</button>
+        </div>
+      ` : ''}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ngày</th><th>Nhóm</th><th>Học sinh (Tổ)</th><th>Nội dung</th><th>Người ghi</th><th>Trạng thái & Hướng xử lý</th><th>Kết quả</th>${isAdmin ? '<th>Duyệt</th>' : ''}</tr></thead>
+          <tbody>
+            ${state.discipline.map((d, i) => `
+              <tr>
+                <td>${d.date}</td><td><span class="badge badge-navy">${d.category}</span></td><td><b>${d.name}</b> (${d.group})</td>
+                <td>${d.content}</td><td>${d.recorder}</td>
+                <td><span class="badge ${d.status === 'Đã xác minh' ? 'badge-plus' : 'badge-gold'}">${d.status}</span><br><small>${d.action}</small></td>
+                <td>${d.result}</td>
+                ${isAdmin ? `<td><button class="btn btn-sm btn-primary" onclick="openVerifyDisciplineModal(${i})">Xác minh</button></td>` : ''}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-merit-input") {
+    titleEl.textContent = `Nhập Vi Phạm × Số Lần & Chấm Điểm Thi Đua (Chuẩn Google Sheets)`;
+    const scoped = getScopedStudents();
+    const canMerit = isEditor && authSession.level !== "treasurer";
+    selectedMeritCodes.clear();
+    let wOpts = "";
+    for (let w = 1; w <= 35; w++) {
+      const mOfW = w <= 4 ? 9 : w <= 8 ? 10 : w <= 12 ? 11 : w <= 16 ? 12 : w <= 20 ? 1 : w <= 24 ? 2 : w <= 28 ? 3 : w <= 32 ? 4 : 5;
+      wOpts += `<option value="Tuần ${w}" ${w === 14 ? 'selected' : ''}>Tuần ${w} (Tháng ${mOfW})</option>`;
+    }
+
+    const ltObj = state.students.find(s => s.role && s.role.toLowerCase().includes("lớp trưởng"));
+    const lphtObj = state.students.find(s => s.role && s.role.toLowerCase().includes("lớp phó học tập"));
+    const ltName = ltObj ? ltObj.name : "Nguyễn Thanh Duyên Hậu";
+    const lphtName = lphtObj ? lphtObj.name : "Nguyễn Khánh Bình";
+
+    bodyEl.innerHTML = `
+      ${!canMerit ? `<div class="alert-note">Bạn đang ở chế độ <b>Chỉ xem</b>. Vui lòng mở khóa bằng mã PIN của GVCN, Lớp trưởng, Lớp phó học tập hoặc 4 Tổ trưởng để chấm điểm.</div>` : `
+        <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:16px;">
+          <div class="form-grid">
+            <div><label>Ngày ghi nhận</label><input type="date" id="mDateIn" value="${todayISO}"></div>
+            <div><label>Tuần học (Chuẩn 1–35)</label><select id="mWeekIn" onchange="syncMonthFromWeekSelect()">${wOpts}</select></div>
+            <div>
+              <label>Tháng</label>
+              <select id="mMonthIn">
+                <option value="9">Tháng 9 (T1–4)</option><option value="10">Tháng 10 (T5–8)</option><option value="11">Tháng 11 (T9–12)</option>
+                <option value="12" selected>Tháng 12 (T13–16)</option><option value="1">Tháng 1 (T17–20)</option><option value="2">Tháng 2 (T21–24)</option>
+                <option value="3">Tháng 3 (T25–28)</option><option value="4">Tháng 4 (T29–32)</option><option value="5">Tháng 5 (T33–35)</option>
+              </select>
+            </div>
+            <div>
+              <label>Tiêu chí (29 mục chuẩn)</label>
+              <select id="mCritIn">${CRITERIA_LIST.map((c, idx) => `<option value="${idx}">[${c.type}] ${c.label} (${c.pts > 0 ? '+' + c.pts : c.pts}đ)</option>`).join("")}</select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div><label>Số lần thực hiện / vi phạm (× hệ số)</label><input type="number" id="mCountIn" min="1" max="20" value="1"></div>
+            <div><label>Người chấm</label><input type="text" id="mCheckerIn" value="${authSession.userName}"></div>
+            <div>
+              <label>Người xác nhận</label>
+              <select id="mVerifierIn">
+                <option value="${ltName}">${ltName}</option>
+                <option value="${lphtName}">${lphtName}</option>
+              </select>
+            </div>
+            <div><label>Ghi chú</label><input type="text" id="mNoteIn" placeholder="VD: Link KS..."></div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <label style="margin:0;">Chọn học sinh áp dụng (Danh sách thả theo Tổ):</label>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <select id="meritGroupDropdown" style="width:auto;" onchange="filterMeritGroupsView()">
+                  <option value="ALL">📂 Tất cả 4 Tổ</option>
+                  <option value="Tổ 1">📂 Chỉ xem Tổ 1</option>
+                  <option value="Tổ 2">📂 Chỉ xem Tổ 2</option>
+                  <option value="Tổ 3">📂 Chỉ xem Tổ 3</option>
+                  <option value="Tổ 4">📂 Chỉ xem Tổ 4</option>
+                </select>
+                <input type="text" id="meritStuSearch" placeholder="🔍 Tìm tên HS..." style="width:185px;" oninput="filterMeritGroupsView()">
+                <button type="button" class="btn btn-sm btn-outline" onclick="selectVisibleMeritStudents()">Chọn tất cả đang hiện</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="clearAllMeritStudents()">Bỏ chọn (<span id="meritSelCountBadge">0</span>)</button>
+              </div>
+            </div>
+            <div id="meritSelectedSummary" style="font-size:0.84rem; color:var(--teal); font-weight:700; margin-bottom:8px;">Chưa chọn học sinh nào.</div>
+            <div id="meritGroupsContainer">${buildMeritGroupsAccordionHtml(scoped)}</div>
+          </div>
+
+          <button class="btn btn-teal" onclick="saveMeritMultiplied()">💾 Lưu Điểm & Đồng Bộ Lên Google Sheets</button>
+        </div>
+      `}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ngày</th><th>Tuần</th><th>Tổ</th><th>Họ và tên</th><th>Nội dung</th><th>Điểm</th><th>Người chấm</th><th>Xác nhận</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            ${state.logs.slice(0, 40).map(l => `
+              <tr>
+                <td>${l.date}</td><td>${l.week}</td><td>${l.group}</td><td><b>${l.name}</b></td><td>${l.content}</td>
+                <td><span class="badge ${l.pts >= 0 ? 'badge-plus' : 'badge-minus'}">${l.pts > 0 ? '+' + l.pts : l.pts}đ</span></td>
+                <td>${l.checker}</td><td>${l.verifier || '—'}</td><td>${l.note || '—'}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-merit-summary") {
+    titleEl.textContent = `Tổng Kết Thi Đua & Vinh Danh Top 3 / Nhắc Nhở – Lớp ${cls}`;
+    let wOpts = "";
+    for (let w = 1; w <= 35; w++) wOpts += `<option value="Tuần ${w}" ${w === 2 ? 'selected' : ''}>Tuần ${w}</option>`;
+    bodyEl.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <select id="sumScopeType" style="width:auto;" onchange="renderMeritSummaryArea()">
+            <option value="MONTH">Theo Tháng (Điểm gốc 40đ)</option>
+            <option value="WEEK">Theo Tuần (Điểm gốc 40đ)</option>
+            <option value="HK1">Tổng hợp Học kỳ I (Tháng 9–12)</option>
+            <option value="ALL">Cả năm học</option>
+          </select>
+          <select id="sumMonthVal" style="width:auto;" onchange="renderMeritSummaryArea()">
+            <option value="9" selected>Tháng 9 (Tuần 1–4)</option><option value="10">Tháng 10 (Tuần 5–8)</option><option value="11">Tháng 11 (Tuần 9–12)</option>
+            <option value="12">Tháng 12 (Tuần 13–16)</option><option value="1">Tháng 1</option><option value="2">Tháng 2</option>
+            <option value="3">Tháng 3</option><option value="4">Tháng 4</option><option value="5">Tháng 5</option>
+          </select>
+          <select id="sumWeekVal" style="width:auto; display:none;" onchange="renderMeritSummaryArea()">${wOpts}</select>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-amber" onclick="triggerFireworksCelebration()">🎆 Bắn pháo hoa Vinh danh</button>
+          <button class="btn btn-sm btn-teal" onclick="copyZaloSummaryReport()">📋 Copy Biên bản Zalo</button>
+          <button class="btn btn-sm btn-outline" onclick="window.print()">🖨️ In Tổng Kết</button>
+        </div>
+      </div>
+      <div id="meritSummaryDynamicArea"></div>
+    `;
+    renderMeritSummaryArea();
+    triggerFireworksCelebration();
+  }
+
+  else if (fnId === "fn-merit-stats") {
+    titleEl.textContent = `Thống Kê Lỗi Vi Phạm & Điểm Trừ Từng Học Sinh – Lớp ${cls}`;
+    const { stuArr } = computeMeritAnalytics(state.logs, 40);
+    const violators = stuArr.filter(s => s.demeritCount > 0).sort((a, b) => b.demeritCount - a.demeritCount || a.minusPts - b.minusPts);
+    bodyEl.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>STT</th><th>Họ và tên</th><th>Tổ</th><th>Số lượt vi phạm</th><th>Tổng điểm trừ</th><th>Chi tiết các lỗi vi phạm</th></tr></thead>
+          <tbody>
+            ${violators.length ? violators.map((v, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><b>${v.name}</b></td>
+                <td>${v.group}</td>
+                <td><span class="badge badge-minus">${v.demeritCount} lượt</span></td>
+                <td style="color:var(--crimson); font-weight:800;">${v.minusPts}đ</td>
+                <td><ul class="top3-detail-list">${formatGroupedDetailItems(v.items.filter(x => x.pts < 0))}</ul></td>
+              </tr>
+            `).join("") : `<tr><td colspan="6" style="text-align:center; color:var(--emerald); font-weight:700;">Tuyệt vời! Chưa ghi nhận học sinh nào vi phạm.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-career-combos") {
+    titleEl.textContent = `Các Tổ Hợp Xét Tuyển ĐH & Link Đề Án Tuyển Sinh Chính Thức`;
+    bodyEl.innerHTML = `
+      <h4 style="color:var(--navy); margin-bottom:8px;">1. Danh Mục 13 Tổ Hợp Môn Xét Tuyển Đại Học Phổ Biến</h4>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead><tr><th style="width:140px;">Mã tổ hợp</th><th style="width:260px;">Các môn thi</th><th>Nhóm ngành xét tuyển tiêu biểu</th></tr></thead>
+          <tbody>
+            ${EXAM_COMBINATIONS_LIST.map(c => `
+              <tr>
+                <td><span class="badge badge-navy">${c.code}</span></td>
+                <td><b>${c.subjects}</b></td>
+                <td>${c.fields}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <h4 style="color:var(--navy); margin-bottom:8px;">2. Cổng Tuyển Sinh & Link Đề Án Tuyển Sinh Các Trường Đại Học</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Trường Đại học / Cổng thông tin</th><th>Khu vực</th><th>Nội dung tra cứu</th><th>Truy cập & Chia sẻ</th></tr></thead>
+          <tbody>
+            ${DEFAULT_ADMISSION_LINKS.map(l => `
+              <tr>
+                <td><b>${l.school}</b></td>
+                <td><span class="badge badge-teal">${l.area}</span></td>
+                <td><small>${l.note}</small></td>
+                <td style="white-space:nowrap;">
+                  <a class="btn btn-sm btn-navy" href="${l.url}" target="_blank" rel="noopener noreferrer">Mở link</a>
+                  <button class="btn btn-sm btn-outline" onclick="copyTextToClipboard('${l.school}: ${l.url}', 'Đã copy link đề án tuyển sinh!')">Copy</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-career-ai") {
+    titleEl.textContent = `Trắc Nghiệm Hướng Nghiệp & Trợ Lý AI Tư Vấn Chọn Trường 2027`;
+    bodyEl.innerHTML = `
+      <h4 style="color:var(--navy); margin-bottom:8px;">1. 6 Nền Tảng Trắc Nghiệm Hướng Nghiệp Uy Tín (Holland / MBTI)</h4>
+      <div class="grid-2" style="margin-bottom:18px;">
+        ${CAREER_SURVEY_LINKS.map(s => `
+          <div class="stat-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+            <div>
+              <strong style="font-size:1rem; color:var(--navy);">${s.name}</strong>
+              <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">${s.desc}</p>
+            </div>
+            <div><a class="btn btn-sm btn-teal" href="${s.url}" target="_blank" rel="noopener noreferrer">Làm bài trắc nghiệm →</a></div>
+          </div>
+        `).join("")}
+      </div>
+
+      <h4 style="color:var(--navy); margin-bottom:8px;">2. Trợ Lý AI Tư Vấn Chọn Ngành, Chọn Trường & Chiến Lược 5 Nguyện Vọng</h4>
+      <div class="form-grid">
+        <div>
+          <label>Chọn nhanh hồ sơ học sinh lớp ${cls}</label>
+          <select id="aiStuPicker" onchange="fillAiStudentFields()">
+            <option value="">-- Tự nhập hoặc chọn học sinh --</option>
+            ${state.students.map(s => `<option value="${s.id}">${s.stt}. ${s.name} (${s.group} - ${s.combo})</option>`).join("")}
+          </select>
+        </div>
+        <div><label>Tổ hợp xét tuyển</label><input type="text" id="aiComboBox" value="A00" placeholder="VD: A00, D01, C00..."></div>
+        <div><label>Ngành học quan tâm</label><input type="text" id="aiMajorBox" placeholder="VD: Kỹ thuật điện, Sư phạm Tiểu học..."></div>
+        <div><label>Trường ĐH dự định</label><input type="text" id="aiSchoolBox" placeholder="VD: ĐH Bách khoa ĐN, ĐH Sư phạm TP.HCM..."></div>
+      </div>
+      <div class="ai-chat-box">
+        <div class="ai-messages" id="aiChatMessages">
+          <div class="ai-msg bot">Xin chào! Thầy/Cô và các em hãy chọn học sinh hoặc nhập tổ hợp môn, ngành học, trường đại học mong muốn để trợ lý phân tích độ phù hợp và gợi ý chiến lược 5 nguyện vọng (2-2-1) nhé!</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="aiPromptInput" placeholder="Nhập câu hỏi tư vấn (VD: Với khối A00 và ngân sách 3-5 triệu/tháng nên chọn trường nào?)..." onkeydown="if(event.key==='Enter') askCareerAi()">
+          <button class="btn btn-indigo" onclick="askCareerAi()">✨ Hỏi AI</button>
+        </div>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-academic") {
+    titleEl.textContent = `Theo Dõi Kết Quả Học Tập & Định Hướng Khối Thi – Lớp ${cls}`;
+    bodyEl.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>STT</th><th>Họ và tên</th><th>Tổ</th><th>Tổ hợp ĐH</th><th>Khu vực & Tài chính</th><th>Định hướng ngành / trường</th></tr></thead>
+          <tbody>
+            ${state.students.map(s => `
+              <tr>
+                <td>${s.stt}</td><td><b>${s.name}</b></td><td>${s.group}</td>
+                <td><span class="badge badge-navy">${s.combo}</span></td>
+                <td><small>${s.region} (${s.finance})</small></td>
+                <td><small>${s.target}</small></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-quick-dash") {
+    titleEl.textContent = `Bảng Điều Khiển Nhanh 1–2 Phút Mỗi Ngày – Lớp ${cls}`;
+    const { stuArr, groups } = computeMeritAnalytics(state.logs, 40);
+    const avgClass = (stuArr.reduce((a, b) => a + b.totalScore, 0) / (stuArr.length || 1)).toFixed(2);
+    const unexcused = state.attendance.filter(a => a.status === "Vắng không phép");
+    const pendingDisc = state.discipline.filter(d => d.status === "Chờ GVCN xác minh");
+    bodyEl.innerHTML = `
+      <div class="grid-4">
+        <div class="stat-box"><small>Sĩ số lớp ${cls}</small><strong>${stuCount} HS</strong><span style="font-size:0.82rem; color:var(--teal);">4 Tổ học tập</span></div>
+        <div class="stat-box"><small>Vắng không phép</small><strong style="color:var(--crimson);">${unexcused.length} lượt</strong><span style="font-size:0.82rem; color:var(--muted);">Cần lưu ý liên hệ PH</span></div>
+        <div class="stat-box"><small>Nề nếp chờ duyệt</small><strong style="color:var(--amber);">${pendingDisc.length} mục</strong><span style="font-size:0.82rem; color:var(--muted);">BCS đã ghi nhận</span></div>
+        <div class="stat-box"><small>Điểm TB Thi đua</small><strong style="color:var(--emerald);">${avgClass}đ</strong><span style="font-size:0.82rem; color:var(--teal);">Dẫn đầu: ${groups[0].group}</span></div>
+      </div>
+      <div class="alert-note info">
+        <b>Tóm tắt điều hành nhanh:</b> Tổ dẫn đầu hiện tại là <b>${groups[0].group}</b> (${groups[0].avgScore} đ/HS). Có <b>${state.feedbacks.length}</b> thư góp ý từ học sinh/phụ huynh và <b>${pendingDisc.length}</b> sự việc nề nếp đang chờ xác minh.
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-plan") {
+    titleEl.textContent = `Kế Hoạch Công Tác Tuần – Tháng – Học Kỳ (${yr})`;
+    bodyEl.innerHTML = `
+      ${isEditor ? `<div style="margin-bottom:12px;"><button class="btn btn-sm btn-teal" onclick="openAddPlanModal()">+ Thêm công việc mới</button></div>` : ''}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Thời gian / Mốc</th><th>Nội dung công việc</th><th>Người phụ trách</th><th>Trạng thái</th>${isEditor ? '<th>Cập nhật</th>' : ''}</tr></thead>
+          <tbody>
+            ${state.plans.map((p, idx) => `
+              <tr>
+                <td><b>${p.time}</b></td><td>${p.content}</td><td>${p.owner}</td>
+                <td><span class="badge ${p.status === 'Hoàn thành' ? 'badge-plus' : (p.status === 'Đang thực hiện' ? 'badge-teal' : 'badge-gold')}">${p.status}</span></td>
+                ${isEditor ? `<td>
+                  <select style="width:155px;" onchange="state.plans[${idx}].status=this.value; saveState(); openFunction('fn-plan')">
+                    <option ${p.status==='Chưa thực hiện'?'selected':''}>Chưa thực hiện</option>
+                    <option ${p.status==='Đang thực hiện'?'selected':''}>Đang thực hiện</option>
+                    <option ${p.status==='Hoàn thành'?'selected':''}>Hoàn thành</option>
+                  </select>
+                </td>` : ''}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-fund") {
+    titleEl.textContent = `Quản Lý Quỹ Lớp (Tách Riêng Danh Mục Thu & Danh Mục Chi)`;
+    const canFund = isAdmin || authSession.level === "treasurer";
+    const totalThu = state.funds.filter(f => f.type === "Thu").reduce((a, b) => a + Number(b.amount || 0), 0);
+    const totalChi = state.funds.filter(f => f.type === "Chi").reduce((a, b) => a + Number(b.amount || 0), 0);
+    const tonQuy = totalThu - totalChi;
+    const thuList = state.funds.filter(f => f.type === "Thu");
+    const chiList = state.funds.filter(f => f.type === "Chi");
+
+    bodyEl.innerHTML = `
+      <div class="grid-4" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="stat-box"><small>Tổng Các Khoản Thu</small><strong style="color:var(--emerald);">+${totalThu.toLocaleString('vi-VN')}đ</strong></div>
+        <div class="stat-box"><small>Tổng Các Khoản Chi</small><strong style="color:var(--crimson);">-${totalChi.toLocaleString('vi-VN')}đ</strong></div>
+        <div class="stat-box"><small>Tồn Quỹ Hiện Tại</small><strong style="color:var(--navy);">${tonQuy.toLocaleString('vi-VN')}đ</strong></div>
+      </div>
+      ${canFund ? `
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <button class="btn btn-sm btn-teal" onclick="openAddFundModal('Thu')">+ Ghi khoản Thu mới</button>
+          <button class="btn btn-sm btn-rose" onclick="openAddFundModal('Chi')">+ Ghi khoản Chi mới</button>
+          <button class="btn btn-sm btn-outline" onclick="openFundCategoriesModal()">🗂️ Quản lý Danh mục Thu / Chi</button>
+        </div>
+      ` : ''}
+      <div class="grid-2">
+        <div>
+          <h4 style="color:var(--emerald); margin-bottom:8px;">📥 Danh Sách Các Khoản Thu (${thuList.length})</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ngày</th><th>Danh mục Thu</th><th>Nội dung</th><th>Số tiền</th></tr></thead>
+              <tbody>
+                ${thuList.length ? thuList.map(f => `
+                  <tr><td>${f.date}</td><td><span class="badge badge-plus">${f.category || 'Quỹ lớp'}</span></td><td>${f.desc}</td><td style="color:var(--emerald); font-weight:800;">+${Number(f.amount).toLocaleString('vi-VN')}đ</td></tr>
+                `).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Chưa có khoản thu nào.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 style="color:var(--crimson); margin-bottom:8px;">📤 Danh Sách Các Khoản Chi (${chiList.length})</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ngày</th><th>Danh mục Chi</th><th>Nội dung</th><th>Số tiền</th></tr></thead>
+              <tbody>
+                ${chiList.length ? chiList.map(f => `
+                  <tr><td>${f.date}</td><td><span class="badge badge-minus">${f.category || 'Chi hoạt động'}</span></td><td>${f.desc}</td><td style="color:var(--crimson); font-weight:800;">-${Number(f.amount).toLocaleString('vi-VN')}đ</td></tr>
+                `).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Chưa có khoản chi nào.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-feedback") {
+    titleEl.textContent = `💌 Hòm Thư Góp Ý & Nhắn Gửi GVCN (Bảo Mật)`;
+    bodyEl.innerHTML = `
+      <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:16px;">
+        <h4 style="color:var(--navy); margin-bottom:8px;">Gửi Lời Nhắn / Góp Ý Tới Cô Chủ Nhiệm (Không cần nhập PIN)</h4>
+        <div class="form-grid">
+          <div>
+            <label>Bạn là</label>
+            <select id="fbSenderType">
+              <option>Học sinh lớp ${cls}</option>
+              <option>Phụ huynh học sinh</option>
+              <option>Góp ý ẩn danh</option>
+            </select>
+          </div>
+          <div><label>Họ tên (Có thể để trống hoặc ghi Ẩn danh)</label><input type="text" id="fbSenderName" placeholder="VD: Ẩn danh hoặc Nguyễn Văn A"></div>
+        </div>
+        <div style="margin-bottom:10px;"><label>Nội dung góp ý, đề xuất hoặc tâm tư cần chia sẻ</label><textarea id="fbContentIn" rows="3" placeholder="Viết lời nhắn gửi tới Cô Bích Huyền..."></textarea></div>
+        <button class="btn btn-navy" onclick="submitFeedbackMessage()">📨 Gửi Góp Ý Tới GVCN</button>
+      </div>
+
+      ${isAdmin ? `
+        <h4 style="color:var(--navy); margin-bottom:10px;">📬 Hộp Thư Đã Nhận (${state.feedbacks.length} thư — Chỉ GVCN xem được toàn bộ)</h4>
+        ${state.feedbacks.map((fb, idx) => `
+          <div style="background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <span><span class="badge badge-teal">${fb.senderType}</span> <b>${fb.senderName}</b></span>
+              <small style="color:var(--muted);">${fb.date}</small>
+            </div>
+            <p style="margin-bottom:8px;">${fb.content}</p>
+            ${fb.reply ? `<div style="background:#f0fdf4; border-left:3px solid var(--emerald); padding:8px 10px; border-radius:6px; font-size:0.9rem;"><b>Phản hồi của GVCN:</b> ${fb.reply}</div>` : ''}
+            <div style="margin-top:8px;">
+              <button class="btn btn-sm btn-outline" onclick="openReplyFeedbackModal(${idx})">💬 Phản hồi thư này</button>
+            </div>
+          </div>
+        `).join("")}
+      ` : `
+        <div class="alert-note info">Các góp ý gửi lên được chuyển bảo mật tới <b>GVCN Cô Lê Thị Bích Huyền</b>. Khi mở khóa bằng mã PIN GVCN, cô sẽ đọc và phản hồi chi tiết từng thư.</div>
+      `}
+    `;
+  }
+
+  else if (fnId === "fn-parent") {
+    titleEl.textContent = `Nhật Ký Liên Lạc Phụ Huynh (Bảo Mật Riêng GVCN)`;
+    if (!isAdmin) {
+      bodyEl.innerHTML = `<div class="alert-note danger"><b>Mục bảo mật riêng tư:</b> Chỉ GVCN mở khóa mã PIN (<code>202607</code>) mới được xem và ghi nhật ký liên lạc phụ huynh.</div>`;
+      return;
+    }
+    bodyEl.innerHTML = `
+      <div style="margin-bottom:12px;"><button class="btn btn-sm btn-teal" onclick="openAddParentContactModal()">+ Ghi nhận cuộc gọi / trao đổi PH</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ngày</th><th>Học sinh (Tổ)</th><th>Nội dung trao đổi</th><th>Kết quả</th><th>Theo dõi tiếp</th></tr></thead>
+          <tbody>
+            ${state.parentContacts.map(c => `<tr><td>${c.date}</td><td><b>${c.student}</b></td><td>${c.content}</td><td>${c.result}</td><td><span class="badge badge-gold">${c.followUp}</span></td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-counseling") {
+    titleEl.textContent = `Sổ Theo Dõi Tâm Tư & Hỗ Trợ Học Sinh (Bảo Mật Riêng GVCN)`;
+    if (!isAdmin) {
+      bodyEl.innerHTML = `<div class="alert-note danger"><b>Mục bảo mật tuyệt đối:</b> Chỉ GVCN mở khóa mã PIN (<code>202607</code>) mới được truy cập hồ sơ tâm tư học sinh.</div>`;
+      return;
+    }
+    bodyEl.innerHTML = `
+      <div style="margin-bottom:12px;"><button class="btn btn-sm btn-teal" onclick="openAddCounselingModal()">+ Thêm ghi nhận hỗ trợ HS</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Học sinh</th><th>Nhóm vấn đề</th><th>Ghi nhận của GVCN</th><th>Biện pháp hỗ trợ</th><th>Kết quả</th></tr></thead>
+          <tbody>
+            ${state.counseling.map(c => `<tr><td><b>${c.student}</b></td><td><span class="badge badge-navy">${c.category}</span></td><td>${c.note}</td><td>${c.action}</td><td>${c.result}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-notices") {
+    titleEl.textContent = `Thông Báo & Dặn Dò Chung Của Lớp ${cls}`;
+    bodyEl.innerHTML = `
+      ${isEditor ? `<div style="margin-bottom:12px;"><button class="btn btn-sm btn-teal" onclick="openAddNoticeModal()">+ Đăng thông báo mới</button></div>` : ''}
+      ${state.notices.map(n => `
+        <div class="stat-box" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="font-size:1.05rem; color:var(--navy);">📢 ${n.title}</strong>
+            <span class="badge badge-gold">${n.date}</span>
+          </div>
+          <p style="font-size:0.94rem;">${n.content}</p>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  else if (fnId === "fn-evidence") {
+    titleEl.textContent = `Kho Minh Chứng & Biên Bản Lớp ${cls}`;
+    bodyEl.innerHTML = `
+      ${isEditor ? `<div style="margin-bottom:12px;"><button class="btn btn-sm btn-teal" onclick="openAddEvidenceModal()">+ Thêm liên kết minh chứng</button></div>` : ''}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Loại hồ sơ</th><th>Tên tài liệu / Minh chứng</th><th>Thời gian</th><th>Ghi chú</th><th>Mở</th></tr></thead>
+          <tbody>
+            ${state.evidences.map(e => `
+              <tr>
+                <td><span class="badge badge-teal">${e.type}</span></td><td><b>${e.title}</b></td><td>${e.date}</td><td>${e.note}</td>
+                <td>${e.url ? `<a class="btn btn-sm btn-outline" href="${e.url}" target="_blank" rel="noopener noreferrer">Mở link</a>` : 'Lưu nội bộ'}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-sync") {
+    titleEl.textContent = `Đồng Bộ 2 Chiều Google Trang Tính & Sao Chép Sang Tài Khoản Mới`;
+    bodyEl.innerHTML = `
+      <div class="new-year-card">
+        <h4 style="color:var(--navy); margin-bottom:6px;">📦 Đóng Gói & Sao Chép 100% Sang Tài Khoản Mới (index.html)</h4>
+        <p style="font-size:0.9rem; margin-bottom:10px;">Xuất toàn bộ giao diện kèm 100% dữ liệu hiện tại của lớp thành 1 tệp <code>index.html</code> hoàn chỉnh để tải lên tài khoản GitHub/Vercel riêng mới.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <input type="text" id="cloneSheetIdInput" value="${state.classMeta.sheetId || ''}" placeholder="Dán Google Sheet ID mới (hoặc giữ nguyên)..." style="max-width:380px;">
+          <button class="btn btn-sm btn-navy" onclick="exportClonedHtmlPackage()">📥 Tải tệp index.html (Bản sao 100%)</button>
+          <button class="btn btn-sm btn-outline" onclick="exportFullBackupJSON()">💾 Sao lưu dữ liệu (.JSON)</button>
+          ${isAdmin ? `<label class="btn btn-sm btn-outline" style="margin:0; cursor:pointer;">📂 Khôi phục từ (.JSON)<input type="file" accept=".json" style="display:none;" onchange="importFullBackupJSON(event)"></label>` : ''}
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div style="grid-column: 1 / -1;">
+          <label>Google Apps Script Web App URL (Để tự động đồng bộ 2 chiều với Google Sheets):</label>
+          <input type="text" id="gasUrlInput" value="${state.appsScriptUrl || ''}" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+        <button class="btn btn-navy" onclick="saveGasUrlAndSync()">💾 Lưu cấu hình & Đồng bộ ngay</button>
+        <button class="btn btn-teal" onclick="pullFromSheets(false)">⬇️ Tải dữ liệu từ Sheets</button>
+        <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/${state.classMeta.sheetId}/edit" target="_blank" rel="noopener noreferrer">📊 Mở Google Sheets Lớp</a>
+      </div>
+
+      <details style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px;">
+        <summary style="cursor:pointer; font-weight:800; color:var(--navy);">📘 Xem & Sao chép mã Google Apps Script chuẩn (Đồng bộ điểm & phân quyền)</summary>
+        <button class="btn btn-sm btn-navy" style="margin-top:8px;" onclick="copyGasScriptCode()">📋 Sao chép mã Apps Script</button>
+        <div class="code-block" id="gasScriptBox"></div>
+      </details>
+    `;
+    const box = document.getElementById("gasScriptBox");
+    if (box) box.textContent = getAppsScriptTemplate();
+  }
+
+  else if (fnId === "fn-pins") {
+    titleEl.textContent = `Quản Lý Phân Quyền & Mã PIN (GVCN)`;
+    if (!isAdmin) {
+      bodyEl.innerHTML = `<div class="alert-note danger">Chỉ GVCN mới có quyền xem và thay đổi bảng mã PIN phân quyền.</div>`;
+      return;
+    }
+    bodyEl.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vai trò</th><th>Họ và tên</th><th>Phạm vi quyền hạn</th><th>Mã PIN</th><th>Đổi PIN mới</th></tr></thead>
+          <tbody>
+            ${state.pins.map((p, idx) => `
+              <tr>
+                <td><b>${p.role}</b></td><td>${p.name}</td><td>${p.scope}</td>
+                <td><span class="badge badge-navy">${p.pin}</span></td>
+                <td style="display:flex; gap:6px;">
+                  <input type="text" id="pinEdit_${idx}" placeholder="PIN mới" style="width:110px;">
+                  <button class="btn btn-sm btn-navy" onclick="updateRolePin(${idx})">Lưu</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  else if (fnId === "fn-newyear") {
+    titleEl.textContent = `Khởi Tạo Lớp & Năm Học Mới`;
+    if (!isAdmin) {
+      bodyEl.innerHTML = `<div class="alert-note danger">Chỉ GVCN mới có quyền khởi tạo lớp & năm học mới.</div>`;
+      return;
+    }
+    bodyEl.innerHTML = `
+      <div class="alert-note">Tất cả danh sách 43 học sinh, điểm thi đua và hồ sơ lớp hiện tại có thể tải sao lưu trước khi cô khởi tạo lớp mới cho năm học tiếp theo.</div>
+      <button class="btn btn-navy" onclick="document.getElementById('newSchoolYearModal').classList.add('open')">🆕 Mở Biểu Mẫu Khởi Tạo Lớp & Năm Học Mới</button>
+    `;
+  }
+
+  ws.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ==================== 8. CÁC HÀM HỖ TRỢ THI ĐUA, QUỸ, GÓP Ý, AI & ĐỒNG BỘ ====================
+function buildMeritGroupsAccordionHtml(studentsList) {
+  return ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4"].map(gName => {
+    const members = studentsList.filter(s => s.group === gName);
+    if (!members.length) return "";
+    return `
+      <details class="merit-group-accordion" data-group="${gName}" open>
+        <summary>
+          <span>▾ ${gName} (<span class="grp-sel-cnt" data-group="${gName}">0</span>/${members.length} HS đã chọn)</span>
+          <button type="button" class="btn btn-sm btn-outline" onclick="event.preventDefault(); event.stopPropagation(); toggleMeritGroupAll('${gName}')">Chọn cả ${gName}</button>
+        </summary>
+        <div class="merit-group-grid">
+          ${members.map(s => {
+            const roleTag = s.role && s.role !== "Thành viên" ? ` <small style="color:var(--teal); font-weight:700;">(${s.role})</small>` : "";
+            return `
+              <label class="chk-item merit-stu-item" data-group="${gName}" data-kw="${removeVietnameseTones(s.name)}">
+                <input type="checkbox" class="merit-chk" value="${s.id}" data-group="${gName}" onchange="onMeritCheckboxChange()">
+                <span><b>${s.name}</b>${roleTag}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      </details>
+    `;
+  }).join("");
+}
+
+function filterMeritGroupsView() {
+  const gVal = document.getElementById("meritGroupDropdown").value;
+  const q = removeVietnameseTones(document.getElementById("meritStuSearch").value.trim());
+  document.querySelectorAll(".merit-group-accordion").forEach(acc => {
+    const grp = acc.dataset.group;
+    if (gVal !== "ALL" && grp !== gVal) {
+      acc.style.display = "none";
+      return;
+    }
+    let vis = 0;
+    acc.querySelectorAll(".merit-stu-item").forEach(lbl => {
+      const ok = !q || lbl.dataset.kw.includes(q);
+      lbl.style.display = ok ? "flex" : "none";
+      if (ok) vis++;
+    });
+    acc.style.display = vis > 0 ? "block" : "none";
+  });
+}
+
+function onMeritCheckboxChange() {
+  selectedMeritCodes.clear();
+  document.querySelectorAll(".merit-chk:checked").forEach(cb => selectedMeritCodes.add(cb.value));
+  const badge = document.getElementById("meritSelCountBadge");
+  if (badge) badge.textContent = selectedMeritCodes.size;
+
+  ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4"].forEach(g => {
+    const cnt = document.querySelectorAll(`.merit-chk[data-group="${g}"]:checked`).length;
+    const el = document.querySelector(`.grp-sel-cnt[data-group="${g}"]`);
+    if (el) el.textContent = cnt;
+  });
+
+  const sumEl = document.getElementById("meritSelectedSummary");
+  if (sumEl) {
+    if (!selectedMeritCodes.size) sumEl.textContent = "Chưa chọn học sinh nào.";
+    else {
+      const names = Array.from(selectedMeritCodes).map(id => (state.students.find(s => s.id === id) || {}).name).filter(Boolean);
+      sumEl.textContent = `Đã chọn (${names.length} HS): ${names.join(", ")}`;
+    }
+  }
+}
+
+function toggleMeritGroupAll(gName) {
+  const cbs = Array.from(document.querySelectorAll(`.merit-chk[data-group="${gName}"]`));
+  const allChecked = cbs.every(cb => cb.checked);
+  cbs.forEach(cb => { cb.checked = !allChecked; });
+  onMeritCheckboxChange();
+}
+
+function selectVisibleMeritStudents() {
+  document.querySelectorAll(".merit-stu-item").forEach(lbl => {
+    if (lbl.style.display !== "none") {
+      const cb = lbl.querySelector(".merit-chk");
+      if (cb) cb.checked = true;
+    }
+  });
+  onMeritCheckboxChange();
+}
+
+function clearAllMeritStudents() {
+  document.querySelectorAll(".merit-chk").forEach(cb => { cb.checked = false; });
+  onMeritCheckboxChange();
+}
+
+function syncMonthFromWeekSelect() {
+  const wNum = Number(String(document.getElementById("mWeekIn").value).replace(/\D/g, "")) || 1;
+  const m = wNum <= 4 ? "9" : wNum <= 8 ? "10" : wNum <= 12 ? "11" : wNum <= 16 ? "12" : wNum <= 20 ? "1" : wNum <= 24 ? "2" : wNum <= 28 ? "3" : wNum <= 32 ? "4" : "5";
+  document.getElementById("mMonthIn").value = m;
+}
+
+function saveMeritMultiplied() {
+  if (!selectedMeritCodes.size) { showToast("Vui lòng chọn ít nhất 1 học sinh!"); return; }
+  const dateVN = formatDateVN(document.getElementById("mDateIn").value);
+  const week = document.getElementById("mWeekIn").value;
+  const month = document.getElementById("mMonthIn").value;
+  const crit = CRITERIA_LIST[Number(document.getElementById("mCritIn").value)];
+  const times = Math.max(1, Number(document.getElementById("mCountIn").value) || 1);
+  const checker = document.getElementById("mCheckerIn").value.trim() || authSession.userName;
+  const verifier = document.getElementById("mVerifierIn").value;
+  const note = document.getElementById("mNoteIn").value.trim();
+
+  const added = [];
+  selectedMeritCodes.forEach(sid => {
+    const stu = state.students.find(s => s.id === sid);
+    if (!stu) return;
+    for (let t = 0; t < times; t++) {
+      const item = {
+        id: "M_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: dateVN, week, month, group: stu.group, name: stu.name,
+        content: crit.label, pts: crit.pts, checker, verifier, note
+      };
+      state.logs.unshift(item);
+      added.push(item);
+    }
+  });
+  saveState();
+  if (state.appsScriptUrl) pushRecordsToSheets(added);
+  showToast(`Đã lưu ${added.length} lượt thi đua!`);
+  openFunction("fn-merit-input");
+}
+
+function renderMeritSummaryArea() {
+  const scope = document.getElementById("sumScopeType").value;
+  const mSel = document.getElementById("sumMonthVal");
+  const wSel = document.getElementById("sumWeekVal");
+  mSel.style.display = scope === "MONTH" ? "inline-block" : "none";
+  wSel.style.display = scope === "WEEK" ? "inline-block" : "none";
+
+  const filtered = state.logs.filter(l => {
+    if (scope === "MONTH") return String(l.month) === String(mSel.value);
+    if (scope === "WEEK") return String(l.week) === String(wSel.value);
+    if (scope === "HK1") return ["9", "10", "11", "12"].includes(String(l.month));
+    return true;
+  });
+
+  const { stuArr, groups } = computeMeritAnalytics(filtered, 40);
+  const top3Good = stuArr.filter(s => s.plusPts > 0).slice(0, 3);
+  const top3Warn = stuArr.filter(s => s.minusPts < 0).sort((a, b) => a.minusPts - b.minusPts).slice(0, 3);
+  const periodTitle = scope === "MONTH" ? `Tháng ${mSel.value}` : scope === "WEEK" ? wSel.value : scope === "HK1" ? "Học kỳ I" : "Cả năm";
+
+  window._lastZaloSummaryText = [
+    `📌 TỔNG KẾT THI ĐUA LỚP ${state.classMeta.className} (${periodTitle.toUpperCase()})`,
+    `GVCN: Cô Lê Thị Bích Huyền | Trường THPT Số 1 Tư Nghĩa`,
+    `1️⃣ XẾP HẠNG 4 TỔ (Điểm gốc 40đ):`,
+    ...groups.map((g, i) => `${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '▪️'} Hạng ${i + 1}: ${g.group} (TB: ${g.avgScore}đ | +${g.plusPts}đ / ${g.minusPts}đ)`),
+    `2️⃣ VINH DANH TOP 3 XUẤT SẮC:`,
+    ...(top3Good.length ? top3Good.map((s, i) => `🌟 Hạng ${i + 1}: ${s.name} (${s.group}) – Tổng: ${s.totalScore}đ (+${s.plusPts}đ)`) : ["- Chưa có điểm cộng"]),
+    `3️⃣ NHẮC NHỞ CẦN CỐ GẮNG:`,
+    ...(top3Warn.length ? top3Warn.map((s, i) => `⚠️ #${i + 1}: ${s.name} (${s.group}) – Còn: ${s.totalScore}đ (${s.minusPts}đ)`) : ["✅ Không có vi phạm"])
+  ].join("\n");
+
+  document.getElementById("meritSummaryDynamicArea").innerHTML = `
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:16px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h4 style="color:#92400e;">🏆 Vinh Danh Top 3 Xuất Sắc (${periodTitle})</h4>
+          <span class="badge badge-gold">Top ${top3Good.length}/3 HS</span>
+        </div>
+        <div class="top3-list">
+          ${top3Good.length ? top3Good.map((s, i) => `
+            <div class="top3-item ${i === 0 ? 'rank-1' : ''}">
+              <div style="flex:1;">
+                <span class="honor-medal-pill">${i === 0 ? '🥇 HẠNG 1 XUẤT SẮC' : i === 1 ? '🥈 HẠNG 2 XUẤT SẮC' : '🥉 HẠNG 3 XUẤT SẮC'}</span>
+                <div class="top3-name-lg">${s.name}</div>
+                <details class="top3-details">
+                  <summary>▾ Xem chi tiết (${s.group} • ${s.meritCount} thành tích)</summary>
+                  <ul class="top3-detail-list">${formatGroupedDetailItems(s.items.filter(x => x.pts > 0))}</ul>
+                </details>
+              </div>
+              <div style="text-align:right; white-space:nowrap;">
+                <span class="badge badge-plus">+${s.plusPts}đ</span>
+                <div style="font-weight:900; color:var(--navy); margin-top:4px;">Tổng: ${s.totalScore}đ</div>
+              </div>
+            </div>
+          `).join("") : `<p style="color:var(--muted);">Chưa có dữ liệu điểm cộng trong ${periodTitle}.</p>`}
+        </div>
+      </div>
+
+      <div style="background:#fff1f2; border:2px solid #e11d48; border-radius:16px; padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h4 style="color:#9f1239;">⚠️ Top 3 Nhắc Nhở Cần Cố Gắng (${periodTitle})</h4>
+          <span class="badge badge-minus">Top ${top3Warn.length}/3 HS</span>
+        </div>
+        <div class="top3-list">
+          ${top3Warn.length ? top3Warn.map((s, i) => `
+            <div class="top3-warn-item">
+              <div style="flex:1;">
+                <span class="warn-alert-pill">⚠️ CẢNH BÁO #${i + 1} • CẦN CỐ GẮNG</span>
+                <div class="top3-name-lg">${s.name}</div>
+                <details class="top3-details">
+                  <summary>▾ Xem chi tiết (${s.group} • ${s.demeritCount} lượt vi phạm)</summary>
+                  <ul class="top3-detail-list">${formatGroupedDetailItems(s.items.filter(x => x.pts < 0))}</ul>
+                </details>
+              </div>
+              <div style="text-align:right; white-space:nowrap;">
+                <span class="badge badge-minus">${s.minusPts}đ</span>
+                <div style="font-weight:900; color:#9f1239; margin-top:4px;">Còn: ${s.totalScore}đ</div>
+              </div>
+            </div>
+          `).join("") : `<p style="color:var(--emerald); font-weight:700;">Tuyệt vời! Không có học sinh vi phạm trong ${periodTitle}.</p>`}
+        </div>
+      </div>
+    </div>
+
+    <h4 style="color:var(--navy); margin-bottom:8px;">Bảng Xếp Hạng Tập Thể 4 Tổ (${periodTitle} — Điểm gốc 40đ)</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Hạng</th><th>Tổ</th><th>Sĩ số</th><th>Tổng cộng (+)</th><th>Tổng trừ (-)</th><th>Điểm TB / HS</th></tr></thead>
+        <tbody>
+          ${groups.map((g, i) => `
+            <tr>
+              <td><b>#${i + 1}</b></td><td><b>${g.group}</b></td><td>${g.count} HS</td>
+              <td style="color:var(--emerald); font-weight:700;">+${g.plusPts}đ</td>
+              <td style="color:var(--crimson); font-weight:700;">${g.minusPts}đ</td>
+              <td><b>${g.avgScore}đ</b></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function copyZaloSummaryReport() {
+  copyTextToClipboard(window._lastZaloSummaryText || "", "Đã sao chép Biên bản Tổng kết gửi Zalo!");
+}
+
+function copyTextToClipboard(text, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast(okMsg || "Đã sao chép!");
+}
+
+function openAddFundModal(type) {
+  const cats = type === "Thu" ? state.incomeCategories : state.expenseCategories;
+  openGenericModal(`Ghi Khoản ${type} Quỹ Lớp`, `
+    <div style="margin-bottom:10px;"><label>Danh mục ${type}</label><select id="gm_f_cat">${cats.map(c => `<option>${c}</option>`).join("")}</select></div>
+    <div style="margin-bottom:10px;"><label>Nội dung chi tiết</label><input id="gm_f_desc" placeholder="Nhập nội dung..."></div>
+    <div><label>Số tiền (VNĐ)</label><input type="number" id="gm_f_amt" min="1000" step="1000" value="100000"></div>
+  `, () => {
+    const desc = document.getElementById("gm_f_desc").value.trim();
+    const amount = Number(document.getElementById("gm_f_amt").value) || 0;
+    if (!desc || amount <= 0) return;
+    state.funds.unshift({
+      id: "FD_" + Date.now(), date: formatDateVN(new Date().toISOString().split("T")[0]),
+      type, category: document.getElementById("gm_f_cat").value, desc, amount, person: authSession.userName
+    });
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-fund");
+    showToast(`Đã ghi khoản ${type}!`);
+  });
+}
+
+function openFundCategoriesModal() {
+  openGenericModal("Quản Lý Danh Mục Thu & Danh Mục Chi", `
+    <div style="margin-bottom:10px;"><label>Danh mục Các khoản Thu (mỗi dòng 1 mục)</label><textarea id="gm_inc_cats" rows="4">${state.incomeCategories.join("\n")}</textarea></div>
+    <div><label>Danh mục Các khoản Chi (mỗi dòng 1 mục)</label><textarea id="gm_exp_cats" rows="4">${state.expenseCategories.join("\n")}</textarea></div>
+  `, () => {
+    state.incomeCategories = document.getElementById("gm_inc_cats").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    state.expenseCategories = document.getElementById("gm_exp_cats").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    saveState();
+    closeModal("genericFormModal");
+    showToast("Đã cập nhật danh mục Thu / Chi!");
+  });
+}
+
+function submitFeedbackMessage() {
+  const senderType = document.getElementById("fbSenderType").value;
+  const senderName = document.getElementById("fbSenderName").value.trim() || "Ẩn danh";
+  const content = document.getElementById("fbContentIn").value.trim();
+  if (!content) { showToast("Vui lòng nhập nội dung góp ý!"); return; }
+  state.feedbacks.unshift({
+    id: "FB_" + Date.now(), date: formatDateVN(new Date().toISOString().split("T")[0]),
+    senderType, senderName, content, reply: ""
+  });
+  saveState();
+  openFunction("fn-feedback");
+  showToast("Đã gửi góp ý bảo mật tới GVCN!");
+}
+
+function openReplyFeedbackModal(idx) {
+  const fb = state.feedbacks[idx];
+  if (!fb) return;
+  openGenericModal(`Phản Hồi Góp Ý Của ${fb.senderName}`, `
+    <p style="margin-bottom:10px; font-size:0.9rem;"><b>Nội dung:</b> ${fb.content}</p>
+    <div><label>Lời nhắn phản hồi của GVCN</label><textarea id="gm_fb_rep" rows="3">${fb.reply || ""}</textarea></div>
+  `, () => {
+    fb.reply = document.getElementById("gm_fb_rep").value.trim();
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-feedback");
+    showToast("Đã lưu phản hồi!");
+  });
+}
+
+function openAddParentContactModal() {
+  openGenericModal("Ghi Nhận Liên Lạc Phụ Huynh", `
+    <div style="margin-bottom:10px;"><label>Học sinh (Tổ)</label><input id="gm_pc_stu" placeholder="VD: Nguyễn Văn A (Tổ 1)"></div>
+    <div style="margin-bottom:10px;"><label>Nội dung trao đổi</label><input id="gm_pc_cont"></div>
+    <div style="margin-bottom:10px;"><label>Kết quả trao đổi</label><input id="gm_pc_res" value="Phụ huynh phối hợp nhắc nhở"></div>
+    <div><label>Theo dõi tiếp theo</label><input id="gm_pc_fol" value="Theo dõi thêm"></div>
+  `, () => {
+    const student = document.getElementById("gm_pc_stu").value.trim();
+    const content = document.getElementById("gm_pc_cont").value.trim();
+    if (!student || !content) return;
+    state.parentContacts.unshift({
+      date: formatDateVN(new Date().toISOString().split("T")[0]), student, content,
+      result: document.getElementById("gm_pc_res").value.trim(),
+      followUp: document.getElementById("gm_pc_fol").value.trim()
+    });
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-parent");
+    showToast("Đã lưu nhật ký liên lạc PH!");
+  });
+}
+
+function openAddCounselingModal() {
+  openGenericModal("Thêm Hồ Sơ Tâm Tư & Hỗ Trợ HS", `
+    <div style="margin-bottom:10px;"><label>Họ tên học sinh</label><input id="gm_cs_stu"></div>
+    <div style="margin-bottom:10px;"><label>Nhóm vấn đề</label><input id="gm_cs_cat" value="Tư vấn hướng nghiệp / Tâm lý"></div>
+    <div style="margin-bottom:10px;"><label>Nội dung ghi nhận</label><input id="gm_cs_note"></div>
+    <div style="margin-bottom:10px;"><label>Biện pháp hỗ trợ</label><input id="gm_cs_act"></div>
+    <div><label>Kết quả theo dõi</label><input id="gm_cs_res" value="Đang đồng hành"></div>
+  `, () => {
+    const student = document.getElementById("gm_cs_stu").value.trim();
+    if (!student) return;
+    state.counseling.unshift({
+      student, category: document.getElementById("gm_cs_cat").value.trim(),
+      note: document.getElementById("gm_cs_note").value.trim(),
+      action: document.getElementById("gm_cs_act").value.trim(),
+      result: document.getElementById("gm_cs_res").value.trim()
+    });
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-counseling");
+    showToast("Đã lưu hồ sơ hỗ trợ!");
+  });
+}
+
+function openAddNoticeModal() {
+  openGenericModal("Đăng Thông Báo Mới Cho Lớp", `
+    <div style="margin-bottom:10px;"><label>Tiêu đề thông báo</label><input id="gm_nt_tit"></div>
+    <div><label>Nội dung dặn dò</label><textarea id="gm_nt_cont" rows="3"></textarea></div>
+  `, () => {
+    const title = document.getElementById("gm_nt_tit").value.trim();
+    const content = document.getElementById("gm_nt_cont").value.trim();
+    if (!title || !content) return;
+    state.notices.unshift({ id: "NT_" + Date.now(), date: formatDateVN(new Date().toISOString().split("T")[0]), title, content });
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-notices");
+    showToast("Đã đăng thông báo!");
+  });
+}
+
+function openAddEvidenceModal() {
+  openGenericModal("Thêm Minh Chứng / Biên Bản Lớp", `
+    <div style="margin-bottom:10px;"><label>Loại hồ sơ</label><input id="gm_ev_type" value="Biên bản SHL"></div>
+    <div style="margin-bottom:10px;"><label>Tên tài liệu</label><input id="gm_ev_tit"></div>
+    <div style="margin-bottom:10px;"><label>Ghi chú</label><input id="gm_ev_note"></div>
+    <div><label>Link Google Drive / Ảnh (Tùy chọn)</label><input id="gm_ev_url" placeholder="https://..."></div>
+  `, () => {
+    const title = document.getElementById("gm_ev_tit").value.trim();
+    if (!title) return;
+    state.evidences.unshift({
+      type: document.getElementById("gm_ev_type").value.trim(), title,
+      date: formatDateVN(new Date().toISOString().split("T")[0]),
+      note: document.getElementById("gm_ev_note").value.trim(),
+      url: document.getElementById("gm_ev_url").value.trim()
+    });
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-evidence");
+    showToast("Đã thêm minh chứng!");
+  });
+}
+
+function fillAiStudentFields() {
+  const s = state.students.find(x => x.id === document.getElementById("aiStuPicker").value);
+  if (!s) return;
+  document.getElementById("aiComboBox").value = s.combo;
+  document.getElementById("aiMajorBox").value = s.target.split("-")[0].trim();
+  document.getElementById("aiSchoolBox").value = s.target.includes("-") ? s.target.split("-").slice(1).join("-").trim() : s.target;
+}
+
+function askCareerAi() {
+  const input = document.getElementById("aiPromptInput");
+  const q = input.value.trim();
+  const combo = document.getElementById("aiComboBox").value.trim() || "A00";
+  const major = document.getElementById("aiMajorBox").value.trim() || "Nhóm ngành phù hợp tổ hợp";
+  const school = document.getElementById("aiSchoolBox").value.trim() || "Trường ĐH công lập khu vực";
+  const box = document.getElementById("aiChatMessages");
+
+  const userMsg = q || `Tư vấn tổ hợp ${combo}, ngành ${major}, trường ${school}`;
+  box.innerHTML += `<div class="ai-msg user">${userMsg}</div>`;
+  input.value = "";
+
+  const reply = `
+    <b>Gợi ý chiến lược 5 nguyện vọng (2-2-1) cho tổ hợp ${combo}:</b><br>
+    • <b>NV1 & NV2 (Mục tiêu bứt phá):</b> Ngành <i>${major}</i> tại <i>${school}</i> (kết hợp xét điểm thi THPT và điểm ĐGNL ĐHQG để tăng cơ hội).<br>
+    • <b>NV3 & NV4 (Vừa sức an toàn):</b> Cùng nhóm ngành tại các trường công lập khu vực Đà Nẵng / TP.HCM có mức học phí ổn định.<br>
+    • <b>NV5 (Chốt chặn chắc chắn):</b> Ngành gần hoặc trường công lập khu vực Miền Trung (ĐH Đà Nẵng, ĐH Huế, ĐH Quy Nhơn).<br>
+    <i>Mẹo: Nếu gia đình ưu tiên tiết kiệm học phí, nhóm ngành Sư phạm (Nghị định 116) và Quân đội được miễn 100% học phí.</i>
+  `;
+  box.innerHTML += `<div class="ai-msg bot">${reply}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function updateRolePin(idx) {
+  const val = document.getElementById(`pinEdit_${idx}`).value.trim();
+  if (val.length < 4) { showToast("Mã PIN cần ít nhất 4 ký tự!"); return; }
+  state.pins[idx].pin = val;
+  saveState();
+  openFunction("fn-pins");
+  showToast("Đã cập nhật mã PIN mới!");
+}
+
+function getAppsScriptTemplate() {
+  return `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var months = ["9","10","11","12","1","2","3","4","5"];
+  var offsets = {"9":0, "10":4, "11":8, "12":12, "1":16, "2":20, "3":24, "4":28, "5":32};
+  var logs = [];
+  months.forEach(function(m) {
+    var sh = ss.getSheetByName("Theo dõi Tháng " + m);
+    if (!sh) return;
+    var rows = sh.getDataRange().getValues();
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r[3] || !r[4]) continue;
+      var dateStr = (r[0] instanceof Date) ? Utilities.formatDate(r[0], "Asia/Ho_Chi_Minh", "dd/MM/yyyy") : String(r[0]);
+      var wNum = Number(String(r[1] || "").replace(/\\D/g, "")) || 1;
+      if (offsets[m] > 0 && wNum >= 1 && wNum <= 4) wNum += offsets[m];
+      logs.push({
+        id: "GS_" + m + "_" + i, date: dateStr, week: "Tuần " + wNum, month: m,
+        group: String(r[2] || ""), name: String(r[3] || ""), content: String(r[4] || ""),
+        pts: Number(r[5] || 0), checker: String(r[6] || ""), verifier: String(r[7] || ""), note: String(r[8] || "")
+      });
+    }
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", logs: logs })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var payload = JSON.parse(e.postData.contents);
+  (payload.records || []).forEach(function(item) {
+    var sh = ss.getSheetByName("Theo dõi Tháng " + item.month);
+    if (sh) sh.appendRow([item.date, item.week, item.group, item.name, item.content, item.pts, item.checker, item.verifier, item.note || ""]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Bấm "Chạy (Run)" hàm này 1 lần để tự động đổi Tuần 1-4 ở Tháng 10..5 thành Tuần 5..35 trên Google Sheets
+function chuanHoaTuan1Den35() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var offsets = {"9":0, "10":4, "11":8, "12":12, "1":16, "2":20, "3":24, "4":28, "5":32};
+  Object.keys(offsets).forEach(function(m) {
+    var sh = ss.getSheetByName("Theo dõi Tháng " + m);
+    if (!sh || offsets[m] === 0) return;
+    var lastRow = sh.getLastRow();
+    if (lastRow < 2) return;
+    var range = sh.getRange(2, 2, lastRow - 1, 1);
+    var vals = range.getValues();
+    for (var i = 0; i < vals.length; i++) {
+      var w = Number(String(vals[i][0] || "").replace(/\\D/g, ""));
+      if (w >= 1 && w <= 4) {
+        vals[i][0] = "Tuần " + (w + offsets[m]);
+      }
+    }
+    range.setValues(vals);
+  });
+}
+
+// Bấm "Chạy (Run)" hàm này 1 lần để cập nhật em Phan Hoàng Nhân vào Tổ 4 TỪ THÁNG 12 trở đi (giữ nguyên Tổ 3 ở Tháng 9, 10, 11)
+function capNhatPhanHoangNhanTo4() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var to3OldList = [
+    "Phạm Hoàng Ngân", "Huỳnh Hữu Tuyến", "Bùi Phan Cát Tường",
+    "Đặng Nguyễn Bảo Trân", "Hồ Phạm Nguyên Bảo", "Nguyễn Đức Nhân",
+    "Nguyễn Như Quỳnh", "Phạm Ngọc Bảo Nhiên", "Phan Hoàng Nhân",
+    "Võ Đình Trí", "Cao Thị Ni Vy"
+  ];
+  var to3NewList = [
+    "Phạm Hoàng Ngân", "Huỳnh Hữu Tuyến", "Bùi Phan Cát Tường",
+    "Đặng Nguyễn Bảo Trân", "Hồ Phạm Nguyên Bảo", "Nguyễn Đức Nhân",
+    "Nguyễn Như Quỳnh", "Phạm Ngọc Bảo Nhiên",
+    "Võ Đình Trí", "Cao Thị Ni Vy"
+  ];
+  var to4OldList = [
+    "Nguyễn Văn Kiệt", "Lê Nguyễn Phúc Nguyên", "Mai Ngọc Tuyển",
+    "Mai Phước Trọng Kỳ", "Nguyễn Thanh Duyên Hậu", "Nguyễn Xuân Quyền",
+    "Phạm Bùi Bảo Thy", "Phan Trần Văn Ánh", "Trần Ngọc Huyền",
+    "Trần Vân Yến"
+  ];
+  var to4NewList = to4OldList.concat(["Phan Hoàng Nhân"]);
+
+  // 1. Cập nhật trên sheet Danh sách lớp (nếu có)
+  ss.getSheets().forEach(function(sh) {
+    if (sh.getName().indexOf("Theo dõi Tháng ") === 0) return;
+    var data = sh.getDataRange().getValues();
+    for (var r = 0; r < data.length; r++) {
+      for (var c = 0; c < data[r].length; c++) {
+        if (String(data[r][c]).trim() === "Phan Hoàng Nhân" && c > 0 && String(data[r][c - 1]).trim() === "Tổ 3") {
+          sh.getRange(r + 1, c).setValue("Tổ 4");
+        }
+      }
+    }
+  });
+
+  // 2. Tháng 9, 10, 11: giữ Phan Hoàng Nhân ở Tổ 3 | Từ Tháng 12..5: chuyển sang Tổ 4
+  var oldMonths = ["9", "10", "11"];
+  var newMonths = ["12", "1", "2", "3", "4", "5"];
+
+  oldMonths.forEach(function(m) {
+    var sh = ss.getSheetByName("Theo dõi Tháng " + m);
+    if (!sh) return;
+    var maxRows = sh.getMaxRows();
+    var groupVals = sh.getRange(2, 3, maxRows - 1, 1).getValues();
+    var dRange = sh.getRange(2, 4, maxRows - 1, 1);
+    var rules = dRange.getDataValidations();
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i][0];
+      var grp = String(groupVals[i][0] || "").trim();
+      if (rule && rule.getCriteriaType() === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST) {
+        var vals = rule.getCriteriaValues()[0] || [];
+        if (grp === "Tổ 3" || vals.indexOf("Phạm Hoàng Ngân") !== -1) {
+          rules[i][0] = SpreadsheetApp.newDataValidation().requireValueInList(to3OldList, true).setAllowInvalid(false).build();
+        } else if (grp === "Tổ 4" || vals.indexOf("Nguyễn Văn Kiệt") !== -1) {
+          rules[i][0] = SpreadsheetApp.newDataValidation().requireValueInList(to4OldList, true).setAllowInvalid(false).build();
+        }
+      }
+    }
+    dRange.setDataValidations(rules);
+  });
+
+  newMonths.forEach(function(m) {
+    var sh = ss.getSheetByName("Theo dõi Tháng " + m);
+    if (!sh) return;
+    var maxRows = sh.getMaxRows();
+    var groupVals = sh.getRange(2, 3, maxRows - 1, 1).getValues();
+    var dRange = sh.getRange(2, 4, maxRows - 1, 1);
+    var rules = dRange.getDataValidations();
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i][0];
+      var grp = String(groupVals[i][0] || "").trim();
+      if (rule && rule.getCriteriaType() === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST) {
+        var vals = rule.getCriteriaValues()[0] || [];
+        if (grp === "Tổ 3" || vals.indexOf("Phạm Hoàng Ngân") !== -1) {
+          rules[i][0] = SpreadsheetApp.newDataValidation().requireValueInList(to3NewList, true).setAllowInvalid(false).build();
+        } else if (grp === "Tổ 4" || vals.indexOf("Nguyễn Văn Kiệt") !== -1) {
+          rules[i][0] = SpreadsheetApp.newDataValidation().requireValueInList(to4NewList, true).setAllowInvalid(false).build();
+        }
+      }
+    }
+    dRange.setDataValidations(rules);
+  });
+}`;
+}
+
+function copyGasScriptCode() {
+  copyTextToClipboard(getAppsScriptTemplate(), "Đã sao chép mã Google Apps Script!");
+}
+
+function saveGasUrlAndSync() {
+  state.appsScriptUrl = document.getElementById("gasUrlInput").value.trim();
+  saveState();
+  pullFromSheets(false);
+}
+
+function parseSheetDateAndMonth(rawVal, fallbackMonth) {
+  const s = String(rawVal || "").trim();
+  if (s.startsWith("Date(")) {
+    const nums = s.replace("Date(", "").replace(")", "").split(",").map(Number);
+    const y = nums[0], m = nums[1] + 1, d = nums[2];
+    return { date: `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`, month: String(m) };
+  }
+  if (s.includes("/")) {
+    const parts = s.split("/");
+    const m = parts[1] ? String(Number(parts[1])) : fallbackMonth;
+    return { date: s, month: m };
+  }
+  if (s.includes("-")) {
+    const parts = s.split("-");
+    const m = parts[1] ? String(Number(parts[1])) : fallbackMonth;
+    return { date: `${parts[2]}/${parts[1]}/${parts[0]}`, month: m };
+  }
+  return { date: s, month: fallbackMonth };
+}
+
+function normalizeSchoolWeek(rawWeek, monthStr) {
+  const wNum = Number(String(rawWeek || "").replace(/\D/g, "")) || 1;
+  const monthOffsets = { "9": 0, "10": 4, "11": 8, "12": 12, "1": 16, "2": 20, "3": 24, "4": 28, "5": 32 };
+  const offset = monthOffsets[String(monthStr)] || 0;
+  // Nếu trên Sheets ghi Tuần 1..4 ở Tháng 10 trở đi thì tự động quy đổi nối tiếp sang Tuần 5..35
+  if (offset > 0 && wNum >= 1 && wNum <= 4) {
+    return `Tuần ${offset + wNum}`;
+  }
+  return `Tuần ${wNum}`;
+}
+
+async function fetchPublicGoogleSheetLogs(sheetId) {
+  const months = ["9", "10", "11", "12", "1", "2", "3", "4", "5"];
+  const allLogs = [];
+  for (const m of months) {
+    const sheetName = encodeURIComponent(`Theo dõi Tháng ${m}`);
+    const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${sheetName}`;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const text = await res.text();
+      const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/);
+      if (!match) continue;
+      const json = JSON.parse(match[1]);
+      const rows = json?.table?.rows || [];
+      rows.forEach((row, idx) => {
+        const c = row.c || [];
+        const getVal = (i) => (c[i] && c[i].v !== null && c[i].v !== undefined) ? (c[i].f || c[i].v) : "";
+        const name = String(getVal(3)).trim();
+        const content = String(getVal(4)).trim();
+        if (!name || !content || name === "Họ và tên") return;
+        const parsedDM = parseSheetDateAndMonth(getVal(0), m);
+        const weekLabel = normalizeSchoolWeek(getVal(1), m);
+        allLogs.push({
+          id: `GVIZ_${m}_${idx}`,
+          date: parsedDM.date,
+          week: weekLabel,
+          month: m,
+          group: String(getVal(2)).trim(),
+          name,
+          content,
+          pts: Number(getVal(5)) || 0,
+          checker: String(getVal(6)).trim(),
+          verifier: String(getVal(7)).trim(),
+          note: String(getVal(8)).trim()
+        });
+      });
+    } catch (e) {}
+  }
+  return allLogs;
+}
+
+async function pullFromSheets(silent = false) {
+  const pill = document.getElementById("footerSyncPill");
+  if (!silent) showToast("⏳ Đang đồng bộ dữ liệu từ Google Sheets...");
+  if (pill) pill.textContent = "⏳ Đang đồng bộ Google Sheets...";
+
+  if (state.appsScriptUrl) {
+    try {
+      const res = await fetch(state.appsScriptUrl);
+      const data = await res.json();
+      if (data && data.status === "ok" && Array.isArray(data.logs)) {
+        state.logs = data.logs;
+        saveState();
+        if (pill) pill.textContent = `✅ Đã đồng bộ ${data.logs.length} lượt từ Google Sheets`;
+        if (!silent) showToast(`Đã đồng bộ ${data.logs.length} dòng từ Google Sheets!`);
+        refreshActiveWorkspaceIfOpen();
+        return;
+      }
+    } catch (e) {}
+  }
+
+  const sheetId = state.classMeta.sheetId || "14WrPe_8z4YR-4PHzz2HJok3k6ozWud3KqNDWzWtMBEc";
+  if (sheetId) {
+    const publicLogs = await fetchPublicGoogleSheetLogs(sheetId);
+    if (publicLogs.length > 0) {
+      state.logs = publicLogs;
+      saveState();
+      if (pill) pill.textContent = `✅ Đã đồng bộ ${publicLogs.length} lượt từ Google Sheets`;
+      if (!silent) showToast(`Đã tải & cập nhật ${publicLogs.length} lượt thi đua từ Google Sheets!`);
+      refreshActiveWorkspaceIfOpen();
+      return;
+    }
+  }
+
+  if (pill) pill.textContent = "📱 Sẵn sàng sử dụng • Dữ liệu cục bộ";
+  if (!silent) showToast("Không đọc được dữ liệu mới từ Sheets (kiểm tra quyền chia sẻ hoặc URL Apps Script).");
+}
+
+function refreshActiveWorkspaceIfOpen() {
+  if (document.getElementById("meritSummaryDynamicArea")) renderMeritSummaryArea();
+  else if (document.getElementById("profilesTbody")) renderProfilesTable();
+}
+
+async function pushRecordsToSheets(records) {
+  if (!state.appsScriptUrl || !records.length) return;
+  try {
+    await fetch(state.appsScriptUrl, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ records })
+    });
+  } catch (e) {}
+}
+
+function exportFullBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `SaoLuu_SoChuNhiem_${state.classMeta.className}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast("Đã tải tệp sao lưu (.JSON)!");
+}
+
+function importFullBackupJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (Array.isArray(parsed.students)) {
+        Object.assign(state, parsed);
+        saveState();
+        applyClassIdentityUI();
+        renderCategoryCards();
+        showToast("Đã khôi phục dữ liệu từ tệp (.JSON)!");
+      }
+    } catch (err) {
+      showToast("Tệp JSON không hợp lệ!");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportClonedHtmlPackage() {
+  const newSheetId = document.getElementById("cloneSheetIdInput").value.trim();
+  if (newSheetId) {
+    state.classMeta.sheetId = newSheetId;
+    saveState();
+  }
+  const clonedStateJson = JSON.stringify(state).replace(/<\/script>/gi, "<\\/script>");
+  let htmlDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const seedScript = `<script>try{if(!localStorage.getItem("${STORAGE_KEY}")){localStorage.setItem("${STORAGE_KEY}", JSON.stringify(${clonedStateJson}));}}catch(e){}<\/script>\n</head>`;
+  htmlDoc = htmlDoc.replace("</head>", seedScript);
+  const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+  showToast("Đã xuất bản sao 100% thành tệp index.html!");
+}
+
+function applyNewSchoolYearSetup() {
+  const cls = document.getElementById("nyClassName").value.trim();
+  const yr = document.getElementById("nySchoolYear").value.trim();
+  const rawStu = document.getElementById("nyStudentPaste").value.trim();
+  if (!cls || !yr || !rawStu) {
+    showToast("Vui lòng nhập Tên lớp, Năm học và Danh sách học sinh!");
+    return;
+  }
+  const lines = rawStu.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const parsedStudents = lines.map((line, idx) => {
+    const cols = line.split("\t");
+    if (cols.length >= 4) {
+      return {
+        stt: idx + 1,
+        group: cols[1].trim() || `Tổ ${(idx % 4) + 1}`,
+        id: cols[2].trim() || `HS${String(idx + 1).padStart(3, "0")}`,
+        name: cols[3].trim(),
+        role: (cols[4] || "Thành viên").trim(),
+        dob: (cols[5] || "2010").trim(),
+        gender: (cols[6] || "Nam").trim(),
+        phone: (cols[7] || "").trim(),
+        address: (cols[8] || "Quảng Ngãi").trim(),
+        dad: (cols[9] || "").trim(),
+        mom: (cols[10] || "").trim(),
+        family: "Bình thường",
+        combo: "A00",
+        target: "Đang định hướng",
+        finance: "3-5 triệu/tháng",
+        region: "Miền Trung"
+      };
+    }
+    return {
+      stt: idx + 1,
+      group: `Tổ ${(idx % 4) + 1}`,
+      id: `HS${String(idx + 1).padStart(3, "0")}`,
+      name: cols[0].trim(),
+      role: "Thành viên",
+      dob: "2010", gender: "Nam", phone: "", address: "Quảng Ngãi",
+      dad: "", mom: "", family: "Bình thường", combo: "A00",
+      target: "Đang định hướng", finance: "3-5 triệu/tháng", region: "Miền Trung"
+    };
+  });
+
+  state.classMeta = {
+    className: cls,
+    schoolYear: yr,
+    cohort: document.getElementById("nyCohort").value.trim() || yr,
+    sheetId: document.getElementById("nySheetId").value.trim()
+  };
+  state.appsScriptUrl = document.getElementById("nyAppsScriptUrl").value.trim();
+  const customSlogan = document.getElementById("nySlogan").value.trim();
+  if (customSlogan) state.slogan = customSlogan;
+  state.students = parsedStudents;
+  state.logs = [];
+  state.attendance = [];
+  state.discipline = [];
+  state.funds = [];
+  state.feedbacks = [];
+  state.seats = buildInitialSeats(parsedStudents);
+
+  const leaders = parsedStudents.filter(s => s.role && s.role.toLowerCase() !== "thành viên");
+  state.bcsTasks = leaders.length
+    ? leaders.map(l => ({ role: l.role, name: l.name, group: l.group, task: "Phụ trách theo phân công", status: "Đang thực hiện", comment: "Khởi tạo đầu năm" }))
+    : [1, 2, 3, 4].map(g => ({ role: `Tổ trưởng Tổ ${g}`, name: `Tổ trưởng Tổ ${g}`, group: `Tổ ${g}`, task: "Theo dõi thi đua tổ", status: "Đang thực hiện", comment: "Khởi tạo đầu năm" }));
+
+  saveState();
+  closeModal("newSchoolYearModal");
+  applyClassIdentityUI();
+  renderQuoteAndSlogan();
+  renderCategoryCards();
+  showToast(`Đã khởi tạo thành công Sổ Chủ Nhiệm Lớp ${cls} (${yr})!`);
+}
+
+// ==================== 9. CÁC HÀM HỖ TRỢ DANH SÁCH THẢ THEO TỔ ====================
+function buildFourGroupsAccordionHtml() {
+  const isAdmin = authSession.level === "admin";
+  return ["Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4"].map(gName => {
+    const members = state.students.filter(s => s.group === gName);
+    const leader = members.find(m => m.role && m.role.toLowerCase().includes("tổ trưởng"));
+    const leaderTxt = leader ? ` • Tổ trưởng: ${leader.name}` : "";
+    return `
+      <details class="merit-group-accordion four-grp-acc" data-group="${gName}">
+        <summary>
+          <span>▾ ${gName} (${members.length} thành viên${leaderTxt})</span>
+          <span class="badge badge-navy">${gName}</span>
+        </summary>
+        <div class="table-wrap" style="border:none; border-radius:0;">
+          <table>
+            <thead>
+              <tr><th>STT</th><th>Họ và tên</th><th>Chức vụ</th><th>Ngày sinh</th>${isAdmin ? '<th>Tổ hợp ĐH</th>' : ''}<th>Hồ sơ</th></tr>
+            </thead>
+            <tbody>
+              ${members.map((m, i) => `
+                <tr class="four-grp-row" data-kw="${removeVietnameseTones(`${m.name} ${m.role} ${isAdmin ? m.combo : ''}`)}">
+                  <td>${i + 1}</td>
+                  <td><b>${m.name}</b></td>
+                  <td>${m.role !== "Thành viên" ? `<span class="badge badge-teal">${m.role}</span>` : "Thành viên"}</td>
+                  <td>${m.dob || "—"}</td>
+                  ${isAdmin ? `<td><span class="badge badge-navy">${m.combo || "A00"}</span></td>` : ""}
+                  <td><button class="btn btn-sm btn-outline" onclick="openStudentModal('${m.id}')">Xem</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    `;
+  }).join("");
+}
+
+function filterFourGroupsAccordion(rawVal) {
+  const q = removeVietnameseTones(String(rawVal || "").trim());
+  document.querySelectorAll(".four-grp-acc").forEach(acc => {
+    let anyMatch = false;
+    acc.querySelectorAll(".four-grp-row").forEach(row => {
+      const ok = !q || row.dataset.kw.includes(q);
+      row.style.display = ok ? "" : "none";
+      if (ok) anyMatch = true;
+    });
+    acc.style.display = anyMatch ? "block" : "none";
+    if (q && anyMatch) acc.open = true;
+  });
+}
+
+function toggleAllFourGroups(openState) {
+  document.querySelectorAll(".four-grp-acc").forEach(acc => {
+    acc.open = Boolean(openState);
+  });
+}
+
+// ==================== 10. CÁC HÀM RENDER HỒ SƠ, SƠ ĐỒ & GHI NHẬN ====================
+function renderProfilesTable() {
+  const tbody = document.getElementById("profilesTbody");
+  if (!tbody) return;
+  const gVal = (document.getElementById("profFilterGroup") || {}).value || "ALL";
+  const rVal = (document.getElementById("profFilterRole") || {}).value || "ALL";
+  const q = removeVietnameseTones(((document.getElementById("profSearchIn") || {}).value || "").trim());
+  const isAdmin = authSession.level === "admin";
+
+  const rows = state.students.filter(s => {
+    if (gVal !== "ALL" && s.group !== gVal) return false;
+    if (rVal === "BCS" && s.role === "Thành viên") return false;
+    if (rVal === "SPECIAL" && (!s.family || s.family === "Bình thường")) return false;
+    if (q) {
+      const hay = removeVietnameseTones(`${s.name} ${s.id} ${s.address} ${s.dad} ${s.mom} ${s.target}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  tbody.innerHTML = rows.map(s => `
+    <tr>
+      <td>${s.stt}</td>
+      <td><b>${s.name}</b><br><small style="color:var(--muted);">${s.id}${isAdmin && s.phone ? ' • ' + s.phone : ''}</small></td>
+      <td>${s.dob || "—"}<br><span class="badge badge-navy">${s.gender || "—"}</span></td>
+      <td><b>${s.group}</b><br>${s.role !== "Thành viên" ? `<span class="badge badge-teal">${s.role}</span>` : "Thành viên"}</td>
+      <td>
+        ${isAdmin
+          ? `<div><small><b>Bố:</b> ${s.dad || "—"}</small></div><div><small><b>Mẹ:</b> ${s.mom || "—"}</small></div>${s.family && s.family !== "Bình thường" ? `<span class="badge badge-minus">${s.family}</span>` : ""}`
+          : `<small style="color:var(--muted);">🔒 SĐT phụ huynh ẩn (chỉ GVCN xem)</small>`}
+      </td>
+      <td><small>${isAdmin ? (s.address || "—") : (s.address || "").split(",").slice(-2).join(",")}</small></td>
+      <td>
+        ${isAdmin
+          ? `<span class="badge badge-gold">${s.combo || "A00"}</span><br><small>${s.target || "—"}</small>`
+          : `<small style="color:var(--muted);">🔒 Chỉ GVCN xem</small>`}
+      </td>
+      <td><button class="btn btn-sm btn-outline" onclick="openStudentModal('${s.id}')">Chi tiết</button></td>
+    </tr>
+  `).join("");
+}
+
+function openStudentModal(stuId) {
+  const s = state.students.find(x => x.id === stuId);
+  if (!s) return;
+  const isAdmin = authSession.level === "admin";
+  document.getElementById("stuModalHeading").textContent = `Hồ Sơ Chi Tiết: ${s.name} (${s.id})`;
+  document.getElementById("stuModalContent").innerHTML = `
+    <div style="line-height:1.75; font-size:0.94rem;">
+      <p><b>Họ và tên:</b> ${s.name} • <b>MSHS:</b> ${s.id} • <b>Tổ:</b> ${s.group} • <b>Chức vụ:</b> ${s.role}</p>
+      <p><b>Ngày sinh:</b> ${s.dob || "—"} • <b>Giới tính:</b> ${s.gender || "—"} • <b>SĐT HS:</b> ${isAdmin ? (s.phone || "—") : "🔒 Chỉ GVCN xem"}</p>
+      <p><b>Địa chỉ:</b> ${isAdmin ? (s.address || "—") : (s.address || "").split(",").slice(-2).join(",")}</p>
+      <p><b>Thông tin Bố:</b> ${isAdmin ? (s.dad || "—") : "🔒 Chỉ GVCN xem"}</p>
+      <p><b>Thông tin Mẹ:</b> ${isAdmin ? (s.mom || "—") : "🔒 Chỉ GVCN xem"}</p>
+      <p><b>Hoàn cảnh / Lưu ý:</b> ${isAdmin ? (s.family || "Bình thường") : "🔒 Chỉ GVCN xem"}</p>
+      <p><b>Tổ hợp & Định hướng ĐH:</b> ${isAdmin ? `<span class="badge badge-gold">${s.combo || "A00"}</span> — ${s.target || "—"} (${s.region || ""}, ${s.finance || ""})` : "🔒 Chỉ GVCN xem"}</p>
+    </div>
+  `;
+  document.getElementById("studentModal").classList.add("open");
+}
+
+let draggedSeatIdx = null;
+
+function renderSeatsGrid() {
+  const grid = document.getElementById("seatsGridContainer");
+  if (!grid) return;
+  if (!Array.isArray(state.seats) || state.seats.length !== 48) {
+    state.seats = buildInitialSeats(state.students);
+  }
+  const canMove = authSession.level !== "viewer" && authSession.level !== "treasurer";
+
+  const banner = document.getElementById("seatSelectionBanner");
+  if (banner) {
+    if (canMove && selectedSeatIdx !== null) {
+      const selStu = state.students.find(s => s.id === state.seats[selectedSeatIdx]);
+      const selLabel = selStu ? `${selStu.name} (${selStu.group})` : `Ghế trống #${selectedSeatIdx + 1}`;
+      banner.style.display = "block";
+      banner.innerHTML = `📍 Đang chọn: <u>${selLabel}</u> (Vị trí #${selectedSeatIdx + 1}) &rarr; Bấm vào ghế khác để hoán đổi, hoặc bấm <b>✏️ Gán / Đổi HS</b>.`;
+    } else {
+      banner.style.display = "none";
+    }
+  }
+
+  let html = "";
+  for (let col = 0; col < 4; col++) {
+    html += `<div><div class="seat-col-title">Dãy ${col + 1} (Tổ ${col + 1})</div>`;
+    for (let row = 0; row < 6; row++) {
+      const idx1 = col * 12 + row * 2;
+      const idx2 = idx1 + 1;
+      html += `<div class="desk-pair">`;
+      [idx1, idx2].forEach(slotIdx => {
+        const stu = state.students.find(s => s.id === state.seats[slotIdx]);
+        const isSel = canMove && selectedSeatIdx === slotIdx;
+        const dragAttrs = canMove
+          ? `draggable="true" ondragstart="onSeatDragStart(event, ${slotIdx})" ondragover="onSeatDragOver(event)" ondrop="onSeatDrop(event, ${slotIdx})"`
+          : "";
+        html += stu
+          ? `<div ${dragAttrs} class="seat-slot ${isSel ? "selected" : ""}" onclick="onSeatClick(${slotIdx})"><div class="seat-name">${stu.name}</div><div class="seat-sub">${stu.role !== "Thành viên" ? stu.role : stu.group}</div></div>`
+          : `<div ${dragAttrs} class="seat-slot empty ${isSel ? "selected" : ""}" onclick="onSeatClick(${slotIdx})"><div class="seat-name">Ghế trống</div><div class="seat-sub">#${slotIdx + 1}</div></div>`;
+      });
+      html += `</div>`;
+    }
+    html += `</div>`;
+  }
+  grid.innerHTML = html;
+  const topA = document.getElementById("seatTopAnchor");
+  const botA = document.getElementById("seatBottomAnchor");
+  if (topA && botA) {
+    topA.style.display = state.flippedView ? "none" : "block";
+    botA.style.display = state.flippedView ? "block" : "none";
+  }
+}
+
+function onSeatDragStart(e, idx) {
+  draggedSeatIdx = idx;
+  if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+}
+
+function onSeatDragOver(e) {
+  e.preventDefault();
+}
+
+function onSeatDrop(e, targetIdx) {
+  e.preventDefault();
+  if (draggedSeatIdx === null || draggedSeatIdx === targetIdx) return;
+  const tmp = state.seats[draggedSeatIdx];
+  state.seats[draggedSeatIdx] = state.seats[targetIdx];
+  state.seats[targetIdx] = tmp;
+  draggedSeatIdx = null;
+  selectedSeatIdx = null;
+  saveState();
+  renderSeatsGrid();
+  showToast("Đã kéo thả đổi chỗ thành công!");
+}
+
+function onSeatClick(idx) {
+  const canMove = authSession.level !== "viewer" && authSession.level !== "treasurer";
+  if (!canMove) {
+    const stuId = state.seats[idx];
+    if (stuId) openStudentModal(stuId);
+    return;
+  }
+  if (selectedSeatIdx === null) {
+    selectedSeatIdx = idx;
+    renderSeatsGrid();
+  } else if (selectedSeatIdx === idx) {
+    selectedSeatIdx = null;
+    renderSeatsGrid();
+  } else {
+    const tmp = state.seats[selectedSeatIdx];
+    state.seats[selectedSeatIdx] = state.seats[idx];
+    state.seats[idx] = tmp;
+    selectedSeatIdx = null;
+    saveState();
+    renderSeatsGrid();
+    showToast("Đã đổi chỗ thành công!");
+  }
+}
+
+function clearSelectedSeatSlot() {
+  if (selectedSeatIdx === null) {
+    showToast("Vui lòng bấm chọn 1 ghế trên sơ đồ trước!");
+    return;
+  }
+  state.seats[selectedSeatIdx] = null;
+  selectedSeatIdx = null;
+  saveState();
+  renderSeatsGrid();
+  showToast("Đã xóa trống ghế vừa chọn!");
+}
+
+function openAssignSeatModal() {
+  let seatOpts = "";
+  for (let i = 0; i < 48; i++) {
+    const col = Math.floor(i / 12) + 1;
+    const desk = Math.floor((i % 12) / 2) + 1;
+    const side = i % 2 === 0 ? "Trái" : "Phải";
+    const curStu = state.students.find(s => s.id === state.seats[i]);
+    const curLabel = curStu ? curStu.name : "Ghế trống";
+    seatOpts += `<option value="${i}" ${selectedSeatIdx === i ? "selected" : ""}>Dãy ${col} – Bàn ${desk} (${side}) [Hiện tại: ${curLabel}]</option>`;
+  }
+
+  openGenericModal("✏️ Gán / Thay Đổi Học Sinh Vào Vị Trí Ghế", `
+    <div style="margin-bottom:10px;">
+      <label>1. Chọn vị trí bàn ghế trên sơ đồ</label>
+      <select id="gm_seat_idx">${seatOpts}</select>
+    </div>
+    <div>
+      <label>2. Chọn học sinh xếp vào ghế này (Nếu bạn đó đang ngồi ghế khác sẽ tự hoán đổi)</label>
+      <select id="gm_seat_stu">
+        <option value="">-- Để trống ghế này --</option>
+        ${buildGroupedStudentOptions(state.students)}
+      </select>
+    </div>
+  `, () => {
+    const targetIdx = Number(document.getElementById("gm_seat_idx").value);
+    const chosenStuId = document.getElementById("gm_seat_stu").value;
+    if (!chosenStuId) {
+      state.seats[targetIdx] = null;
+    } else {
+      const oldIdx = state.seats.indexOf(chosenStuId);
+      const displacedStuId = state.seats[targetIdx];
+      state.seats[targetIdx] = chosenStuId;
+      if (oldIdx !== -1 && oldIdx !== targetIdx) {
+        state.seats[oldIdx] = displacedStuId || null;
+      }
+    }
+    selectedSeatIdx = null;
+    saveState();
+    closeModal("genericFormModal");
+    renderSeatsGrid();
+    showToast("Đã cập nhật vị trí chỗ ngồi!");
+  });
+}
+
+function addAttendance() {
+  const dateVN = formatDateVN(document.getElementById("attDateIn").value);
+  const session = document.getElementById("attSessionIn").value;
+  const stu = state.students.find(s => s.id === document.getElementById("attStuIn").value);
+  if (!stu) return;
+  const status = document.getElementById("attStatusIn").value;
+  const reason = document.getElementById("attReasonIn").value.trim();
+  state.attendance.unshift({
+    id: "AT_" + Date.now(), date: dateVN, session, group: stu.group,
+    name: stu.name, status, reason, recorder: authSession.userName
+  });
+  saveState();
+  showToast(`Đã lưu điểm danh cho ${stu.name}!`);
+  openFunction("fn-attendance");
+}
+
+function addDiscipline() {
+  const dateVN = formatDateVN(document.getElementById("discDateIn").value);
+  const category = document.getElementById("discCatIn").value;
+  const stu = state.students.find(s => s.id === document.getElementById("discStuIn").value);
+  const content = document.getElementById("discContentIn").value.trim();
+  if (!stu || !content) {
+    showToast("Vui lòng nhập nội dung sự việc!");
+    return;
+  }
+  const isAdmin = authSession.level === "admin";
+  state.discipline.unshift({
+    id: "DC_" + Date.now(), date: dateVN, category, group: stu.group, name: stu.name, content,
+    recorder: authSession.userName,
+    status: isAdmin ? "Đã xác minh" : "Chờ GVCN xác minh",
+    action: isAdmin ? "GVCN đã xác minh & nhắc nhở" : "Chờ GVCN kiểm tra",
+    result: "Đang theo dõi"
+  });
+  saveState();
+  showToast("Đã gửi ghi nhận nề nếp!");
+  openFunction("fn-discipline");
+}
+
+function openGenericModal(title, bodyHtml, onSubmit) {
+  document.getElementById("genModalTitle").textContent = title;
+  document.getElementById("genModalBody").innerHTML = bodyHtml;
+  const btn = document.getElementById("genModalSubmitBtn");
+  btn.onclick = onSubmit;
+  document.getElementById("genericFormModal").classList.add("open");
+}
+
+function openVerifyDisciplineModal(idx) {
+  const d = state.discipline[idx];
+  if (!d) return;
+  openGenericModal(`Xác Minh Nề Nếp: ${d.name} (${d.group})`, `
+    <p style="margin-bottom:10px; font-size:0.9rem;"><b>Sự việc:</b> ${d.content}</p>
+    <div style="margin-bottom:10px;"><label>Hướng xử lý / nhắc nhở của GVCN</label><input id="gm_v_act" value="${d.action || "GVCN đã xác minh và nhắc nhở"}"></div>
+    <div><label>Kết quả khắc phục</label><input id="gm_v_res" value="${d.result || "Đã tiếp thu"}"></div>
+  `, () => {
+    d.status = "Đã xác minh";
+    d.action = document.getElementById("gm_v_act").value.trim() || d.action;
+    d.result = document.getElementById("gm_v_res").value.trim() || d.result;
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-discipline");
+    showToast("Đã xác minh sự việc nề nếp!");
+  });
+}
+
+function openBcsEvalModal(idx) {
+  const b = state.bcsTasks[idx];
+  if (!b) return;
+  openGenericModal(`Đánh Giá Nhiệm Vụ: ${b.name} (${b.role})`, `
+    <div style="margin-bottom:10px;"><label>Nhiệm vụ được giao</label><input id="gm_b_task" value="${b.task}"></div>
+    <div style="margin-bottom:10px;"><label>Tiến độ thực hiện</label><select id="gm_b_st"><option ${b.status==="Hoàn thành tốt"?"selected":""}>Hoàn thành tốt</option><option ${b.status==="Đang thực hiện"?"selected":""}>Đang thực hiện</option><option ${b.status==="Cần cố gắng"?"selected":""}>Cần cố gắng</option></select></div>
+    <div><label>Nhận xét của GVCN</label><input id="gm_b_cmt" value="${b.comment}"></div>
+  `, () => {
+    b.task = document.getElementById("gm_b_task").value.trim() || b.task;
+    b.status = document.getElementById("gm_b_st").value;
+    b.comment = document.getElementById("gm_b_cmt").value.trim() || b.comment;
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-bcs");
+    showToast("Đã cập nhật đánh giá Ban cán sự!");
+  });
+}
+
+function openAddPlanModal() {
+  openGenericModal("Thêm Đầu Việc Kế Hoạch Lớp", `
+    <div style="margin-bottom:10px;"><label>Thời gian / Mốc thực hiện</label><input id="gm_p_time" placeholder="VD: Thứ 5, Tuần 15"></div>
+    <div style="margin-bottom:10px;"><label>Nội dung công việc</label><input id="gm_p_cont" placeholder="Nhập nội dung..."></div>
+    <div><label>Người phụ trách</label><input id="gm_p_own" value="${authSession.userName}"></div>
+  `, () => {
+    const time = document.getElementById("gm_p_time").value.trim();
+    const content = document.getElementById("gm_p_cont").value.trim();
+    if (!time || !content) return;
+    state.plans.push({
+      id: "PL_" + Date.now(), time, content,
+      owner: document.getElementById("gm_p_own").value.trim() || authSession.userName,
+      status: "Chưa thực hiện"
+    });
+    saveState();
+    closeModal("genericFormModal");
+    openFunction("fn-plan");
+    showToast("Đã thêm đầu việc mới!");
+  });
+}
+
+// ==================== 11. KHỞI CHẠY ỨNG DỤNG ====================
+document.addEventListener("click", (e) => {
+  const searchWrap = document.querySelector(".search-wrap");
+  if (searchWrap && !searchWrap.contains(e.target)) {
+    const dd = document.getElementById("searchDropdown");
+    if (dd) dd.classList.remove("open");
+  }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  loadState();
+  applyClassIdentityUI();
+  updateLiveClock();
+  setInterval(updateLiveClock, 1000);
+  renderQuoteAndSlogan();
+  setInterval(() => { if (!quotePaused) nextQuote(); }, 12000);
+  renderCategoryCards();
+  updateRoleUI();
+  pullFromSheets(true);
+});
+</script>
+</body>
+</html>
