@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sổ Chủ Nhiệm Điện Tử – Lớp 12A07 | Trường THPT Số 1 Tư Nghĩa</title>
 <style>
@@ -633,21 +632,21 @@
 
     <div class="hero-right">
       <div class="quote-top-bar">
-        <span class="quote-badge" id="quoteCounterBadge">✨ Góc Châm Ngôn Tuổi 18 (1/15)</span>
+        <span class="quote-badge" id="quoteCounterBadge">✨ Góc Châm Ngôn Học Đường (2/15)</span>
         <div class="quote-controls">
           <button class="q-btn" id="btnPauseQuote" onclick="toggleQuotePause()">⏸ Tạm dừng</button>
           <button class="q-btn" onclick="nextQuote()">Câu tiếp ›</button>
           <button class="q-btn editor-only readonly-hidden" onclick="openAddQuoteModal()">+ Thêm</button>
         </div>
       </div>
-      <div class="quote-body" id="quoteContentDisplay">“Non sông Việt Nam có trở nên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không, chính là nhờ một phần lớn ở công học tập của các em.”</div>
+      <div class="quote-body" id="quoteContentDisplay">“Học tập là hạt giống của kiến thức, kiến thức là hạt giống của hạnh phúc.”</div>
       <div class="hero-right-bottom">
         <div class="live-widgets">
           <div class="widget-unit">
             <span class="widget-icon">🕒</span>
             <div>
-              <div class="widget-main" id="liveClockTime">08:45:00</div>
-              <div class="widget-sub" id="liveClockDate">Chủ Nhật, 13/12/2026</div>
+              <div class="widget-main" id="liveClockTime">10:56:54</div>
+              <div class="widget-sub" id="liveClockDate">Thứ Ba, 22/12/2026</div>
             </div>
           </div>
           <div class="widget-unit">
@@ -658,7 +657,7 @@
             </div>
           </div>
         </div>
-        <div class="quote-author-txt" id="quoteAuthorDisplay">— Chủ tịch Hồ Chí Minh</div>
+        <div class="quote-author-txt" id="quoteAuthorDisplay">— Ngạn ngữ Gruzia</div>
       </div>
     </div>
   </section>
@@ -669,14 +668,325 @@
   <!-- Thanh tìm kiếm nhanh không dấu -->
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input type="text" class="search-pill" id="smartSearchInput"
-           placeholder="Tìm chức năng hoặc tên học sinh... gõ không dấu cũng được (VD: ho so, diem danh, vi pham, quy lop, lop moi, so do)"
-           oninput="handleSmartSearch(this.value)" onfocus="handleSmartSearch(this.value)">
+    <input type="text" class="search-pill" id="smartSearchInput" placeholder="Tìm chức năng hoặc tên học sinh... gõ không dấu cũng được (VD: ho so, diem danh, vi pham, quy lop, lop moi, so do)" oninput="handleSmartSearch(this.value)" onfocus="handleSmartSearch(this.value)">
     <div class="search-results-dropdown" id="searchDropdown"></div>
   </div>
 
   <!-- Lưới 8 Thẻ Danh Mục Lớn (4x2 Neo-Brutalism) kèm Danh sách thả dọc -->
-  <div class="cards-grid" id="categoryCardsGrid"></div>
+  <div class="cards-grid" id="categoryCardsGrid">
+      <div class="cat-card-wrap">
+        <div class="cat-card cream " onclick="toggleCategoryDropdown(event, 'cat-1')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">🗂️</div>
+            <div class="cat-title">Tổ chức lớp</div>
+            <div class="cat-count">3 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-1" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">🗂️ Tổ chức lớp</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          
+          <div class="cat-dropdown-list" id="dd_list_cat-1">
+            
+              <button class="sub-btn" data-kw="ho so chi tiet 43 hoc sinh ho so hoc sinh cha me sdt dia chi to chuc lop" onclick="selectDropdownFunction('cat-1', 'fn-profiles')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🎓</span>
+                <span>Hồ sơ chi tiết 43 học sinh</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="ban can su &amp; 4 to truong ban can su to truong nhiem vu" onclick="selectDropdownFunction('cat-1', 'fn-bcs')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🛡️</span>
+                <span>Ban cán sự &amp; 4 Tổ trưởng</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="so do cho ngoi lop hoc (48 cho) so do cho ngoi ban ghe" onclick="selectDropdownFunction('cat-1', 'fn-seating')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🪑</span>
+                <span>Sơ đồ chỗ ngồi lớp học (48 chỗ)</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card mint " onclick="toggleCategoryDropdown(event, 'cat-2')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">📋</div>
+            <div class="cat-title">Nề nếp</div>
+            <div class="cat-count">2 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-2" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">📋 Nề nếp</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          
+          <div class="cat-dropdown-list" id="dd_list_cat-2">
+            
+              <button class="sub-btn" data-kw="diem danh si so (sang / chieu) ne nep diem danh si so chuyen can vang muon" onclick="selectDropdownFunction('cat-2', 'fn-attendance')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📅</span>
+                <span>Điểm danh sĩ số (Sáng / Chiều)</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="ne nep – ky luat (duyet 2 buoc) ne nep ky luat xac minh tich cuc" onclick="selectDropdownFunction('cat-2', 'fn-discipline')">
+                <span style="font-size:1.15rem; flex-shrink:0;">⚖️</span>
+                <span>Nề nếp – Kỷ luật (Duyệt 2 bước)</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card cream " onclick="toggleCategoryDropdown(event, 'cat-3')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">🏆</div>
+            <div class="cat-title">Thi đua - Xếp loại</div>
+            <div class="cat-count">5 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-3" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">🏆 Thi đua - Xếp loại</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          <input type="text" class="cat-dropdown-search" placeholder="Lọc nhanh mục con..." oninput="filterDropdownItems('cat-3', this.value)">
+          <div class="cat-dropdown-list" id="dd_list_cat-3">
+            
+              <button class="sub-btn" data-kw="nhap vi pham × so lan &amp; cham diem thi dua xep loai nhap vi pham so lan cham diem" onclick="selectDropdownFunction('cat-3', 'fn-merit-multi')">
+                <span style="font-size:1.15rem; flex-shrink:0;">⚡</span>
+                <span>Nhập vi phạm × số lần &amp; Chấm điểm</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="nhat ky vi pham (duyet, sua, xoa) thi dua xep loai nhat ky vi pham duyet sua xoa" onclick="selectDropdownFunction('cat-3', 'fn-merit-log')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📝</span>
+                <span>Nhật ký vi phạm (Duyệt, sửa, xóa)</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="tong ket tuan/thang/hk &amp; vinh danh thi dua xep loai tong ket vinh danh guong sang zalo tuan thang hoc ky" onclick="selectDropdownFunction('cat-3', 'fn-merit-honor')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🌟</span>
+                <span>Tổng kết Tuần/Tháng/HK &amp; Vinh danh</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="thong ke loi vi pham tung hs (tuan/thang/hk) thi dua xep loai thong ke loi vi pham tung hoc sinh tuan thang hoc ky" onclick="selectDropdownFunction('cat-3', 'fn-merit-violations')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📊</span>
+                <span>Thống kê lỗi vi phạm từng HS (Tuần/Tháng/HK)</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="danh muc 29 diem &amp; tai noi quy thi dua thi dua xep loai danh muc diem noi quy tai file" onclick="selectDropdownFunction('cat-3', 'fn-merit-rules')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📖</span>
+                <span>Danh mục 29 điểm &amp; Tải Nội quy thi đua</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card mint " onclick="toggleCategoryDropdown(event, 'cat-4')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">🎓</div>
+            <div class="cat-title">Tư vấn hướng nghiệp</div>
+            <div class="cat-count">3 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-4" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">🎓 Tư vấn hướng nghiệp</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          
+          <div class="cat-dropdown-list" id="dd_list_cat-4">
+            
+              <button class="sub-btn" data-kw="theo doi ket qua hoc tap &amp; ho tro hoc tap ket qua diem kiem tra yeu tu van" onclick="selectDropdownFunction('cat-4', 'fn-academic')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📊</span>
+                <span>Theo dõi kết quả học tập &amp; Hỗ trợ</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="cac to hop xet tuyen dh &amp; link de an tuyen sinh to hop thi dai hoc khoi thi de an tuyen sinh truong dai hoc 2027" onclick="selectDropdownFunction('cat-4', 'fn-admission-info')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🏛️</span>
+                <span>Các tổ hợp xét tuyển ĐH &amp; Link Đề án tuyển sinh</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="trac nghiem huong nghiep &amp; tro ly ai tu van huong nghiep chon truong nganh ai trac nghiem holland mbti" onclick="selectDropdownFunction('cat-4', 'fn-career-ai')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🤖</span>
+                <span>Trắc nghiệm hướng nghiệp &amp; Trợ lý AI</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card cream " onclick="toggleCategoryDropdown(event, 'cat-5')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">🗓️</div>
+            <div class="cat-title">Kế hoạch – Quỹ lớp</div>
+            <div class="cat-count">3 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-5" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">🗓️ Kế hoạch – Quỹ lớp</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          
+          <div class="cat-dropdown-list" id="dd_list_cat-5">
+            
+              <button class="sub-btn" data-kw="bang dieu khien nhanh 1–2 phut moi ngay ke hoach bang dieu khien nhanh hang ngay canh bao" onclick="selectDropdownFunction('cat-5', 'fn-daily-dash')">
+                <span style="font-size:1.15rem; flex-shrink:0;">⏱️</span>
+                <span>Bảng điều khiển nhanh 1–2 phút mỗi ngày</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="ke hoach cong tac tuan – thang – hk ke hoach tuan thang hoc ky cong viec" onclick="selectDropdownFunction('cat-5', 'fn-plan')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📌</span>
+                <span>Kế hoạch công tác Tuần – Tháng – HK</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="quan ly quy lop (danh muc thu, chi &amp; xuat excel) quy lop danh muc khoan thu khoan chi chua nop excel" onclick="selectDropdownFunction('cat-5', 'fn-fund')">
+                <span style="font-size:1.15rem; flex-shrink:0;">💰</span>
+                <span>Quản lý Quỹ lớp (Danh mục Thu, Chi &amp; Xuất Excel)</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card mint " onclick="toggleCategoryDropdown(event, 'cat-6')">
+          <span class="cat-lock">GVCN</span>
+          <div class="cat-card-inner">
+            <div class="cat-icon">💗</div>
+            <div class="cat-title">Kết nối</div>
+            <div class="cat-count">4 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-6" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">💗 Kết nối</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          <input type="text" class="cat-dropdown-search" placeholder="Lọc nhanh mục con..." oninput="filterDropdownItems('cat-6', this.value)">
+          <div class="cat-dropdown-list" id="dd_list_cat-6">
+            
+              <button class="sub-btn" data-kw="hom thu gop y &amp; nhan gui gvcn ket noi gop y gvcn nhan gui tam tu phu huynh hoc sinh" onclick="selectDropdownFunction('cat-6', 'fn-feedback-gvcn')">
+                <span style="font-size:1.15rem; flex-shrink:0;">💌</span>
+                <span>Hòm thư Góp ý &amp; Nhắn gửi GVCN</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="nhat ky lien lac phu huynh (rieng gvcn) ket noi phu huynh lien lac goi dien" onclick="selectDropdownFunction('cat-6', 'fn-parent-log')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📞</span>
+                <span>Nhật ký liên lạc Phụ huynh (Riêng GVCN)</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="so theo doi tam tu – ho tro hs (rieng gvcn) ket noi tam tu ho tro tam ly" onclick="selectDropdownFunction('cat-6', 'fn-counseling')">
+                <span style="font-size:1.15rem; flex-shrink:0;">💬</span>
+                <span>Sổ theo dõi Tâm tư – Hỗ trợ HS (Riêng GVCN)</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="tin nhan zalo ph &amp; copy link cong phu huynh ket noi zalo phu huynh copy link cong ph" onclick="selectDropdownFunction('cat-6', 'fn-zalo-portal')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📲</span>
+                <span>Tin nhắn Zalo PH &amp; Copy link Cổng Phụ huynh</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card cream " onclick="toggleCategoryDropdown(event, 'cat-7')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">📁</div>
+            <div class="cat-title">Minh chứng – Báo cáo</div>
+            <div class="cat-count">3 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-7" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">📁 Minh chứng – Báo cáo</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          
+          <div class="cat-dropdown-list" id="dd_list_cat-7">
+            
+              <button class="sub-btn" data-kw="kho minh chung &amp; ho so chu nhiem minh chung bao cao ho so bien ban sinh hoat hop ph" onclick="selectDropdownFunction('cat-7', 'fn-evidence')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🗂️</span>
+                <span>Kho minh chứng &amp; Hồ sơ chủ nhiệm</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="thong bao, dan do chung cua lop thong bao dan do lop" onclick="selectDropdownFunction('cat-7', 'fn-notices')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📢</span>
+                <span>Thông báo, dặn dò chung của lớp</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="thi dua – bao cao &amp; xuat excel vi pham bao cao xuat excel vi pham" onclick="selectDropdownFunction('cat-7', 'fn-export-report')">
+                <span style="font-size:1.15rem; flex-shrink:0;">📥</span>
+                <span>Thi đua – Báo cáo &amp; Xuất Excel vi phạm</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    
+      <div class="cat-card-wrap">
+        <div class="cat-card mint " onclick="toggleCategoryDropdown(event, 'cat-8')">
+          
+          <div class="cat-card-inner">
+            <div class="cat-icon">🧰</div>
+            <div class="cat-title">Tiện ích</div>
+            <div class="cat-count">6 mục ▾</div>
+          </div>
+        </div>
+        <div class="cat-dropdown " id="dd_cat-8" onclick="event.stopPropagation()">
+          <div class="cat-dropdown-header">
+            <span class="cat-dropdown-title">🧰 Tiện ích</span>
+            <button class="btn btn-sm btn-outline" onclick="closeSubmenu()">✕</button>
+          </div>
+          <input type="text" class="cat-dropdown-search" placeholder="Lọc nhanh mục con..." oninput="filterDropdownItems('cat-8', this.value)">
+          <div class="cat-dropdown-list" id="dd_list_cat-8">
+            
+              <button class="sub-btn" data-kw="lam moi du lieu tien ich lam moi du lieu dong bo tai lai" onclick="selectDropdownFunction('cat-8', 'act-refresh-data')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🔄</span>
+                <span>Làm mới dữ liệu</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="copy ma lop cho hoc sinh tien ich copy ma lop cho hoc sinh chia se zalo link" onclick="selectDropdownFunction('cat-8', 'act-copy-class-code')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🔑</span>
+                <span>Copy mã lớp cho học sinh</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="len dau trang tien ich len dau trang cuon len tren" onclick="selectDropdownFunction('cat-8', 'act-scroll-top')">
+                <span style="font-size:1.15rem; flex-shrink:0;">⬆️</span>
+                <span>Lên đầu trang</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="dong bo 2 chieu google trang tinh tien ich dong bo google sheets trang tinh apps script" onclick="selectDropdownFunction('cat-8', 'fn-sync')">
+                <span style="font-size:1.15rem; flex-shrink:0;">⚙️</span>
+                <span>Đồng bộ 2 chiều Google Trang tính</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="khoi tao lop &amp; nam hoc moi (cac nam sau) tien ich khoi tao lop moi nam hoc moi danh sach hoc sinh" onclick="selectDropdownFunction('cat-8', 'fn-new-year')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🆕</span>
+                <span>Khởi tạo Lớp &amp; Năm học mới (Các năm sau)</span>
+              </button>
+            
+              <button class="sub-btn" data-kw="quan ly phan quyen &amp; ma pin tien ich phan quyen ma pin cai dat" onclick="selectDropdownFunction('cat-8', 'fn-pins')">
+                <span style="font-size:1.15rem; flex-shrink:0;">🔐</span>
+                <span>Quản lý phân quyền &amp; Mã PIN</span>
+              </button>
+            
+          </div>
+        </div>
+      </div>
+    </div>
 
   <!-- Khu vực làm việc chi tiết -->
   <div class="workspace-panel" id="workspacePanel">
@@ -694,7 +1004,7 @@
 <!-- 4. CHÂN TRANG -->
 <footer class="app-footer">
   <span id="footerClassText">Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Điện Tử Lớp 12A07 (v4.1)</span>
-  <span class="status-pill" id="footerSyncPill">📱 Sẵn sàng sử dụng • Đồng bộ 2 chiều Google Sheets</span>
+  <span class="status-pill" id="footerSyncPill">✅ Đã đồng bộ 1049 lượt từ Google Sheets</span>
 </footer>
 
 <!-- MODAL XÁC THỰC PIN -->
@@ -702,9 +1012,9 @@
   <div class="modal-box" style="max-width:485px;">
     <h3 style="color:var(--navy); margin-bottom:8px;">🔐 Xác Thực Phân Quyền Sổ Chủ Nhiệm</h3>
     <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
-      • <b>GVCN Cô Lê Thị Bích Huyền:</b> <code>202607</code> (Toàn quyền tất cả 8 mục & Lớp mới)<br>
-      • <b>Lớp trưởng (Nguyễn Thanh Duyên Hậu):</b> <code>120700</code> (Xem & chấm điểm toàn lớp)<br>
-      • <b>Lớp phó học tập (Nguyễn Khánh Bình):</b> <code>120706</code> (Xem & chấm điểm toàn lớp)<br>
+      • <b>GVCN Cô Lê Thị Bích Huyền:</b> <code>202607</code> (Toàn quyền tất cả 8 mục &amp; Lớp mới)<br>
+      • <b>Lớp trưởng (Nguyễn Thanh Duyên Hậu):</b> <code>120700</code> (Xem &amp; chấm điểm toàn lớp)<br>
+      • <b>Lớp phó học tập (Nguyễn Khánh Bình):</b> <code>120706</code> (Xem &amp; chấm điểm toàn lớp)<br>
       • <b>Tổ trưởng Tổ 1–4:</b> <code>120701</code>, <code>120702</code>, <code>120703</code>, <code>120704</code><br>
       • <b>Thủ quỹ lớp (Phạm Xuân Phương):</b> <code>120705</code> (Quản lý Quỹ lớp)
     </p>
@@ -769,7 +1079,7 @@
 <div class="modal-backdrop" id="newSchoolYearModal">
   <div class="modal-box" style="max-width:680px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1.5px dashed #cbd5e1; padding-bottom:8px;">
-      <h3 style="color:var(--navy);">🆕 Khởi Tạo Lớp & Năm Học Mới (Dùng Cho Các Năm Sau)</h3>
+      <h3 style="color:var(--navy);">🆕 Khởi Tạo Lớp &amp; Năm Học Mới (Dùng Cho Các Năm Sau)</h3>
       <button class="btn btn-sm btn-outline" onclick="closeModal('newSchoolYearModal')">✕</button>
     </div>
     <div class="alert-note">
@@ -811,11 +1121,14 @@
       <p style="font-size:0.82rem; color:var(--muted); margin-bottom:5px;">
         Hỗ trợ dán trực tiếp từ cột <b>Họ và tên</b> (tự chia đều 4 Tổ) hoặc dán nhiều cột: <code>STT | Tổ | MSHS | Họ và tên | Chức vụ | Ngày sinh | Giới tính | SĐT | Địa chỉ | Bố | Mẹ</code>
       </p>
-      <textarea id="nyStudentPaste" rows="6" placeholder="Ví dụ dán từng dòng:&#10;1	Tổ 1	HS001	Nguyễn Văn An	Tổ trưởng&#10;2	Tổ 1	HS002	Trần Thị Bình	Lớp trưởng&#10;3	Tổ 2	HS003	Lê Hoàng Cường	Thành viên"></textarea>
+      <textarea id="nyStudentPaste" rows="6" placeholder="Ví dụ dán từng dòng:
+1	Tổ 1	HS001	Nguyễn Văn An	Tổ trưởng
+2	Tổ 1	HS002	Trần Thị Bình	Lớp trưởng
+3	Tổ 2	HS003	Lê Hoàng Cường	Thành viên"></textarea>
     </div>
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
       <button class="btn btn-outline" onclick="closeModal('newSchoolYearModal')">Hủy bỏ</button>
-      <button class="btn btn-navy" onclick="applyNewSchoolYearSetup()">🚀 Khởi tạo Lớp & Năm học mới ngay</button>
+      <button class="btn btn-navy" onclick="applyNewSchoolYearSetup()">🚀 Khởi tạo Lớp &amp; Năm học mới ngay</button>
     </div>
   </div>
 </div>
@@ -1195,6 +1508,7 @@ function capNhatPhanQuyenTrangTinh() {
 }`;
 
 const DEFAULT_SHEET_ID = "14WrPe_8z4YR-4PHzz2HJok3k6ozWud3KqNDWzWtMBEc";
+const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbmnCZ17gsaeZqrGh90bQLPAoapYOncR-UXqO_jTL4f8IkIEijGYp7_Fx_NbiyScLgiw/exec";
 const MONTH_WEEK_OFFSET = { "9": 0, "10": 4, "11": 8, "12": 12, "1": 16, "2": 20, "3": 24, "4": 28, "5": 32 };
 
 function getMonthForWeekNum(weekNum) {
@@ -1232,7 +1546,7 @@ let state = {
   gvcnFeedbacks: [], admissionLinks: [],
   parentContacts: [], counseling: [],
   evidences: [], notices: [], quotes: [], slogan: "", pins: [], seats: [],
-  flippedView: false, appsScriptUrl: "", sheetId: DEFAULT_SHEET_ID, fundClearedV2: true
+  flippedView: false, appsScriptUrl: DEFAULT_APPS_SCRIPT_URL, sheetId: DEFAULT_SHEET_ID, sheetSummaries: {}, fundClearedV2: true
 };
 
 let authSession = { level: "viewer", userName: "Học sinh 12A07", roleTitle: "Chỉ xem", groupScope: "ALL" };
@@ -1310,6 +1624,8 @@ function loadState() {
         if (ltIdx >= 0) state.pins.splice(ltIdx + 1, 0, lphtObj);
         else state.pins.push(lphtObj);
       }
+      if (!state.appsScriptUrl) state.appsScriptUrl = DEFAULT_APPS_SCRIPT_URL;
+      if (!state.sheetSummaries || typeof state.sheetSummaries !== "object") state.sheetSummaries = {};
       if (Array.isArray(state.logs)) {
         state.logs.forEach(l => { l.week = normalizeWeekForMonth(l.week, l.month); });
       }
@@ -1389,8 +1705,9 @@ function resetToDefaults() {
   state.pins = JSON.parse(JSON.stringify(DEFAULT_PINS));
   state.seats = buildInitialSeats(state.students);
   state.flippedView = false;
-  state.appsScriptUrl = "";
+  state.appsScriptUrl = DEFAULT_APPS_SCRIPT_URL;
   state.sheetId = DEFAULT_SHEET_ID;
+  state.sheetSummaries = {};
   saveState();
 }
 
@@ -2006,6 +2323,10 @@ function openFunction(fnId) {
 
   else if (fnId === "fn-merit-honor") {
     titleEl.textContent = `Tổng Kết Thi Đua (Tuần / Tháng / Học Kỳ) & Bảng Vàng Lớp ${cls}`;
+    if (!window._lastAutoSyncHonor || (Date.now() - window._lastAutoSyncHonor > 5000)) {
+      window._lastAutoSyncHonor = Date.now();
+      pullFromSheets(true);
+    }
     bodyEl.innerHTML = `
       <div class="form-grid" style="background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:14px;">
         <div>
@@ -3293,7 +3614,9 @@ function updateHonorPeriodDropdown() {
   if (t === "MONTH") {
     wrap.style.display = "block";
     lbl.textContent = "Chọn Tháng";
-    sel.innerHTML = ["9", "10", "11", "12", "1", "2", "3", "4", "5"].map(m => `<option value="${m}" ${m === "9" ? "selected" : ""}>Tháng ${m}</option>`).join("");
+    const curM = String(new Date().getMonth() + 1);
+    const defM = ["9", "10", "11", "12", "1", "2", "3", "4", "5"].includes(curM) ? curM : "12";
+    sel.innerHTML = ["9", "10", "11", "12", "1", "2", "3", "4", "5"].map(m => `<option value="${m}" ${m === defM ? "selected" : ""}>Tháng ${m}</option>`).join("");
   } else if (t === "WEEK") {
     wrap.style.display = "block";
     lbl.textContent = "Chọn Tuần";
@@ -3326,10 +3649,45 @@ function renderMeritHonorView() {
   const filtered = getFilteredLogsByScope(t, v);
   const { stuArr, groups } = computeMeritStats(filtered, 40);
 
-  const top3Stars = stuArr.filter(s => s.plusPts > 0).sort((a, b) => b.plusPts - a.plusPts || b.totalScore - a.totalScore).slice(0, 3);
-  const top3Warns = stuArr.filter(s => s.minusPts < 0).sort((a, b) => a.minusPts - b.minusPts || a.totalScore - b.totalScore).slice(0, 3);
+  // Nguồn chuẩn duy nhất từ Google Sheets cho Tổng kết theo Tháng
+  const sheetSum = (t === "MONTH" && state.sheetSummaries && state.sheetSummaries[String(v)] && state.sheetSummaries[String(v)].ok)
+    ? state.sheetSummaries[String(v)]
+    : null;
+
+  let top3Stars = [];
+  let top3Warns = [];
+  let sourceNote = "";
+
+  if (sheetSum) {
+    sourceNote = `<div class="alert-note info" style="margin-bottom:12px;">✅ <b>Đồng bộ trực tiếp từ nguồn chuẩn Google Sheets (${periodTitle}):</b> Điểm số &amp; bảng xếp hạng Top 3 khớp 100% với trang <i>Tổng kết ${periodTitle}</i>.</div>`;
+    top3Stars = (sheetSum.topXuatSac || []).map(x => ({
+      name: x.hoTen,
+      group: x.to,
+      totalScore: Number(x.tongDiem) || 40,
+      plusPts: Number(x.tongCong) || 0,
+      minusPts: Number(x.tongTru) || 0,
+      diemCongTru: Number(x.diemCongTru) || 0,
+      meritCount: (x.khenThuong || []).length,
+      plusLogs: (x.khenThuong || []).map(k => ({ content: k.noiDung, pts: k.diem, date: k.ngay }))
+    }));
+    top3Warns = (sheetSum.topCanCoGang || []).map(x => ({
+      name: x.hoTen,
+      group: x.to,
+      totalScore: Number(x.tongDiem) || 40,
+      plusPts: Number(x.tongCong) || 0,
+      minusPts: Number(x.tongTru) || 0,
+      diemCongTru: Number(x.diemCongTru) || 0,
+      demeritCount: (x.viPham || []).length,
+      minusLogs: (x.viPham || []).map(k => ({ content: k.noiDung, pts: k.diem, date: k.ngay }))
+    }));
+  } else {
+    // Quy tắc xếp hạng thống nhất với Google Sheets: Tổng điểm cao nhất / thấp nhất, bằng điểm ưu tiên STT nhỏ hơn
+    top3Stars = [...stuArr].sort((a, b) => b.totalScore - a.totalScore || a.stt - b.stt).slice(0, 3);
+    top3Warns = [...stuArr].sort((a, b) => a.totalScore - b.totalScore || a.stt - b.stt).slice(0, 3);
+  }
 
   area.innerHTML = `
+    ${sourceNote}
     <div class="grid-2">
       <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:16px; padding:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -3338,22 +3696,24 @@ function renderMeritHonorView() {
         </div>
         <div class="top3-list">
           ${top3Stars.length ? top3Stars.map((st, idx) => {
-            const grouped = groupLogsByCriteria(st.plusLogs);
+            const grouped = groupLogsByCriteria(st.plusLogs || []);
+            const deltaVal = typeof st.diemCongTru === "number" ? st.diemCongTru : (st.totalScore - 40);
             return `
               <div class="top3-item ${idx === 0 ? 'rank-1' : ''}">
                 <div style="flex:1;">
                   <span class="honor-medal-pill">${idx === 0 ? '🥇 HẠNG 1 XUẤT SẮC' : (idx === 1 ? '🥈 HẠNG 2 XUẤT SẮC' : '🥉 HẠNG 3 XUẤT SẮC')}</span>
                   <div class="top3-name-lg">${st.name}</div>
-                  <div style="font-size:0.84rem; color:var(--muted); font-weight:700;">${st.group} • ${st.meritCount} lượt khen thưởng</div>
+                  <div style="font-size:0.84rem; color:var(--muted); font-weight:700;">${st.group} • ${st.meritCount || 0} lượt khen thưởng</div>
+                  ${grouped.length ? `
                   <details class="top3-details">
                     <summary>▾ Xem chi tiết thành tích (${st.meritCount} lượt)</summary>
                     <ul class="top3-detail-list">
                       ${grouped.map(g => `<li><b>${g.label}</b> — ${g.count} lần (${g.dates.join(", ")})</li>`).join("")}
                     </ul>
-                  </details>
+                  </details>` : ''}
                 </div>
                 <div style="text-align:right; flex-shrink:0;">
-                  <span class="badge badge-plus">+${st.plusPts}đ</span>
+                  <span class="badge badge-plus">${deltaVal >= 0 ? '+' + deltaVal : deltaVal}đ</span>
                   <div style="font-weight:900; font-size:1.05rem; color:var(--navy); margin-top:4px;">Tổng: ${st.totalScore}đ</div>
                 </div>
               </div>
@@ -3369,27 +3729,29 @@ function renderMeritHonorView() {
         </div>
         <div class="top3-list">
           ${top3Warns.length ? top3Warns.map((st, idx) => {
-            const grouped = groupLogsByCriteria(st.minusLogs);
+            const grouped = groupLogsByCriteria(st.minusLogs || []);
+            const deltaVal = typeof st.diemCongTru === "number" ? st.diemCongTru : (st.totalScore - 40);
             return `
               <div class="top3-warn-item">
                 <div style="flex:1;">
                   <span class="warn-alert-pill">⚠️ CẢNH BÁO #${idx + 1} • CẦN CỐ GẮNG</span>
                   <div class="top3-name-lg">${st.name}</div>
-                  <div style="font-size:0.84rem; color:#9f1239; font-weight:700;">${st.group} • ${st.demeritCount} lượt vi phạm</div>
+                  <div style="font-size:0.84rem; color:#9f1239; font-weight:700;">${st.group} • ${st.demeritCount || 0} lượt vi phạm</div>
+                  ${grouped.length ? `
                   <details class="top3-details">
                     <summary>▾ Xem chi tiết lỗi vi phạm (${st.demeritCount} lượt)</summary>
                     <ul class="top3-detail-list">
                       ${grouped.map(g => `<li><b>${g.label}</b> — ${g.count} lần (${g.dates.join(", ")})</li>`).join("")}
                     </ul>
-                  </details>
+                  </details>` : `<div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Điểm cộng/trừ: ${deltaVal >= 0 ? '+' + deltaVal : deltaVal}đ (Cần tích cực phát biểu, tham gia phong trào)</div>`}
                 </div>
                 <div style="text-align:right; flex-shrink:0;">
-                  <span class="badge badge-minus">${st.minusPts}đ</span>
-                  <div style="font-weight:900; font-size:1.05rem; color:#9f1239; margin-top:4px;">Còn: ${st.totalScore}đ</div>
+                  <span class="badge badge-minus">${st.minusPts ? st.minusPts + 'đ' : (deltaVal >= 0 ? '+' + deltaVal + 'đ' : deltaVal + 'đ')}</span>
+                  <div style="font-weight:900; font-size:1.05rem; color:#9f1239; margin-top:4px;">Tổng: ${st.totalScore}đ</div>
                 </div>
               </div>
             `;
-          }).join("") : `<p style="padding:14px; color:var(--emerald); font-weight:700;">✅ Tuyệt vời! Không có học sinh vi phạm trong ${periodTitle}.</p>`}
+          }).join("") : `<p style="padding:14px; color:var(--emerald); font-weight:700;">✅ Tuyệt vời! Không có học sinh cần nhắc nhở trong ${periodTitle}.</p>`}
         </div>
       </div>
     </div>
@@ -3909,11 +4271,18 @@ function saveAppsUrl() {
 }
 
 async function pullFromSheets(silent = false) {
+  let syncedSummaryOk = false;
   if (state.appsScriptUrl) {
     try {
-      const res = await fetch(state.appsScriptUrl);
+      const sep = state.appsScriptUrl.includes("?") ? "&" : "?";
+      const url = `${state.appsScriptUrl}${sep}action=getAllMonths&_t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
       const data = await res.json();
-      if (data && data.status === "ok" && Array.isArray(data.logs)) {
+      if (data && data.ok && data.months) {
+        state.sheetSummaries = data.months;
+        syncedSummaryOk = true;
+        saveState();
+      } else if (data && data.status === "ok" && Array.isArray(data.logs)) {
         data.logs.forEach(l => { l.week = normalizeWeekForMonth(l.week, l.month); });
         state.logs = data.logs;
         saveState();
@@ -3926,20 +4295,24 @@ async function pullFromSheets(silent = false) {
   }
 
   if (state.sheetId) {
-    await pullDirectFromPublicGoogleSheets(state.sheetId, silent);
+    await pullDirectFromPublicGoogleSheets(state.sheetId, silent, syncedSummaryOk);
+  } else if (syncedSummaryOk) {
+    updateFooterSyncStatus(`✅ Đã đồng bộ chuẩn 9 tháng từ Google Sheets`);
+    if (!silent) showToast("Đã đồng bộ chuẩn 9 tháng từ Google Sheets!");
+    if (activeFunctionId) openFunction(activeFunctionId);
   } else if (!silent) {
     showToast("Đã làm mới dữ liệu cục bộ của lớp!");
   }
 }
 
-async function pullDirectFromPublicGoogleSheets(sheetId, silent = false) {
+async function pullDirectFromPublicGoogleSheets(sheetId, silent = false, syncedSummaryOk = false) {
   const months = ["9", "10", "11", "12", "1", "2", "3", "4", "5"];
   const collected = [];
   for (const m of months) {
     try {
       const sheetName = encodeURIComponent(`Theo dõi Tháng ${m}`);
-      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${sheetName}`;
-      const res = await fetch(url);
+      const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&sheet=${sheetName}&_t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) continue;
       const txt = await res.text();
       const jsonMatch = txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
@@ -4134,5 +4507,5 @@ window.addEventListener("DOMContentLoaded", () => {
   pullFromSheets(true);
 });
 </script>
-</body>
-</html>
+
+</body></html>
