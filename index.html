@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sổ Chủ Nhiệm Điện Tử – Lớp 12A07 | Trường THPT Số 1 Tư Nghĩa</title>
+<title>Sổ Chủ Nhiệm – Lớp 12A07 | Trường THPT Số 1 Tư Nghĩa</title>
 <style>
   :root {
     --navy-dark: #08203e;
@@ -653,37 +653,45 @@
     height: 100%;
   }
 
-  /* THU GỌN CỠ CHỮ TIÊU ĐỀ, SLOGAN, CHÂM NGÔN */
-  .brand-title { font-size: 1.14rem; }
-  .slogan-headline { font-size: 1rem; line-height: 1.4; }
-  .quote-badge { font-size: 0.76rem; padding: 3px 10px; }
-  .quote-body { font-size: 0.9rem; line-height: 1.45; }
-  .cat-title { font-size: 1.05rem; }
+  /* THU GỌN CỠ CHỮ TIÊU ĐỀ, SLOGAN, CHÂM NGÔN & 8 Ô */
+  .brand-sub { font-size: 0.66rem; }
+  .brand-title { font-size: 1.08rem; }
+  .slogan-headline { font-size: 0.88rem; line-height: 1.4; }
+  .quote-badge { font-size: 0.74rem; padding: 3px 10px; }
+  .quote-body { font-size: 0.88rem; line-height: 1.45; }
+  .cards-grid { max-width: 840px; }
+  .cat-title { font-size: 1rem; }
+  .app-footer { font-size: 0.78rem; }
 
-  /* RESPONSIVE TỐI ƯU CHO ĐIỆN THOẠI (GIẢM CỠ CHỮ ĐỒNG BỘ, HIỂN THỊ ĐỦ CHỮ KHÔNG BỊ KHUẤT) */
-  html, body { max-width: 100%; overflow-x: hidden; }
+  /* RESPONSIVE TỐI ƯU CHO ĐIỆN THOẠI (GIẢM ĐỒNG BỘ 2 CỠ CHỮ, TIÊU ĐỀ TRƯỜNG & SLOGAN GIẢM 4 CỠ, 8 Ô THU HẸP VỪA KHÍT) */
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   .table-wrap { -webkit-overflow-scrolling: touch; }
 
   @media (max-width: 640px) {
-    html { font-size: 13px; }
-    body { font-size: 11.5px; line-height: 1.35; }
+    html { font-size: 11px; }
+    body { font-size: 9.5px; line-height: 1.32; }
 
-    /* 1. Header gọn, hiển thị trọn vẹn mọi chữ */
-    .top-header { padding: 6px 9px; border-bottom-width: 2px; }
-    .header-inner { gap: 5px; }
-    .brand-left { gap: 7px; width: 100%; align-items: center; }
+    /* 1. Header gọn, chữ nhỏ đồng bộ, không cắt chữ */
+    .top-header { padding: 5px 9px; border-bottom-width: 2px; }
+    .header-inner { gap: 4px; }
+    .brand-left { gap: 6px; width: 100%; align-items: center; }
     .badge-12a7 {
-      min-width: 32px; width: 32px; height: 32px;
-      font-size: 9.5px; padding: 0; border-width: 1.5px;
+      min-width: 28px; width: 28px; height: 28px;
+      font-size: 8px; padding: 0; border-width: 1.5px;
       letter-spacing: -0.2px;
     }
     .brand-left > div:last-child { min-width: 0; flex: 1; }
     .brand-sub {
-      font-size: 9px; padding: 1px 6px; margin-bottom: 2px;
-      letter-spacing: 0; white-space: normal; line-height: 1.25;
+      font-size: 7.5px; padding: 1px 5px; margin-bottom: 1.5px;
+      letter-spacing: 0; white-space: normal; line-height: 1.2;
     }
     .brand-title {
-      font-size: 11.5px; letter-spacing: 0; line-height: 1.2;
+      font-size: 9.8px; letter-spacing: 0; line-height: 1.2;
       white-space: normal; word-break: break-word;
     }
 
@@ -692,20 +700,20 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
     .gv-chip {
-      padding: 2px 8px 2px 3px;
-      gap: 5px;
+      padding: 2px 7px 2px 3px;
+      gap: 4px;
       max-width: 100%;
     }
     .gv-avatar {
-      min-width: 30px; width: 30px; height: 30px;
-      font-size: 8px; border-width: 1.5px;
+      min-width: 26px; width: 26px; height: 26px;
+      font-size: 6.8px; border-width: 1.4px;
       letter-spacing: -0.2px; line-height: 1;
     }
     .gv-info strong {
-      font-size: 11px;
+      font-size: 9px;
       display: block;
       white-space: normal;
       overflow: visible;
@@ -713,156 +721,158 @@
       line-height: 1.2;
     }
     .pin-pill {
-      padding: 4px 8px;
-      font-size: 10.5px;
-      gap: 4px;
+      padding: 3px 7px;
+      font-size: 8.5px;
+      gap: 3px;
       white-space: normal;
       line-height: 1.2;
       flex-shrink: 0;
     }
 
-    /* 2. Hero Slogan & 2 vòng tròn (43 / Thi TN) */
-    .hero-wrap { margin-top: 6px; padding: 0 8px; }
-    .hero-section { gap: 6px; }
-    .hero-left { padding: 7px 9px; border-radius: 11px; gap: 5px; }
+    /* 2. Hero Slogan (giảm sâu) & 2 vòng tròn (43 / Thi TN) */
+    .hero-wrap { margin-top: 5px; padding: 0 8px; }
+    .hero-section { gap: 5px; }
+    .hero-left { padding: 6px 9px; border-radius: 10px; gap: 4px; }
     .slogan-headline {
-      font-size: 10.5px; line-height: 1.35; letter-spacing: 0;
+      font-size: 8px; line-height: 1.35; letter-spacing: 0;
       white-space: normal; word-break: break-word;
     }
-    .hero-left-meta { padding-top: 5px; gap: 6px; flex-wrap: wrap; }
-    .hero-circles-wrap { gap: 10px; }
+    .hero-left-meta { padding-top: 4px; gap: 5px; flex-wrap: wrap; }
+    .hero-circles-wrap { gap: 9px; }
     .hero-circle-col { gap: 2px; }
-    .hero-stat-circle { width: 32px; height: 32px; border-width: 1.5px; }
-    .hsc-num { font-size: 11px; }
-    .hsc-outer-lbl { font-size: 9px; }
-    .year-tag { font-size: 10px; }
+    .hero-stat-circle { width: 28px; height: 28px; border-width: 1.4px; }
+    .hsc-num { font-size: 9.5px; }
+    .hsc-outer-lbl { font-size: 7.5px; }
+    .year-tag { font-size: 8.5px; }
 
-    /* 3. Góc Châm Ngôn — không cắt chữ ở tiêu đề, nút và tác giả */
-    .hero-right { padding: 7px 9px; border-radius: 11px; gap: 4px; border-top-width: 2px; }
+    /* 3. Góc Châm Ngôn — nhỏ đồng bộ, đủ chữ */
+    .hero-right { padding: 6px 9px; border-radius: 10px; gap: 3px; border-top-width: 2px; }
     .quote-top-bar { gap: 4px; flex-wrap: wrap; align-items: center; }
     .quote-badge {
-      font-size: 9.5px; padding: 1.5px 7px;
-      white-space: normal; line-height: 1.25;
+      font-size: 7.8px; padding: 1px 6px;
+      white-space: normal; line-height: 1.2;
     }
-    .quote-controls { gap: 4px; flex-wrap: wrap; }
-    .q-btn { padding: 2px 6px; font-size: 9.5px; border-radius: 5px; }
+    .quote-controls { gap: 3px; flex-wrap: wrap; }
+    .q-btn { padding: 1.5px 5px; font-size: 7.8px; border-radius: 4px; }
     .quote-body {
-      font-size: 10.8px; line-height: 1.36;
+      font-size: 8.8px; line-height: 1.35;
       white-space: normal; word-break: break-word;
     }
     .hero-right-bottom {
-      padding-top: 4px;
-      gap: 6px;
+      padding-top: 3px;
+      gap: 5px;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
     }
-    .live-widgets { padding: 2px 6px; gap: 5px; border-radius: 7px; }
-    .widget-icon { font-size: 12px; }
-    .widget-main { font-size: 10.5px; }
-    .widget-sub { font-size: 9px; }
+    .live-widgets { padding: 2px 5px; gap: 4px; border-radius: 6px; }
+    .widget-icon { font-size: 10px; }
+    .widget-main { font-size: 8.8px; }
+    .widget-sub { font-size: 7.5px; }
     .quote-author-txt {
-      font-size: 10px;
+      font-size: 8.2px;
       text-align: right;
       white-space: normal;
       overflow: visible;
       text-overflow: clip;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    /* 4. Thanh tìm kiếm & 8 Ô Danh Mục đều nhau, đủ chữ */
-    .main-container { margin: 7px auto 14px; padding: 0 8px; }
-    .search-wrap { margin-bottom: 7px; }
+    /* 4. Thanh tìm kiếm & 8 Ô Danh Mục thu hẹp chiều rộng vừa khít cỡ chữ */
+    .main-container { margin: 6px auto 10px; padding: 0 8px; }
+    .search-wrap { max-width: 280px; margin: 0 auto 6px; }
     .search-pill {
-      padding: 6px 10px 6px 28px;
-      font-size: 11px;
+      padding: 5px 9px 5px 24px;
+      font-size: 9px;
       box-shadow: 2px 2px 0px #1e293b;
-      border-width: 1.6px;
+      border-width: 1.5px;
     }
-    .search-icon { left: 9px; font-size: 12px; }
-    .search-results-dropdown { top: 34px; font-size: 11px; }
+    .search-icon { left: 8px; font-size: 10px; }
+    .search-results-dropdown { top: 28px; font-size: 9.5px; }
 
     .cards-grid {
-      max-width: 100%;
+      max-width: 280px;
+      margin: 0 auto 8px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
       gap: 6px;
-      margin-bottom: 10px;
     }
     .cat-card {
-      border-radius: 11px;
-      padding: 3px;
+      border-radius: 9px;
+      padding: 2.5px;
       box-shadow: 2px 2px 0px #1e293b;
-      border-width: 1.6px;
-      min-height: 58px;
+      border-width: 1.5px;
+      min-height: 46px;
     }
     .cat-card:hover { transform: none; box-shadow: 2px 2px 0px #1e293b; }
     .cat-card-inner {
-      padding: 6px 4px;
-      gap: 2px;
-      border-radius: 8px;
+      padding: 4px 3px;
+      gap: 1.5px;
+      border-radius: 6.5px;
       border-width: 1px;
-      min-height: 50px;
+      min-height: 40px;
     }
-    .cat-icon { font-size: 16px; margin-bottom: 0; }
+    .cat-icon { font-size: 13px; margin-bottom: 0; }
     .cat-title {
-      font-size: 11px;
-      line-height: 1.2;
+      font-size: 9px;
+      line-height: 1.18;
       white-space: normal;
       word-break: break-word;
     }
-    .cat-count { font-size: 9.5px; }
-    .cat-lock { top: 4px; right: 5px; font-size: 8px; padding: 1px 4px; }
+    .cat-count { font-size: 7.5px; }
+    .cat-lock { top: 3px; right: 4px; font-size: 6.8px; padding: 0.5px 3.5px; }
 
     .cat-dropdown {
-      padding: 9px;
-      border-radius: 12px;
-      max-height: 62vh;
+      padding: 8px;
+      border-radius: 10px;
+      max-height: 60vh;
       overflow-y: auto;
-      box-shadow: 3px 3px 0px #1e293b;
+      box-shadow: 2.5px 2.5px 0px #1e293b;
     }
-    .cat-dropdown-title { font-size: 12px; }
-    .sub-btn { padding: 7px 9px; font-size: 11px; gap: 7px; line-height: 1.3; }
+    .cat-dropdown-title { font-size: 10px; }
+    .sub-btn { padding: 6px 8px; font-size: 9.2px; gap: 6px; line-height: 1.25; }
 
-    /* 5. Workspace, nút bấm, bảng biểu & modal đồng bộ cỡ chữ nhỏ gọn */
+    /* 5. Workspace, nút bấm, bảng biểu, modal & chân trang đồng bộ cỡ chữ nhỏ */
     .workspace-panel {
-      padding: 10px 8px;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0px #1e293b;
-      margin-bottom: 14px;
+      padding: 9px 7px;
+      border-radius: 11px;
+      box-shadow: 2.5px 2.5px 0px #1e293b;
+      margin-bottom: 12px;
     }
-    .ws-topbar { padding-bottom: 7px; margin-bottom: 9px; gap: 6px; }
-    .ws-title { font-size: 12.5px; line-height: 1.3; }
-    .btn { padding: 6px 10px; font-size: 11px; }
-    .btn-sm { padding: 4px 8px; font-size: 10.5px; }
-    input, select, textarea { font-size: 11.5px; padding: 6px 9px; }
-    label { font-size: 11px; }
-    .form-grid { grid-template-columns: 1fr; gap: 7px; }
-    .alert-note { font-size: 11px; padding: 8px 10px; }
-    table { font-size: 10.8px; }
-    th, td { padding: 5px 4px; }
-    .badge { font-size: 9.5px; padding: 2px 6px; }
-    .stat-box { padding: 8px; }
-    .stat-box strong { font-size: 15px; }
-    .top3-item, .top3-warn-item { flex-direction: column; align-items: flex-start; padding: 8px 10px; }
-    .top3-name-lg { font-size: 13.5px; }
-    .honor-medal-pill, .warn-alert-pill { font-size: 9.5px; padding: 2px 7px; }
+    .ws-topbar { padding-bottom: 6px; margin-bottom: 8px; gap: 5px; }
+    .ws-title { font-size: 10.5px; line-height: 1.28; }
+    .btn { padding: 5px 8px; font-size: 9.2px; }
+    .btn-sm { padding: 3.5px 7px; font-size: 8.8px; }
+    input, select, textarea { font-size: 9.8px; padding: 5px 8px; }
+    label { font-size: 9.2px; }
+    .form-grid { grid-template-columns: 1fr; gap: 6px; }
+    .alert-note { font-size: 9.2px; padding: 7px 9px; }
+    table { font-size: 9px; }
+    th, td { padding: 4px 3.5px; }
+    .badge { font-size: 8px; padding: 1.5px 5px; }
+    .stat-box { padding: 7px; }
+    .stat-box strong { font-size: 13px; }
+    .top3-item, .top3-warn-item { flex-direction: column; align-items: flex-start; padding: 7px 9px; }
+    .top3-name-lg { font-size: 11.5px; }
+    .honor-medal-pill, .warn-alert-pill { font-size: 8px; padding: 1.5px 6px; }
     .teacher-desk { width: 100%; }
-    .classroom-grid { grid-template-columns: 1fr; gap: 8px; }
-    .modal-box { padding: 12px; max-height: 88vh; }
-    .app-footer { font-size: 10px; padding: 8px; gap: 5px; }
-    .status-pill { font-size: 9.5px; padding: 2px 8px; }
-    .toast { left: 10px; right: 10px; bottom: 10px; text-align: center; font-size: 11px; }
+    .classroom-grid { grid-template-columns: 1fr; gap: 7px; }
+    .modal-box { padding: 11px; max-height: 88vh; }
+    .app-footer { font-size: 7.8px; padding: 6px 8px; gap: 4px; line-height: 1.3; }
+    .status-pill { font-size: 7.5px; padding: 1.5px 7px; }
+    .toast { left: 10px; right: 10px; bottom: 10px; text-align: center; font-size: 9.5px; }
   }
 
   @media (max-width: 390px) {
-    html { font-size: 12px; }
-    .brand-title { font-size: 10.8px; }
-    .gv-info strong { font-size: 10.2px; }
-    .pin-pill { font-size: 9.8px; padding: 3.5px 7px; }
-    .slogan-headline { font-size: 10px; }
-    .quote-body { font-size: 10.2px; }
-    .cat-title { font-size: 10.4px; }
+    html { font-size: 10.5px; }
+    .search-wrap, .cards-grid { max-width: 260px; }
+    .brand-sub { font-size: 7px; }
+    .brand-title { font-size: 9.2px; }
+    .gv-info strong { font-size: 8.5px; }
+    .pin-pill { font-size: 8px; padding: 3px 6px; }
+    .slogan-headline { font-size: 7.5px; }
+    .quote-body { font-size: 8.4px; }
+    .cat-title { font-size: 8.6px; }
   }
 
   @media print {
@@ -880,7 +890,7 @@
       <div class="badge-12a7" id="headerBadgeShort">12A7</div>
       <div>
         <div class="brand-sub" id="headerBrandSub">THPT SỐ 1 TƯ NGHĨA • 2026–2027</div>
-        <div class="brand-title" id="headerBrandTitle">SỔ CHỦ NHIỆM ĐIỆN TỬ – LỚP 12A07</div>
+        <div class="brand-title" id="headerBrandTitle">SỔ CHỦ NHIỆM – LỚP 12A07</div>
       </div>
     </div>
     <div class="header-right">
@@ -1291,7 +1301,7 @@
 
 <!-- 4. CHÂN TRANG -->
 <footer class="app-footer">
-  <span id="footerClassText">Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Điện Tử Lớp 12A07 (v4.1)</span>
+  <span id="footerClassText">Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Lớp 12A07</span>
   <span class="status-pill" id="footerSyncPill">✅ Đã đồng bộ 1049 lượt từ Google Sheets</span>
 </footer>
 
@@ -1857,7 +1867,7 @@ function renderClassIdentity() {
   const coh = state.cohort || "2024–2027";
   const count = state.students.length || 0;
 
-  document.title = `Sổ Chủ Nhiệm Điện Tử – Lớp ${cls} | Trường THPT Số 1 Tư Nghĩa`;
+  document.title = `Sổ Chủ Nhiệm – Lớp ${cls} | Trường THPT Số 1 Tư Nghĩa`;
   const badgeEl = document.getElementById("headerBadgeShort");
   if (badgeEl) badgeEl.textContent = getShortBadgeText(cls);
 
@@ -1865,7 +1875,7 @@ function renderClassIdentity() {
   if (subEl) subEl.textContent = `THPT SỐ 1 TƯ NGHĨA • ${yr.replace(/\s*–\s*/g, "–")}`;
 
   const titleEl = document.getElementById("headerBrandTitle");
-  if (titleEl) titleEl.textContent = `SỔ CHỦ NHIỆM ĐIỆN TỬ – LỚP ${cls}`;
+  if (titleEl) titleEl.textContent = `SỔ CHỦ NHIỆM – LỚP ${cls}`;
 
   const memNumEl = document.getElementById("heroMemberCountNum");
   if (memNumEl) memNumEl.textContent = String(count);
@@ -1876,7 +1886,7 @@ function renderClassIdentity() {
   updateExamCountdown();
 
   const footEl = document.getElementById("footerClassText");
-  if (footEl) footEl.textContent = `Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Điện Tử Lớp ${cls} (v4.2)`;
+  if (footEl) footEl.textContent = `Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Lớp ${cls}`;
 
   if (authSession.level === "viewer") {
     authSession.userName = `Học sinh ${cls}`;
@@ -2245,7 +2255,7 @@ function handleUtilityAction(fnId) {
     const cls = state.className || "12A07";
     const yr = state.schoolYear || "2026 – 2027";
     const appUrl = window.location.protocol === "file:" ? "https://sochunhiem12a07.vercel.app" : window.location.href.split("#")[0];
-    const msg = `🔑 MÃ LỚP TRUY CẬP SỔ CHỦ NHIỆM ĐIỆN TỬ LỚP ${cls} (${yr}):\n• Mã lớp: ${cls}\n• Link mở App: ${appUrl}\n• Hướng dẫn: Học sinh & Phụ huynh mở link trực tiếp để xem điểm thi đua, lịch học, quỹ lớp và làm trắc nghiệm hướng nghiệp (không cần nhập PIN).`;
+    const msg = `🔑 MÃ LỚP TRUY CẬP SỔ CHỦ NHIỆM LỚP ${cls} (${yr}):\n• Mã lớp: ${cls}\n• Link mở App: ${appUrl}\n• Hướng dẫn: Học sinh & Phụ huynh mở link trực tiếp để xem điểm thi đua, lịch học, quỹ lớp và làm trắc nghiệm hướng nghiệp (không cần nhập PIN).`;
     copyTextSafe(msg, `Đã sao chép Mã lớp ${cls} & Link App gửi học sinh!`);
     return true;
   }
@@ -3462,7 +3472,7 @@ function applyNewSchoolYearSetup() {
     ? [{ type: "Trang tính trực tuyến", title: `Bảng Theo Dõi Thi Đua Lớp ${newCls} (Google Sheets)`, date: newYr, note: "Trang tính năm học mới", url: `https://docs.google.com/spreadsheets/d/${newSheetId}/edit` }]
     : [];
   state.notices = [
-    { date: formatDateVN(new Date().toISOString().split("T")[0]), title: `Chào mừng tập thể lớp ${newCls} – Năm học ${newYr}`, body: `Sổ Chủ Nhiệm Điện Tử lớp ${newCls} đã sẵn sàng hoạt động với ${newStudents.length} thành viên.` }
+    { date: formatDateVN(new Date().toISOString().split("T")[0]), title: `Chào mừng tập thể lớp ${newCls} – Năm học ${newYr}`, body: `Sổ Chủ Nhiệm lớp ${newCls} đã sẵn sàng hoạt động với ${newStudents.length} thành viên.` }
   ];
   selectedCareerStuId = newStudents[0].id;
 
