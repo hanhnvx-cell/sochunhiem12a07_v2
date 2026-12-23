@@ -660,147 +660,152 @@
   .quote-body { font-size: 0.9rem; line-height: 1.45; }
   .cat-title { font-size: 1.05rem; }
 
-  /* RESPONSIVE TỐI ƯU CHO ĐIỆN THOẠI (CỠ CHỮ GỌN NHƯ ẢNH MẪU) */
+  /* RESPONSIVE TỐI ƯU CHO ĐIỆN THOẠI (SIÊU GỌN, HIỂN THỊ TRỌN 8 Ô CÙNG LÚC) */
   html, body { max-width: 100%; overflow-x: hidden; }
   .table-wrap { -webkit-overflow-scrolling: touch; }
 
   @media (max-width: 640px) {
-    body { font-size: 13px; }
+    body { font-size: 12px; line-height: 1.3; }
 
-    .top-header { padding: 8px 11px; }
-    .header-inner { gap: 7px; }
-    .brand-left { gap: 8px; width: 100%; }
-    .badge-12a7 { min-width: 38px; width: 38px; height: 38px; font-size: 0.78rem; padding: 0; }
-    .brand-sub { font-size: 0.66rem; padding: 1px 8px; margin-bottom: 2px; letter-spacing: 0.1px; }
-    .brand-title { font-size: 0.88rem; letter-spacing: 0; }
+    .top-header { padding: 6px 10px; border-bottom-width: 2px; }
+    .header-inner { gap: 5px; }
+    .brand-left { gap: 7px; width: 100%; }
+    .badge-12a7 { min-width: 32px; width: 32px; height: 32px; font-size: 0.68rem; padding: 0; border-width: 1.5px; }
+    .brand-sub { font-size: 0.58rem; padding: 1px 6px; margin-bottom: 1px; letter-spacing: 0; }
+    .brand-title { font-size: 0.78rem; letter-spacing: 0; line-height: 1.15; }
 
     .header-right {
       width: 100%;
       justify-content: space-between;
       flex-wrap: nowrap;
-      gap: 7px;
+      gap: 6px;
     }
     .gv-chip {
-      padding: 3px 10px 3px 4px;
-      gap: 6px;
+      padding: 2px 8px 2px 3px;
+      gap: 5px;
       min-width: 0;
       flex: 0 1 auto;
     }
     .gv-avatar {
-      min-width: 34px;
-      width: 34px;
-      height: 34px;
-      font-size: 0.56rem;
-      border-width: 1.8px;
+      min-width: 28px;
+      width: 28px;
+      height: 28px;
+      font-size: 0.46rem;
+      border-width: 1.5px;
     }
     .gv-info { min-width: 0; }
     .gv-info strong {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .pin-pill {
-      padding: 5px 10px;
-      font-size: 0.74rem;
+      padding: 4px 9px;
+      font-size: 0.68rem;
       gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .hero-wrap { margin-top: 8px; padding: 0 10px; }
-    .hero-section { gap: 8px; }
-    .hero-left { padding: 10px 12px; border-radius: 13px; gap: 8px; }
-    .slogan-headline { font-size: 0.82rem; line-height: 1.38; }
-    .hero-left-meta { padding-top: 7px; gap: 8px; }
-    .hero-circles-wrap { gap: 12px; }
-    .hero-stat-circle { width: 42px; height: 42px; }
-    .hsc-num { font-size: 0.92rem; }
-    .hsc-outer-lbl { font-size: 0.66rem; }
-    .year-tag { font-size: 0.74rem; }
+    .hero-wrap { margin-top: 6px; padding: 0 8px; }
+    .hero-section { gap: 6px; }
+    .hero-left { padding: 7px 10px; border-radius: 11px; gap: 5px; }
+    .slogan-headline { font-size: 0.72rem; line-height: 1.32; letter-spacing: 0; }
+    .hero-left-meta { padding-top: 5px; gap: 6px; }
+    .hero-circles-wrap { gap: 10px; }
+    .hero-circle-col { gap: 2px; }
+    .hero-stat-circle { width: 32px; height: 32px; border-width: 1.5px; }
+    .hsc-num { font-size: 0.76rem; }
+    .hsc-outer-lbl { font-size: 0.58rem; }
+    .year-tag { font-size: 0.68rem; }
 
-    .hero-right { padding: 10px 12px; border-radius: 13px; gap: 6px; }
-    .quote-badge { font-size: 0.7rem; padding: 2px 8px; }
-    .q-btn { padding: 2px 7px; font-size: 0.68rem; }
-    .quote-body { font-size: 0.82rem; line-height: 1.38; }
+    .hero-right { padding: 7px 10px; border-radius: 11px; gap: 4px; border-top-width: 2.5px; }
+    .quote-top-bar { gap: 4px; flex-wrap: nowrap; }
+    .quote-badge { font-size: 0.64rem; padding: 1.5px 7px; white-space: nowrap; }
+    .quote-controls { gap: 3px; flex-wrap: nowrap; }
+    .q-btn { padding: 1.5px 5px; font-size: 0.6rem; border-radius: 5px; }
+    .quote-body { font-size: 0.74rem; line-height: 1.32; }
     .hero-right-bottom {
-      padding-top: 5px;
+      padding-top: 4px;
       gap: 6px;
       flex-wrap: nowrap;
       justify-content: space-between;
     }
-    .live-widgets { padding: 3px 8px; gap: 6px; }
-    .widget-icon { font-size: 0.92rem; }
-    .widget-main { font-size: 0.78rem; }
-    .widget-sub { font-size: 0.66rem; }
-    .quote-author-txt { font-size: 0.72rem; text-align: right; }
+    .live-widgets { padding: 2px 7px; gap: 5px; border-radius: 7px; }
+    .widget-icon { font-size: 0.82rem; }
+    .widget-main { font-size: 0.72rem; }
+    .widget-sub { font-size: 0.6rem; }
+    .quote-author-txt { font-size: 0.66rem; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .main-container { margin: 10px auto 22px; padding: 0 10px; }
-    .search-wrap { margin-bottom: 10px; }
+    .main-container { margin: 7px auto 16px; padding: 0 8px; }
+    .search-wrap { margin-bottom: 7px; }
     .search-pill {
-      padding: 8px 12px 8px 34px;
-      font-size: 0.82rem;
-      box-shadow: 3px 3px 0px #1e293b;
+      padding: 6px 10px 6px 30px;
+      font-size: 0.75rem;
+      box-shadow: 2px 2px 0px #1e293b;
+      border-width: 1.8px;
     }
-    .search-icon { left: 11px; font-size: 0.92rem; }
-    .search-results-dropdown { top: 42px; }
+    .search-icon { left: 10px; font-size: 0.82rem; }
+    .search-results-dropdown { top: 34px; }
 
-    /* 8 Ô DANH MỤC 2x4 ĐỀU NHAU TUYỆT ĐỐI */
     .cards-grid {
       max-width: 100%;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
-      gap: 9px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
     .cat-card {
-      border-radius: 13px;
-      padding: 4px;
-      box-shadow: 3px 3px 0px #1e293b;
-      min-height: 88px;
+      border-radius: 11px;
+      padding: 3px;
+      box-shadow: 2.5px 2.5px 0px #1e293b;
+      border-width: 1.8px;
+      min-height: 62px;
     }
-    .cat-card:hover { transform: none; box-shadow: 3px 3px 0px #1e293b; }
+    .cat-card:hover { transform: none; box-shadow: 2.5px 2.5px 0px #1e293b; }
     .cat-card-inner {
-      padding: 9px 6px;
-      gap: 2px;
-      border-radius: 9px;
-      min-height: 78px;
+      padding: 5px 4px;
+      gap: 1px;
+      border-radius: 8px;
+      border-width: 1px;
+      min-height: 54px;
     }
-    .cat-icon { font-size: 1.28rem; }
-    .cat-title { font-size: 0.84rem; line-height: 1.2; }
-    .cat-count { font-size: 0.7rem; }
-    .cat-lock { top: 5px; right: 6px; font-size: 0.58rem; padding: 1px 4px; }
+    .cat-icon { font-size: 1.05rem; margin-bottom: 0; }
+    .cat-title { font-size: 0.74rem; line-height: 1.15; }
+    .cat-count { font-size: 0.62rem; }
+    .cat-lock { top: 4px; right: 5px; font-size: 0.52rem; padding: 1px 4px; }
 
     .cat-dropdown {
-      padding: 10px;
-      border-radius: 13px;
-      max-height: 65vh;
+      padding: 9px;
+      border-radius: 12px;
+      max-height: 60vh;
       overflow-y: auto;
       box-shadow: 3px 3px 0px #1e293b;
     }
-    .sub-btn { padding: 8px 10px; font-size: 0.82rem; gap: 8px; }
+    .sub-btn { padding: 7px 9px; font-size: 0.78rem; gap: 7px; }
 
     .workspace-panel {
-      padding: 12px 10px;
-      border-radius: 13px;
+      padding: 10px 9px;
+      border-radius: 12px;
       box-shadow: 3px 3px 0px #1e293b;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .ws-topbar { padding-bottom: 8px; margin-bottom: 10px; gap: 8px; }
-    .ws-title { font-size: 0.94rem; line-height: 1.3; }
-    .form-grid { grid-template-columns: 1fr; gap: 8px; }
-    table { font-size: 0.8rem; }
-    th, td { padding: 6px 5px; }
-    .stat-box { padding: 9px; }
-    .stat-box strong { font-size: 1.2rem; }
-    .top3-item, .top3-warn-item { flex-direction: column; align-items: flex-start; padding: 9px 11px; }
-    .top3-name-lg { font-size: 1.02rem; }
+    .ws-topbar { padding-bottom: 7px; margin-bottom: 9px; gap: 6px; }
+    .ws-title { font-size: 0.88rem; line-height: 1.25; }
+    .form-grid { grid-template-columns: 1fr; gap: 7px; }
+    table { font-size: 0.76rem; }
+    th, td { padding: 5px 4px; }
+    .stat-box { padding: 8px; }
+    .stat-box strong { font-size: 1.1rem; }
+    .top3-item, .top3-warn-item { flex-direction: column; align-items: flex-start; padding: 8px 10px; }
+    .top3-name-lg { font-size: 0.96rem; }
     .teacher-desk { width: 100%; }
-    .classroom-grid { grid-template-columns: 1fr; gap: 10px; }
-    .modal-box { padding: 14px; max-height: 88vh; }
-    .app-footer { font-size: 0.74rem; padding: 10px; gap: 6px; }
-    .toast { left: 10px; right: 10px; bottom: 12px; text-align: center; font-size: 0.82rem; }
+    .classroom-grid { grid-template-columns: 1fr; gap: 8px; }
+    .modal-box { padding: 12px; max-height: 88vh; }
+    .app-footer { font-size: 0.68rem; padding: 8px; gap: 5px; }
+    .toast { left: 10px; right: 10px; bottom: 10px; text-align: center; font-size: 0.78rem; }
   }
 
   @media print {
