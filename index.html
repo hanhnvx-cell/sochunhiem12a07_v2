@@ -4091,7 +4091,8 @@ function groupLogsByCriteria(logsArr) {
     const key = `${l.content} (${l.pts > 0 ? "+" + l.pts : l.pts}đ)`;
     if (!map[key]) map[key] = { label: key, count: 0, dates: [] };
     map[key].count++;
-    if (l.date) map[key].dates.push(l.date);
+    const shortD = formatShortDateVN(l.date);
+    if (shortD) map[key].dates.push(shortD);
   });
   return Object.values(map);
 }
@@ -4164,7 +4165,12 @@ function renderMeritHonorView() {
                   <details class="top3-details">
                     <summary>▾ Xem chi tiết thành tích (${st.meritCount} lượt)</summary>
                     <ul class="top3-detail-list">
-                      ${grouped.map(g => `<li><b>${g.label}</b> — ${g.count} lần (${g.dates.join(", ")})</li>`).join("")}
+                      ${grouped.map(g => {
+  const dCount = {};
+  g.dates.forEach(d => { dCount[d] = (dCount[d] || 0) + 1; });
+  const dList = Object.entries(dCount).map(([d, n]) => n > 1 ? `${d} ×${n}` : d).join(", ");
+  return `<li><b>${g.label}</b> — ${g.count} lần (${dList})</li>`;
+}).join("")}
                     </ul>
                   </details>` : ''}
                 </div>
@@ -5037,6 +5043,20 @@ function formatDateVN(iso) {
   if (!iso || !iso.includes("-")) return iso;
   const [y, m, d] = iso.split("-");
   return `${d}/${m}/${y}`;
+}
+
+function formatShortDateVN(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const dmy = s.match(/^(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?$/);
+  if (dmy) return `${dmy[1].padStart(2, "0")}/${dmy[2].padStart(2, "0")}`;
+  const dt = new Date(s);
+  if (!isNaN(dt.getTime())) {
+    const dd = String(dt.getDate()).padStart(2, "0");
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    return `${dd}/${mm}`;
+  }
+  return s.replace(/\s*\([^)]*\)/g, "").replace(/\s*GMT[+-]\d+/i, "").trim();
 }
 
 // ==================== 9. KHỞI CHẠY ỨNG DỤNG ====================
