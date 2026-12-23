@@ -811,7 +811,7 @@
             <span class="hsc-num" id="heroMemberCountNum">43</span>
             <span class="hsc-lbl">HS</span>
           </div>
-          <div class="hero-stat-circle countdown" title="Số ngày còn lại đến kỳ thi Tốt nghiệp THPT 2027 (dự kiến 26/06/2027)">
+          <div class="hero-stat-circle countdown" title="Số ngày còn lại đến kỳ thi Tốt nghiệp THPT 2027 (dự kiến 11–12/06/2027 theo QĐ 2308/QĐ-BGDĐT)">
             <span class="hsc-num" id="examCountdownDays">--</span>
             <span class="hsc-lbl">ngày thi 2027</span>
           </div>
@@ -1958,7 +1958,7 @@ function updateExamCountdown() {
   if (!el) return;
   const now = new Date();
   const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const examDate = new Date(2027, 5, 26); // 26/06/2027 (dự kiến kỳ thi TN THPT 2027)
+  const examDate = new Date(2027, 5, 11); // 11/06/2027 (dự kiến theo QĐ 2308/QĐ-BGDĐT)
   const diffDays = Math.max(0, Math.ceil((examDate - todayMidnight) / 86400000));
   el.textContent = String(diffDays);
 }
