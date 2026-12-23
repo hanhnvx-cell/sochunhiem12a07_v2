@@ -659,7 +659,7 @@
   .slogan-headline { font-size: 0.88rem; line-height: 1.4; }
   .quote-badge { font-size: 0.74rem; padding: 3px 10px; }
   .quote-body { font-size: 0.88rem; line-height: 1.45; }
-  .cards-grid { max-width: 840px; }
+  .cards-grid { max-width: 100%; }
   .cat-title { font-size: 1rem; }
   .app-footer { font-size: 0.78rem; }
 
@@ -780,7 +780,7 @@
 
     /* 4. Thanh tìm kiếm & 8 Ô Danh Mục thu hẹp chiều rộng vừa khít cỡ chữ */
     .main-container { margin: 6px auto 10px; padding: 0 8px; }
-    .search-wrap { max-width: 280px; margin: 0 auto 6px; }
+    .search-wrap { max-width: 100%; width: 100%; margin: 0 0 6px; }
     .search-pill {
       padding: 5px 9px 5px 24px;
       font-size: 9px;
@@ -791,11 +791,12 @@
     .search-results-dropdown { top: 28px; font-size: 9.5px; }
 
     .cards-grid {
-      max-width: 280px;
-      margin: 0 auto 8px;
+      max-width: 100%;
+      width: 100%;
+      margin: 0 0 8px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
-      gap: 6px;
+      gap: 8px;
     }
     .cat-card {
       border-radius: 9px;
@@ -858,14 +859,14 @@
     .teacher-desk { width: 100%; }
     .classroom-grid { grid-template-columns: 1fr; gap: 7px; }
     .modal-box { padding: 11px; max-height: 88vh; }
-    .app-footer { font-size: 7.8px; padding: 6px 8px; gap: 4px; line-height: 1.3; }
+    .app-footer { display: none !important; }
     .status-pill { font-size: 7.5px; padding: 1.5px 7px; }
     .toast { left: 10px; right: 10px; bottom: 10px; text-align: center; font-size: 9.5px; }
   }
 
   @media (max-width: 390px) {
     html { font-size: 10.5px; }
-    .search-wrap, .cards-grid { max-width: 260px; }
+    .search-wrap, .cards-grid { max-width: 100%; width: 100%; }
     .brand-sub { font-size: 7px; }
     .brand-title { font-size: 9.2px; }
     .gv-info strong { font-size: 8.5px; }
@@ -877,6 +878,7 @@
 
   @media print {
     .top-header, .hero-wrap, .search-wrap, .cards-grid, .cat-dropdown, .no-print, .app-footer, #fireworksCanvas { display: none !important; }
+    .app-footer { display: none !important; }
     .workspace-panel { border: none; box-shadow: none; padding: 0; }
   }
 </style>
@@ -1299,11 +1301,7 @@
   </div>
 </main>
 
-<!-- 4. CHÂN TRANG -->
-<footer class="app-footer">
-  <span id="footerClassText">Trường THPT Số 1 Tư Nghĩa, Quảng Ngãi • Sổ Chủ Nhiệm Lớp 12A07</span>
-  <span class="status-pill" id="footerSyncPill">✅ Đã đồng bộ 1049 lượt từ Google Sheets</span>
-</footer>
+<!-- 4. CHÂN TRANG ĐÃ ẨN/XÓA THEO YÊU CẦU -->
 
 <!-- MODAL XÁC THỰC PIN -->
 <div class="modal-backdrop" id="pinModal">
