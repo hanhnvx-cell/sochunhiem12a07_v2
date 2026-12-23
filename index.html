@@ -588,180 +588,219 @@
   /* 2 VÒNG TRÒN SĨ SỐ & ĐẾM NGƯỢC THI TN 2027 */
   .hero-circles-wrap {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: nowrap;
   }
-  .hero-stat-circle {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    border: 2px solid var(--gold-bright);
-    background: rgba(251, 191, 36, 0.12);
+  .hero-circle-col {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 4px;
+  }
+  .hero-stat-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-bright);
+    background: rgba(251, 191, 36, 0.14);
+    display: flex;
+    align-items: center;
     justify-content: center;
     text-align: center;
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.2);
     flex-shrink: 0;
   }
   .hero-stat-circle.countdown {
-    width: 68px;
-    height: 68px;
     border-color: #2dd4bf;
-    background: rgba(20, 184, 166, 0.15);
-    box-shadow: 0 0 10px rgba(45, 212, 191, 0.22);
+    background: rgba(20, 184, 166, 0.16);
+    box-shadow: 0 0 8px rgba(45, 212, 191, 0.24);
   }
   .hsc-num {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 900;
     color: var(--gold-bright);
-    line-height: 1.05;
+    line-height: 1;
   }
   .hero-stat-circle.countdown .hsc-num {
     color: #5eead4;
-    font-size: 1.1rem;
   }
-  .hsc-lbl {
-    font-size: 0.58rem;
+  .hsc-outer-lbl {
+    font-size: 0.7rem;
     font-weight: 700;
     color: #e2e8f0;
     line-height: 1.1;
-    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* VÒNG TRÒN GVCN KHÔNG BỊ CẮT CHỮ */
+  .gv-avatar {
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 0.62rem;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* 8 THẺ DANH MỤC ĐỀU NHAU TUYỆT ĐỐI */
+  .cards-grid {
+    grid-auto-rows: 1fr;
+  }
+  .cat-card-wrap, .cat-card {
+    height: 100%;
   }
 
   /* THU GỌN CỠ CHỮ TIÊU ĐỀ, SLOGAN, CHÂM NGÔN */
-  .brand-title { font-size: 1.16rem; }
-  .slogan-headline { font-size: 1.02rem; line-height: 1.4; }
-  .quote-badge { font-size: 0.78rem; padding: 3px 10px; }
-  .quote-body { font-size: 0.92rem; line-height: 1.45; }
-  .cat-title { font-size: 1.08rem; }
+  .brand-title { font-size: 1.14rem; }
+  .slogan-headline { font-size: 1rem; line-height: 1.4; }
+  .quote-badge { font-size: 0.76rem; padding: 3px 10px; }
+  .quote-body { font-size: 0.9rem; line-height: 1.45; }
+  .cat-title { font-size: 1.05rem; }
 
-  /* RESPONSIVE TỐI ƯU CHO ĐIỆN THOẠI & MÁY TÍNH */
+  /* RESPONSIVE TỐI ƯU CHO ĐIỆN THOẠI (CỠ CHỮ GỌN NHƯ ẢNH MẪU) */
   html, body { max-width: 100%; overflow-x: hidden; }
   .table-wrap { -webkit-overflow-scrolling: touch; }
 
   @media (max-width: 640px) {
-    body { font-size: 14px; }
+    body { font-size: 13px; }
 
-    .top-header { padding: 9px 12px; }
-    .header-inner { gap: 8px; }
-    .brand-left { gap: 9px; width: 100%; }
-    .badge-12a7 { min-width: 40px; height: 40px; font-size: 0.85rem; }
-    .brand-sub { font-size: 0.62rem; padding: 2px 7px; margin-bottom: 2px; letter-spacing: 0.15px; }
-    .brand-title { font-size: 0.92rem; letter-spacing: 0.1px; }
+    .top-header { padding: 8px 11px; }
+    .header-inner { gap: 7px; }
+    .brand-left { gap: 8px; width: 100%; }
+    .badge-12a7 { min-width: 38px; width: 38px; height: 38px; font-size: 0.78rem; padding: 0; }
+    .brand-sub { font-size: 0.66rem; padding: 1px 8px; margin-bottom: 2px; letter-spacing: 0.1px; }
+    .brand-title { font-size: 0.88rem; letter-spacing: 0; }
 
     .header-right {
       width: 100%;
       justify-content: space-between;
       flex-wrap: nowrap;
-      gap: 8px;
+      gap: 7px;
     }
     .gv-chip {
-      padding: 4px 10px 4px 5px;
-      gap: 7px;
+      padding: 3px 10px 3px 4px;
+      gap: 6px;
       min-width: 0;
-      flex: 1 1 auto;
+      flex: 0 1 auto;
     }
-    .gv-avatar { width: 32px; height: 32px; font-size: 0.58rem; }
+    .gv-avatar {
+      min-width: 34px;
+      width: 34px;
+      height: 34px;
+      font-size: 0.56rem;
+      border-width: 1.8px;
+    }
     .gv-info { min-width: 0; }
     .gv-info strong {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: block;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .pin-pill {
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      gap: 5px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .hero-wrap { margin-top: 10px; padding: 0 10px; }
-    .hero-section { gap: 10px; }
-    .hero-left { padding: 12px 14px; border-radius: 14px; gap: 10px; }
-    .slogan-headline { font-size: 0.88rem; line-height: 1.38; }
-    .hero-left-meta { padding-top: 8px; gap: 8px; }
-    .hero-stat-circle { width: 54px; height: 54px; }
-    .hero-stat-circle.countdown { width: 60px; height: 60px; }
-    .hsc-num { font-size: 1rem; }
-    .hero-stat-circle.countdown .hsc-num { font-size: 0.96rem; }
-    .hsc-lbl { font-size: 0.54rem; }
-    .year-tag { font-size: 0.76rem; }
+    .hero-wrap { margin-top: 8px; padding: 0 10px; }
+    .hero-section { gap: 8px; }
+    .hero-left { padding: 10px 12px; border-radius: 13px; gap: 8px; }
+    .slogan-headline { font-size: 0.82rem; line-height: 1.38; }
+    .hero-left-meta { padding-top: 7px; gap: 8px; }
+    .hero-circles-wrap { gap: 12px; }
+    .hero-stat-circle { width: 42px; height: 42px; }
+    .hsc-num { font-size: 0.92rem; }
+    .hsc-outer-lbl { font-size: 0.66rem; }
+    .year-tag { font-size: 0.74rem; }
 
-    .hero-right { padding: 11px 13px; border-radius: 14px; gap: 7px; }
-    .quote-badge { font-size: 0.72rem; padding: 2px 9px; }
-    .q-btn { padding: 3px 7px; font-size: 0.7rem; }
-    .quote-body { font-size: 0.85rem; line-height: 1.4; }
+    .hero-right { padding: 10px 12px; border-radius: 13px; gap: 6px; }
+    .quote-badge { font-size: 0.7rem; padding: 2px 8px; }
+    .q-btn { padding: 2px 7px; font-size: 0.68rem; }
+    .quote-body { font-size: 0.82rem; line-height: 1.38; }
     .hero-right-bottom {
-      padding-top: 6px;
-      gap: 8px;
+      padding-top: 5px;
+      gap: 6px;
       flex-wrap: nowrap;
       justify-content: space-between;
     }
-    .live-widgets { padding: 4px 8px; gap: 6px; }
-    .widget-icon { font-size: 1rem; }
-    .widget-main { font-size: 0.82rem; }
-    .widget-sub { font-size: 0.68rem; }
-    .quote-author-txt { font-size: 0.74rem; text-align: right; }
+    .live-widgets { padding: 3px 8px; gap: 6px; }
+    .widget-icon { font-size: 0.92rem; }
+    .widget-main { font-size: 0.78rem; }
+    .widget-sub { font-size: 0.66rem; }
+    .quote-author-txt { font-size: 0.72rem; text-align: right; }
 
-    .main-container { margin: 12px auto 24px; padding: 0 10px; }
-    .search-wrap { margin-bottom: 12px; }
+    .main-container { margin: 10px auto 22px; padding: 0 10px; }
+    .search-wrap { margin-bottom: 10px; }
     .search-pill {
-      padding: 9px 14px 9px 36px;
-      font-size: 0.86rem;
+      padding: 8px 12px 8px 34px;
+      font-size: 0.82rem;
       box-shadow: 3px 3px 0px #1e293b;
     }
-    .search-icon { left: 12px; font-size: 0.96rem; }
-    .search-results-dropdown { top: 46px; }
+    .search-icon { left: 11px; font-size: 0.92rem; }
+    .search-results-dropdown { top: 42px; }
 
+    /* 8 Ô DANH MỤC 2x4 ĐỀU NHAU TUYỆT ĐỐI */
     .cards-grid {
       max-width: 100%;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
       gap: 9px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .cat-card { border-radius: 14px; padding: 4px; box-shadow: 3px 3px 0px #1e293b; }
+    .cat-card {
+      border-radius: 13px;
+      padding: 4px;
+      box-shadow: 3px 3px 0px #1e293b;
+      min-height: 88px;
+    }
     .cat-card:hover { transform: none; box-shadow: 3px 3px 0px #1e293b; }
-    .cat-card-inner { padding: 10px 6px; gap: 2px; border-radius: 10px; }
-    .cat-icon { font-size: 1.38rem; }
-    .cat-title { font-size: 0.9rem; line-height: 1.22; }
-    .cat-count { font-size: 0.72rem; }
-    .cat-lock { top: 5px; right: 6px; font-size: 0.62rem; padding: 1px 5px; }
+    .cat-card-inner {
+      padding: 9px 6px;
+      gap: 2px;
+      border-radius: 9px;
+      min-height: 78px;
+    }
+    .cat-icon { font-size: 1.28rem; }
+    .cat-title { font-size: 0.84rem; line-height: 1.2; }
+    .cat-count { font-size: 0.7rem; }
+    .cat-lock { top: 5px; right: 6px; font-size: 0.58rem; padding: 1px 4px; }
 
     .cat-dropdown {
-      padding: 11px;
-      border-radius: 14px;
+      padding: 10px;
+      border-radius: 13px;
       max-height: 65vh;
       overflow-y: auto;
       box-shadow: 3px 3px 0px #1e293b;
     }
-    .sub-btn { padding: 8px 10px; font-size: 0.84rem; gap: 8px; }
+    .sub-btn { padding: 8px 10px; font-size: 0.82rem; gap: 8px; }
 
     .workspace-panel {
-      padding: 13px 11px;
-      border-radius: 14px;
+      padding: 12px 10px;
+      border-radius: 13px;
       box-shadow: 3px 3px 0px #1e293b;
       margin-bottom: 16px;
     }
-    .ws-topbar { padding-bottom: 10px; margin-bottom: 12px; gap: 8px; }
-    .ws-title { font-size: 0.98rem; line-height: 1.3; }
-    .form-grid { grid-template-columns: 1fr; gap: 9px; }
-    table { font-size: 0.82rem; }
-    th, td { padding: 7px 6px; }
-    .stat-box { padding: 10px; }
-    .stat-box strong { font-size: 1.25rem; }
-    .top3-item, .top3-warn-item { flex-direction: column; align-items: flex-start; padding: 10px 12px; }
-    .top3-name-lg { font-size: 1.08rem; }
+    .ws-topbar { padding-bottom: 8px; margin-bottom: 10px; gap: 8px; }
+    .ws-title { font-size: 0.94rem; line-height: 1.3; }
+    .form-grid { grid-template-columns: 1fr; gap: 8px; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 6px 5px; }
+    .stat-box { padding: 9px; }
+    .stat-box strong { font-size: 1.2rem; }
+    .top3-item, .top3-warn-item { flex-direction: column; align-items: flex-start; padding: 9px 11px; }
+    .top3-name-lg { font-size: 1.02rem; }
     .teacher-desk { width: 100%; }
     .classroom-grid { grid-template-columns: 1fr; gap: 10px; }
-    .modal-box { padding: 15px; max-height: 88vh; }
-    .app-footer { font-size: 0.76rem; padding: 12px 10px; gap: 6px; }
-    .toast { left: 12px; right: 12px; bottom: 14px; text-align: center; font-size: 0.84rem; }
+    .modal-box { padding: 14px; max-height: 88vh; }
+    .app-footer { font-size: 0.74rem; padding: 10px; gap: 6px; }
+    .toast { left: 10px; right: 10px; bottom: 12px; text-align: center; font-size: 0.82rem; }
   }
 
   @media print {
@@ -778,7 +817,7 @@
     <div class="brand-left">
       <div class="badge-12a7" id="headerBadgeShort">12A7</div>
       <div>
-        <div class="brand-sub" id="headerBrandSub">TRƯỜNG THPT SỐ 1 TƯ NGHĨA • QUẢNG NGÃI • NĂM HỌC 2026 – 2027</div>
+        <div class="brand-sub" id="headerBrandSub">THPT SỐ 1 TƯ NGHĨA • 2026–2027</div>
         <div class="brand-title" id="headerBrandTitle">SỔ CHỦ NHIỆM ĐIỆN TỬ – LỚP 12A07</div>
       </div>
     </div>
@@ -786,7 +825,7 @@
       <div class="gv-chip">
         <div class="gv-avatar">GVCN</div>
         <div class="gv-info">
-          <strong>Cô Lê Thị Bích Huyền</strong>
+          <strong>Lê Thị Bích Huyền</strong>
         </div>
       </div>
       <button class="pin-pill" id="pinStatusBtn" onclick="openPinOrLockModal()">
@@ -807,13 +846,17 @@
       </div>
       <div class="hero-left-meta">
         <div class="hero-circles-wrap">
-          <div class="hero-stat-circle" title="Sĩ số lớp">
-            <span class="hsc-num" id="heroMemberCountNum">43</span>
-            <span class="hsc-lbl">HS</span>
+          <div class="hero-circle-col" title="Sĩ số lớp">
+            <div class="hero-stat-circle">
+              <span class="hsc-num" id="heroMemberCountNum">43</span>
+            </div>
+            <span class="hsc-outer-lbl">Sĩ số</span>
           </div>
-          <div class="hero-stat-circle countdown" title="Số ngày còn lại đến kỳ thi Tốt nghiệp THPT 2027 (dự kiến 11–12/06/2027 theo QĐ 2308/QĐ-BGDĐT)">
-            <span class="hsc-num" id="examCountdownDays">--</span>
-            <span class="hsc-lbl">ngày thi 2027</span>
+          <div class="hero-circle-col" title="Số ngày còn lại đến kỳ thi Tốt nghiệp THPT 2027 (dự kiến 11–12/06/2027 theo QĐ 2308/QĐ-BGDĐT)">
+            <div class="hero-stat-circle countdown">
+              <span class="hsc-num" id="examCountdownDays">--</span>
+            </div>
+            <span class="hsc-outer-lbl">Thi TN</span>
           </div>
         </div>
         <span class="year-tag" id="heroCohortTag">★ 2024–2027</span>
@@ -1757,7 +1800,7 @@ function renderClassIdentity() {
   if (badgeEl) badgeEl.textContent = getShortBadgeText(cls);
 
   const subEl = document.getElementById("headerBrandSub");
-  if (subEl) subEl.textContent = `TRƯỜNG THPT SỐ 1 TƯ NGHĨA • QUẢNG NGÃI • NĂM HỌC ${yr}`;
+  if (subEl) subEl.textContent = `THPT SỐ 1 TƯ NGHĨA • ${yr.replace(/\s*–\s*/g, "–")}`;
 
   const titleEl = document.getElementById("headerBrandTitle");
   if (titleEl) titleEl.textContent = `SỔ CHỦ NHIỆM ĐIỆN TỬ – LỚP ${cls}`;
