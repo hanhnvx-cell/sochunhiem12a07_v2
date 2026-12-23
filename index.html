@@ -649,13 +649,6 @@
               <div class="widget-sub" id="liveClockDate">Thứ Ba, 22/12/2026</div>
             </div>
           </div>
-          <div class="widget-unit">
-            <span class="widget-icon">⛅</span>
-            <div>
-              <div class="widget-main">29°C</div>
-              <div class="widget-sub">Ít mây • Q.Ngãi</div>
-            </div>
-          </div>
         </div>
         <div class="quote-author-txt" id="quoteAuthorDisplay">— Ngạn ngữ Gruzia</div>
       </div>
@@ -1305,20 +1298,20 @@ const EXAM_COMBINATIONS_LIST = [
 ];
 
 const DEFAULT_ADMISSION_LINKS = [
-  { school: "Cổng Thông Tin Tuyển Sinh – Bộ GD&ĐT", area: "Toàn quốc", note: "Tra cứu quy chế thi tốt nghiệp THPT, lịch xét tuyển & đề án các trường", url: "https://thisinh.thitotnghiepthpt.edu.vn/" },
-  { school: "ĐHQG TP.HCM (Kỳ thi Đánh giá năng lực)", area: "TP.HCM", note: "Cổng đăng ký thi ĐGNL và tra cứu đề án tuyển sinh các trường thành viên ĐHQG", url: "https://thinangluc.vnuhcm.edu.vn/" },
-  { school: "ĐH Bách khoa – ĐHQG TP.HCM (HCMUT)", area: "TP.HCM", note: "Đề án tuyển sinh các ngành Kỹ thuật, Năng lượng, CNTT", url: "https://tuyensinh.hcmut.edu.vn/" },
-  { school: "ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)", area: "TP.HCM", note: "Tuyển sinh Kỹ thuật điện, Ô tô, In ấn, Truyền thông, Logistics", url: "https://tuyensinh.hcmute.edu.vn/" },
-  { school: "ĐH Kinh tế TP.HCM (UEH)", area: "TP.HCM", note: "Đề án tuyển sinh Kinh tế, Quản trị kinh doanh, Tài chính, TMĐT", url: "https://tuyensinh.ueh.edu.vn/" },
-  { school: "ĐH Kinh tế - Luật – ĐHQG TP.HCM (UEL)", area: "TP.HCM", note: "Đề án tuyển sinh Kinh tế, Kinh doanh quốc tế, Luật", url: "https://tuyensinh.uel.edu.vn/" },
-  { school: "ĐH Sư phạm TP.HCM (HCMUE)", area: "TP.HCM", note: "Tuyển sinh Giáo dục tiểu học, Sư phạm (Chính sách miễn học phí NĐ 116)", url: "https://tuyensinh.hcmue.edu.vn/" },
-  { school: "ĐH KHXH&NV – ĐHQG TP.HCM (HCMUSSH)", area: "TP.HCM", note: "Tuyển sinh Truyền thông, Báo chí, Tổ chức sự kiện, Du lịch", url: "https://tuyensinh.hcmussh.edu.vn/" },
-  { school: "ĐH Công nghiệp TP.HCM (IUH) & ĐH Công Thương (HUIT)", area: "TP.HCM", note: "Cổng tuyển sinh Tự động hóa, Điện tử viễn thông, TMĐT, Logistics", url: "https://tuyensinh.iuh.edu.vn/" },
-  { school: "ĐH Giao thông Vận tải TP.HCM (UTH)", area: "TP.HCM", note: "Đề án tuyển sinh Kỹ thuật ô tô, Xây dựng CT giao thông, Logistics", url: "https://tuyensinh.ut.edu.vn/" },
-  { school: "Đại học Đà Nẵng (Bách khoa, Kinh tế, Sư phạm, Y Dược)", area: "Miền Trung", note: "Cổng thông tin tuyển sinh chung các trường thành viên ĐH Đà Nẵng", url: "https://ts.udn.vn/" },
-  { school: "Đại học Huế (ĐH Y Dược, ĐH Sư phạm Huế)", area: "Miền Trung", note: "Đề án tuyển sinh Y khoa, Điều dưỡng, Sư phạm khu vực Miền Trung", url: "https://tuyensinh.hueuni.edu.vn/" },
-  { school: "Trường Đại học Quy Nhơn (QNU)", area: "Miền Trung", note: "Đề án tuyển sinh Sư phạm, Kinh tế, Kỹ thuật khu vực Nam Trung Bộ", url: "https://tuyensinh.qnu.edu.vn/" },
-  { school: "Tuyển sinh Quân sự – Bộ Quốc phòng (SQ Thông tin, Không quân, Lục quân)", area: "Toàn quốc", note: "Thông tin sơ tuyển, tiêu chuẩn sức khỏe và chỉ tiêu các trường Sĩ quan", url: "https://tuyensinhquansu.vn/" }
+  { school: "Cổng Thông Tin Tuyển Sinh – Bộ GD&ĐT (2027)", area: "Toàn quốc", note: "Quy chế 2027: tối đa 5 PT/trường, 3 PT/ngành. Dự kiến ĐK NV: 01/7–13/7/2027; điểm chuẩn trước 12/8/2027.", url: "https://thisinh.thitotnghiepthpt.edu.vn/" },
+  { school: "ĐHQG TP.HCM – Kỳ thi ĐGNL (V-ACT 2027)", area: "TP.HCM", note: "Dự kiến 2 đợt: Đợt 1 thi 28/3/2027 (ĐK 22/1–12/2); Đợt 2 thi 23/5/2027 (ĐK 12/4–22/4). Xét tuyển tổng hợp.", url: "https://thinangluc.vnuhcm.edu.vn/" },
+  { school: "ĐH Bách khoa – ĐHQG TP.HCM (HCMUT)", area: "TP.HCM", note: "Tuyển sinh 2027: Xét tuyển tổng hợp (THPT + ĐGNL ĐHQG + Học bạ) các ngành Kỹ thuật, Năng lượng, CNTT.", url: "https://tuyensinh.hcmut.edu.vn/" },
+  { school: "ĐH Công nghệ Kỹ thuật TP.HCM (HCM-UTE)", area: "TP.HCM", note: "Tiền thân là ĐH Sư phạm Kỹ thuật TP.HCM. Tuyển sinh 2027: Kỹ thuật điện, Ô tô, In ấn, Truyền thông, Logistics.", url: "https://tuyensinh.hcmute.edu.vn/" },
+  { school: "ĐH Kinh tế TP.HCM (UEH)", area: "TP.HCM", note: "Theo dõi Đề án TS 2027 (công bố cuối 2026): Kinh tế, Quản trị kinh doanh, Tài chính, TMĐT.", url: "https://tuyensinh.ueh.edu.vn/" },
+  { school: "ĐH Kinh tế - Luật – ĐHQG TP.HCM (UEL)", area: "TP.HCM", note: "Tuyển sinh 2027 theo khung xét tuyển tổng hợp của ĐHQG TP.HCM (Kinh tế, Kinh doanh quốc tế, Luật).", url: "https://tuyensinh.uel.edu.vn/" },
+  { school: "ĐH Sư phạm TP.HCM (HCMUE)", area: "TP.HCM", note: "Tuyển sinh 2027: Giáo dục tiểu học, Sư phạm (hỗ trợ học phí & sinh hoạt phí theo NĐ 116).", url: "https://tuyensinh.hcmue.edu.vn/" },
+  { school: "ĐH KHXH&NV – ĐHQG TP.HCM (HCMUSSH)", area: "TP.HCM", note: "Tuyển sinh 2027 theo khung xét tuyển tổng hợp ĐHQG TP.HCM (Truyền thông, Báo chí, Sự kiện, Du lịch).", url: "https://tuyensinh.hcmussh.edu.vn/" },
+  { school: "ĐH Công nghiệp TP.HCM (IUH) & ĐH Công Thương (HUIT)", area: "TP.HCM", note: "Cập nhật Đề án TS 2027: Tự động hóa, Điện tử viễn thông, TMĐT, Logistics (THPT, Học bạ, ĐGNL).", url: "https://tuyensinh.iuh.edu.vn/" },
+  { school: "ĐH Giao thông Vận tải TP.HCM (UTH)", area: "TP.HCM", note: "Cập nhật Đề án TS 2027: Kỹ thuật ô tô, Xây dựng CT giao thông, Logistics.", url: "https://tuyensinh.ut.edu.vn/" },
+  { school: "Đại học Đà Nẵng (Bách khoa, Kinh tế, Sư phạm, Y Dược)", area: "Miền Trung", note: "Cổng tuyển sinh chung 2027 các trường thành viên ĐH Đà Nẵng (theo dõi đề án công bố cuối 2026).", url: "https://ts.udn.vn/" },
+  { school: "Đại học Huế (ĐH Y Dược, ĐH Sư phạm Huế)", area: "Miền Trung", note: "Cập nhật Đề án TS 2027: Y khoa, Điều dưỡng, Sư phạm khu vực Miền Trung.", url: "https://tuyensinh.hueuni.edu.vn/" },
+  { school: "Trường Đại học Quy Nhơn (QNU)", area: "Miền Trung", note: "Cập nhật Đề án TS 2027: Sư phạm, Kinh tế, Kỹ thuật khu vực Nam Trung Bộ.", url: "https://tuyensinh.qnu.edu.vn/" },
+  { school: "Tuyển sinh Quân sự – Bộ Quốc phòng (2027)", area: "Toàn quốc", note: "Sơ tuyển địa phương dự kiến T2–T4/2027; 4 PT gồm thi QDA (T6/2027); 11 tổ hợp có Toán (bỏ C00); bắt buộc NV1.", url: "https://tuyensinhquansu.vn/" }
 ];
 
 const DEFAULT_INCOME_CATEGORIES = [
@@ -1615,7 +1608,10 @@ function loadState() {
       if (!Array.isArray(state.incomeCategories) || !state.incomeCategories.length) state.incomeCategories = [...DEFAULT_INCOME_CATEGORIES];
       if (!Array.isArray(state.expenseCategories) || !state.expenseCategories.length) state.expenseCategories = [...DEFAULT_EXPENSE_CATEGORIES];
       if (!Array.isArray(state.gvcnFeedbacks)) state.gvcnFeedbacks = [];
-      if (!Array.isArray(state.admissionLinks) || !state.admissionLinks.length) state.admissionLinks = JSON.parse(JSON.stringify(DEFAULT_ADMISSION_LINKS));
+      if (!Array.isArray(state.admissionLinks) || !state.admissionLinks.length || !state.adm2027V1) {
+        state.admissionLinks = JSON.parse(JSON.stringify(DEFAULT_ADMISSION_LINKS));
+        state.adm2027V1 = true;
+      }
       if (!Array.isArray(state.pins) || !state.pins.length) {
         state.pins = JSON.parse(JSON.stringify(DEFAULT_PINS));
       } else if (!state.pins.some(p => p.id === "LPHT" || p.level === "academic")) {
@@ -1746,6 +1742,14 @@ function copyTextSafe(text, toastMsg) {
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function cleanName(str) {
+  return String(str || "").trim().replace(/\s+/g, " ");
+}
+
+function csvCell(val) {
+  return `"${String(val == null ? "" : val).replace(/"/g, '""')}"`;
+}
 
 // ==================== 4. ĐỒNG HỒ, CHÂM NGÔN & PHÂN QUYỀN PIN ====================
 function updateLiveClock() {
@@ -3570,10 +3574,10 @@ function renderMeritLogsTable() {
 function computeMeritStats(filteredLogs, baseScore = 40) {
   const map = {};
   state.students.forEach(s => {
-    map[s.name] = { ...s, plusPts: 0, minusPts: 0, meritCount: 0, demeritCount: 0, totalScore: baseScore, plusLogs: [], minusLogs: [] };
+    map[cleanName(s.name)] = { ...s, plusPts: 0, minusPts: 0, meritCount: 0, demeritCount: 0, totalScore: baseScore, plusLogs: [], minusLogs: [] };
   });
   filteredLogs.forEach(l => {
-    const st = map[l.name];
+    const st = map[cleanName(l.name)];
     if (!st) return;
     const p = Number(l.pts) || 0;
     if (p > 0) {
@@ -3780,12 +3784,22 @@ function renderMeritHonorView() {
 function copyZaloSummary() {
   const cls = state.className || "12A07";
   const t = document.getElementById("honorScopeType")?.value || "MONTH";
-  const v = document.getElementById("honorScopeVal")?.value || "9";
-  const periodTitle = t === "MONTH" ? `THÁNG ${v}` : (t === "WEEK" ? v.toUpperCase() : (t === "HK1" ? "HỌC KỲ I" : "NĂM HỌC"));
+  const v = document.getElementById("honorScopeVal")?.value || "12";
+  const periodTitle = t === "MONTH" ? `THÁNG ${v}` : (t === "WEEK" ? v.toUpperCase() : (t === "HK1" ? "HỌC KỲ I" : (t === "HK2" ? "HỌC KỲ II" : "CẢ NĂM HỌC")));
   const filtered = getFilteredLogsByScope(t, v);
   const { stuArr, groups } = computeMeritStats(filtered, 40);
-  const top3 = stuArr.filter(s => s.plusPts > 0).slice(0, 3);
-  const warns = stuArr.filter(s => s.minusPts < 0).sort((a, b) => a.minusPts - b.minusPts);
+
+  const sheetSum = (t === "MONTH" && state.sheetSummaries && state.sheetSummaries[String(v)] && state.sheetSummaries[String(v)].ok)
+    ? state.sheetSummaries[String(v)]
+    : null;
+
+  const top3 = sheetSum
+    ? (sheetSum.topXuatSac || []).map(x => ({ name: x.hoTen, group: x.to, delta: Number(x.diemCongTru) || 0, totalScore: Number(x.tongDiem) || 40 }))
+    : [...stuArr].sort((a, b) => b.totalScore - a.totalScore || a.stt - b.stt).slice(0, 3).map(s => ({ name: s.name, group: s.group, delta: s.totalScore - 40, totalScore: s.totalScore }));
+
+  const warns = sheetSum
+    ? (sheetSum.topCanCoGang || []).map(x => ({ name: x.hoTen, group: x.to, count: (x.viPham || []).length, minusPts: Number(x.tongTru) || 0, totalScore: Number(x.tongDiem) || 40 }))
+    : stuArr.filter(s => s.minusPts < 0).sort((a, b) => a.totalScore - b.totalScore || a.stt - b.stt).map(s => ({ name: s.name, group: s.group, count: s.demeritCount, minusPts: s.minusPts, totalScore: s.totalScore }));
 
   const lines = [
     `📌 BÁO CÁO THI ĐUA & NỀ NẾP LỚP ${cls} – ${periodTitle}`,
@@ -3793,10 +3807,10 @@ function copyZaloSummary() {
     `------------------------------------------------`,
     `1️⃣ XẾP HẠNG 4 TỔ (Điểm gốc 40đ/HS):`,
     ...groups.map((g, i) => `- Hạng ${i + 1}: ${g.group} (TB: ${g.avgScore}đ | +${g.plusPts}đ / ${g.minusPts}đ)`),
-    `2️⃣ TOP 3 GƯƠNG SÁNG TIÊU BIỂU:`,
-    ...(top3.length ? top3.map((s, i) => `🏅 #${i + 1} ${s.name} (${s.group}): +${s.plusPts}đ (Tổng ${s.totalScore}đ)`) : ["- Đang cập nhật"]),
-    `3️⃣ NHẮC NHỞ VI PHẠM:`,
-    ...(warns.length ? warns.map(s => `⚠️ ${s.name} (${s.group}): ${s.demeritCount} lỗi (${s.minusPts}đ)`) : ["✅ Không có vi phạm"])
+    `2️⃣ TOP 3 XUẤT SẮC TIÊU BIỂU:`,
+    ...(top3.length ? top3.map((s, i) => `🏅 #${i + 1} ${s.name} (${s.group}): ${s.delta >= 0 ? "+" + s.delta : s.delta}đ (Tổng ${s.totalScore}đ)`) : ["- Đang cập nhật"]),
+    `3️⃣ TOP NHẮC NHỞ / CẦN CỐ GẮNG:`,
+    ...(warns.length ? warns.map(s => `⚠️ ${s.name} (${s.group}): ${s.count} lỗi (${s.minusPts}đ | Tổng ${s.totalScore}đ)`) : ["✅ Không có vi phạm"])
   ];
   copyTextSafe(lines.join("\n"), "Đã sao chép Biên bản Tổng kết chuẩn Zalo!");
 }
@@ -3872,19 +3886,23 @@ function renderViolationsStatsView() {
 function exportPeriodViolationsCSV() {
   const t = document.getElementById("violScopeType").value;
   const v = document.getElementById("violScopeVal").value;
+  const gF = document.getElementById("violGroupFilter").value;
+  const periodTag = t === "MONTH" ? `Thang_${v}` : (t === "WEEK" ? v.replace(/\s+/g, "_") : t);
   const filtered = getFilteredLogsByScope(t, v);
   const { stuArr } = computeMeritStats(filtered, 40);
   const rows = [["STT", "Ho_Ten", "To", "So_Luot_Vi_Pham", "Diem_Tru", "Diem_Con_Lai", "Chi_Tiet_Loi"]];
-  stuArr.filter(s => s.demeritCount > 0).forEach((s, i) => {
-    const detail = s.minusLogs.map(l => `${l.content} (${l.pts}đ - ${l.date})`).join("; ");
-    rows.push([i + 1, `"${s.name}"`, s.group, s.demeritCount, s.minusPts, s.totalScore, `"${detail}"`]);
-  });
+  stuArr
+    .filter(s => s.demeritCount > 0 && (gF === "ALL" || s.group === gF))
+    .forEach((s, i) => {
+      const detail = s.minusLogs.map(l => `${l.content} (${l.pts}đ - ${l.date})`).join("; ");
+      rows.push([i + 1, csvCell(s.name), csvCell(s.group), s.demeritCount, s.minusPts, s.totalScore, csvCell(detail)]);
+    });
   const blob = new Blob(["\ufeff" + rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `Thong_Ke_Vi_Pham_${state.className || "12A07"}.csv`;
+  a.download = `Thong_Ke_Vi_Pham_${state.className || "12A07"}_${periodTag}.csv`;
   a.click();
-  showToast("Đã xuất tệp Excel (.CSV) thống kê vi phạm!");
+  showToast(`Đã xuất tệp Excel (.CSV) thống kê vi phạm (${periodTag})!`);
 }
 
 function copyPeriodViolationsZalo() {
@@ -4080,7 +4098,7 @@ function deleteFundTx(id) {
 
 function exportFundExcel() {
   const rows = [["Ngay", "Phan_Loai", "Danh_Muc", "Noi_Dung", "So_Tien", "Ghi_Chu"]];
-  state.fundTx.forEach(f => rows.push([f.date, f.type, `"${f.category || ""}"`, `"${f.title}"`, f.type === "Thu" ? f.amount : -f.amount, `"${f.note || ""}"`]));
+  state.fundTx.forEach(f => rows.push([csvCell(f.date), csvCell(f.type), csvCell(f.category || ""), csvCell(f.title), f.type === "Thu" ? f.amount : -f.amount, csvCell(f.note || "")]));
   const blob = new Blob(["\ufeff" + rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -4145,9 +4163,11 @@ function updateParentZaloPreview() {
   const box = document.getElementById("phZaloPreviewBox");
   if (!sel || !box) return;
   const stu = state.students.find(s => s.id === sel.value) || state.students[0];
-  const stuLogs = state.logs.filter(l => l.name === stu.name);
+  const curM = String(new Date().getMonth() + 1);
+  const activeM = ["9", "10", "11", "12", "1", "2", "3", "4", "5"].includes(curM) ? curM : "12";
+  const stuLogs = state.logs.filter(l => cleanName(l.name) === cleanName(stu.name) && String(l.month) === activeM);
   const delta = stuLogs.reduce((a, b) => a + (Number(b.pts) || 0), 0);
-  box.value = `Kính chào Quý Phụ huynh em ${stu.name} (${stu.group} – Lớp ${state.className || "12A07"}).\nGVCN Cô Lê Thị Bích Huyền xin thông tin tình hình rèn luyện của em: điểm thi đua hiện đạt ${40 + delta}đ (Gốc 40đ, biến động ${delta >= 0 ? "+" + delta : delta}đ). Kính mong gia đình cùng phối hợp động viên em ôn tập tốt kỳ thi sắp tới!`;
+  box.value = `Kính chào Quý Phụ huynh em ${stu.name} (${stu.group} – Lớp ${state.className || "12A07"}).\nGVCN Cô Lê Thị Bích Huyền xin thông tin tình hình rèn luyện Tháng ${activeM} của em: điểm thi đua hiện đạt ${40 + delta}đ (Gốc 40đ, biến động ${delta >= 0 ? "+" + delta : delta}đ). Kính mong gia đình cùng phối hợp động viên em ôn tập tốt kỳ thi sắp tới!`;
 }
 
 function copyParentPortalLink() {
@@ -4205,7 +4225,7 @@ function openAddCounselingModal() {
 function exportViolationsExcel() {
   const rows = [["Ngay", "Tuan", "To", "Ho_Ten", "Noi_Dung", "Diem", "Nguoi_Cham", "Ghi_Chu"]];
   state.logs.filter(l => Number(l.pts) < 0).forEach(l => {
-    rows.push([l.date, l.week, l.group, `"${l.name}"`, `"${l.content}"`, l.pts, `"${l.checker}"`, `"${l.note || ""}"`]);
+    rows.push([csvCell(l.date), csvCell(l.week), csvCell(l.group), csvCell(l.name), csvCell(l.content), l.pts, csvCell(l.checker), csvCell(l.note || "")]);
   });
   const blob = new Blob(["\ufeff" + rows.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
@@ -4283,7 +4303,7 @@ async function pullFromSheets(silent = false) {
         syncedSummaryOk = true;
         saveState();
       } else if (data && data.status === "ok" && Array.isArray(data.logs)) {
-        data.logs.forEach(l => { l.week = normalizeWeekForMonth(l.week, l.month); });
+        data.logs.forEach(l => { l.week = normalizeWeekForMonth(l.week, l.month); l.name = cleanName(l.name); });
         state.logs = data.logs;
         saveState();
         updateFooterSyncStatus(`✅ Đã đồng bộ ${data.logs.length} dòng từ Google Sheets`);
@@ -4321,7 +4341,7 @@ async function pullDirectFromPublicGoogleSheets(sheetId, silent = false, syncedS
       const rows = parsed?.table?.rows || [];
       rows.forEach((r, idx) => {
         const c = r.c || [];
-        const name = c[3]?.v ? String(c[3].v).trim() : "";
+        const name = c[3]?.v ? cleanName(c[3].v) : "";
         const content = c[4]?.v ? String(c[4].v).trim() : "";
         if (!name || !content || name === "Họ và tên") return;
         const dateStr = c[0]?.f ? String(c[0].f) : (c[0]?.v ? String(c[0].v) : "");
@@ -4368,6 +4388,8 @@ async function pushRecordsToSheets(records) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ records })
     });
+    // Tự động kéo lại dữ liệu & tổng kết chuẩn từ Google Sheets sau khi ghi
+    setTimeout(() => pullFromSheets(true), 2500);
   } catch (e) {}
 }
 
@@ -4389,7 +4411,7 @@ function importTSVData() {
       state.logs.unshift({
         id: "IMP_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         date: date.trim(), week: normWeek, month, group: (group || "").trim(),
-        name: name.trim(), content: (content || "").trim(), pts,
+        name: cleanName(name), content: (content || "").trim(), pts,
         checker: (checker || "").trim(), verifier: (verifier || "").trim(), note: (note || "").trim()
       });
       added++;
