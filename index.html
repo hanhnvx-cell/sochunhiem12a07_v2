@@ -1005,11 +1005,8 @@
   <div class="modal-box" style="max-width:485px;">
     <h3 style="color:var(--navy); margin-bottom:8px;">🔐 Xác Thực Phân Quyền Sổ Chủ Nhiệm</h3>
     <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
-      • <b>GVCN Cô Lê Thị Bích Huyền:</b> <code>202607</code> (Toàn quyền tất cả 8 mục &amp; Lớp mới)<br>
-      • <b>Lớp trưởng (Nguyễn Thanh Duyên Hậu):</b> <code>120700</code> (Xem &amp; chấm điểm toàn lớp)<br>
-      • <b>Lớp phó học tập (Nguyễn Khánh Bình):</b> <code>120706</code> (Xem &amp; chấm điểm toàn lớp)<br>
-      • <b>Tổ trưởng Tổ 1–4:</b> <code>120701</code>, <code>120702</code>, <code>120703</code>, <code>120704</code><br>
-      • <b>Thủ quỹ lớp (Phạm Xuân Phương):</b> <code>120705</code> (Quản lý Quỹ lớp)
+      Nhập mã PIN phân quyền do <b>GVCN Cô Lê Thị Bích Huyền</b> cấp riêng cho từng vai trò (GVCN, Lớp trưởng, Lớp phó học tập, Tổ trưởng Tổ 1–4, Thủ quỹ lớp).<br>
+      <i>🔒 Mã PIN là thông tin bảo mật, không hiển thị công khai. Học sinh &amp; Phụ huynh không cần nhập PIN để xem thông tin chung của lớp.</i>
     </p>
     <input type="password" id="pinInput" placeholder="Nhập mã PIN 6 chữ số..." onkeydown="if(event.key==='Enter') submitPin()">
     <p id="pinErrText" style="color:var(--rose); font-size:0.86rem; margin-top:6px; display:none;">Mã PIN không chính xác!</p>
@@ -1819,6 +1816,9 @@ function confirmLockRole() {
   const cls = state.className || "12A07";
   authSession = { level: "viewer", userName: `Học sinh ${cls}`, roleTitle: "Chỉ xem", groupScope: "ALL" };
   selectedSeatIdx = null;
+  aiChatHistory = [
+    { sender: "bot", text: "Xin chào các em học sinh! Trợ lý AI hướng nghiệp sẵn sàng hỗ trợ các em đối chiếu tổ hợp xét tuyển, gợi ý tháp 5 nguyện vọng (2-2-1) phù hợp học lực – tài chính và hướng dẫn đọc kết quả trắc nghiệm Holland/MBTI. Hãy nhập thông tin của em phía trên hoặc đặt câu hỏi bên dưới nhé!" }
+  ];
   closeModal("lockConfirmModal");
   applyRoleUI();
   showToast("Đã khóa về chế độ Chỉ xem.");
@@ -2063,7 +2063,7 @@ function openFunction(fnId) {
     const c4 = state.students.filter(s => s.group === "Tổ 4").length;
     bodyEl.innerHTML = `
       <div class="alert-note info">
-        <b>Bảo mật thông tin:</b> Họ tên Bố/Mẹ, SĐT liên hệ gia đình và hoàn cảnh chỉ hiển thị đầy đủ khi mở khóa bằng mã PIN của <b>GVCN Cô Lê Thị Bích Huyền (202607)</b>.
+        <b>Bảo mật thông tin riêng tư (Chỉ GVCN xem):</b> Ngày sinh, tổ hợp thi, nguyện vọng ĐH, tài chính, SĐT cá nhân/gia đình, địa chỉ và hoàn cảnh của học sinh được ẩn bảo mật và chỉ hiển thị khi mở khóa bằng mã PIN của <b>GVCN Cô Lê Thị Bích Huyền</b>.
       </div>
       <div class="form-grid">
         <div>
@@ -2433,17 +2433,25 @@ function openFunction(fnId) {
   }
 
   else if (fnId === "fn-academic") {
-    titleEl.textContent = `Theo Dõi Kết Quả Học Tập & Nhóm Cần Hỗ Trợ – Lớp ${cls}`;
+    titleEl.textContent = `Theo Dõi Kết Quả Học Tập, Tổ Hợp & Nguyện Vọng – Lớp ${cls} (Riêng GVCN)`;
+    if (!isAdmin) {
+      bodyEl.innerHTML = `<div class="alert-note danger"><b>Khu vực bảo mật riêng của GVCN:</b> Thông tin kết quả học tập, môn cần hỗ trợ, tổ hợp thi và nguyện vọng đại học của từng học sinh là thông tin riêng tư. Vui lòng nhập mã PIN của <b>GVCN Cô Lê Thị Bích Huyền</b> ở góc trên bên phải để xem và cập nhật.</div>`;
+      return;
+    }
     bodyEl.innerHTML = `
+      <div class="alert-note info">
+        <b>Chế độ GVCN:</b> Cô có thể xem và bấm nút <b>✏️ Sửa</b> ở từng dòng để cập nhật tổ hợp thi, nguyện vọng, phân loại hỗ trợ hoặc khu vực/tài chính cho học sinh.
+      </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>MSHS</th><th>Họ và tên (Tổ)</th><th>Tổ hợp</th><th>Phân loại</th><th>Môn cần hỗ trợ</th><th>Mục tiêu / Định hướng</th></tr></thead>
+          <thead><tr><th>MSHS</th><th>Họ và tên (Tổ)</th><th>Tổ hợp</th><th>Phân loại</th><th>Môn cần hỗ trợ</th><th>Mục tiêu / Nguyện vọng ĐH</th><th>Cập nhật</th></tr></thead>
           <tbody>
             ${state.academics.map(a => `
               <tr>
-                <td>${a.id}</td><td><b>${a.name}</b> (${a.group})</td><td><span class="badge badge-navy">${a.combo}</span></td>
+                <td><code>${a.id}</code></td><td><b>${a.name}</b> (${a.group})</td><td><span class="badge badge-navy">${a.combo}</span></td>
                 <td><span class="badge ${a.groupTag === 'Ổn định' ? 'badge-plus' : 'badge-gold'}">${a.groupTag}</span></td>
                 <td>${a.weak}</td><td>${a.target}</td>
+                <td><button class="btn btn-sm btn-outline" onclick="openEditStudentCareerModal('${a.id}')">✏️ Sửa</button></td>
               </tr>
             `).join("")}
           </tbody>
@@ -2528,13 +2536,50 @@ function openFunction(fnId) {
 
         <div>
           <h4 style="color:var(--navy); margin-bottom:8px;">2. Trợ Lý AI Hướng Nghiệp (Tích Hợp Gemini AI)</h4>
-          <label>Chọn hồ sơ học sinh lớp ${cls} để AI đối chiếu tư vấn:</label>
-          <select id="aiCareerStuSelect" onchange="selectedCareerStuId=this.value; openFunction('fn-career-ai')" style="margin-bottom:8px;">
-            ${state.students.map(s => `<option value="${s.id}" ${s.id === stu.id ? 'selected' : ''}>${s.name} (${s.group} - Tổ hợp ${s.combo})</option>`).join("")}
-          </select>
-          <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:10px; font-size:0.88rem; margin-bottom:8px;">
-            <b>Hồ sơ ${stu.name}:</b> Tổ hợp <b>${stu.combo}</b> • Nguyện vọng: <b>${stu.target}</b> • Khu vực: <b>${stu.region}</b> • Tài chính: <b>${stu.finance}</b>.
-          </div>
+          ${isAdmin ? `
+            <label>Chọn hồ sơ học sinh lớp ${cls} để GVCN đối chiếu tư vấn (Bảo mật GVCN):</label>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <select id="aiCareerStuSelect" onchange="selectedCareerStuId=this.value; openFunction('fn-career-ai')">
+                ${state.students.map(s => `<option value="${s.id}" ${s.id === stu.id ? 'selected' : ''}>${s.name} (${s.group} - Tổ hợp ${s.combo})</option>`).join("")}
+              </select>
+              <button class="btn btn-sm btn-outline" style="white-space:nowrap;" onclick="openEditStudentCareerModal('${stu.id}')">✏️ Sửa NV</button>
+            </div>
+            <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:10px; font-size:0.88rem; margin-bottom:8px;">
+              <b>Hồ sơ ${stu.name}:</b> Tổ hợp <b>${stu.combo}</b> • Nguyện vọng: <b>${stu.target}</b> • Khu vực: <b>${stu.region}</b> • Tài chính: <b>${stu.finance}</b>.
+            </div>
+          ` : `
+            <div class="alert-note info" style="margin-bottom:8px; font-size:0.85rem;">
+              🔒 <b>Bảo mật riêng tư:</b> Tổ hợp thi, nguyện vọng &amp; tài chính của từng học sinh trong lớp chỉ GVCN xem được. Em hãy tự chọn thông tin của riêng mình bên dưới để nhận gợi ý tư vấn nhé.
+            </div>
+            <div class="form-grid" style="margin-bottom:8px; gap:8px;">
+              <div>
+                <label style="font-size:0.8rem;">Tổ hợp xét tuyển của em</label>
+                <input type="text" id="selfAiCombo" value="A00" placeholder="VD: A00, A01, C01, D01...">
+              </div>
+              <div>
+                <label style="font-size:0.8rem;">Khu vực dự kiến</label>
+                <select id="selfAiRegion">
+                  <option value="Miền Trung">Miền Trung (Đà Nẵng, Huế, Quy Nhơn)</option>
+                  <option value="TP.HCM">TP.HCM &amp; phía Nam</option>
+                  <option value="Miền Trung / TP.HCM">Miền Trung / TP.HCM</option>
+                  <option value="Toàn quốc">Toàn quốc</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.8rem;">Ngành / Trường quan tâm</label>
+                <input type="text" id="selfAiTarget" placeholder="VD: CNTT, Sư phạm, Kinh tế...">
+              </div>
+              <div>
+                <label style="font-size:0.8rem;">Mức chi phí dự kiến</label>
+                <select id="selfAiFinance">
+                  <option value="Dưới 3 triệu/tháng">Dưới 3 triệu/tháng</option>
+                  <option value="3-5 triệu/tháng" selected>3-5 triệu/tháng</option>
+                  <option value="5-8 triệu/tháng">5-8 triệu/tháng</option>
+                  <option value="Trên 8 triệu/tháng">Trên 8 triệu/tháng</option>
+                </select>
+              </div>
+            </div>
+          `}
           <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
             <button class="btn btn-sm btn-outline" onclick="askAiCareer('Gợi ý tháp 5 nguyện vọng (2-2-1) phù hợp với hồ sơ của em')">💡 Tháp 5 nguyện vọng 2-2-1</button>
             <button class="btn btn-sm btn-outline" onclick="askAiCareer('Phân tích học phí, khu vực và cơ hội việc làm ngành em đang quan tâm')">📊 Phân tích ngành & học phí</button>
@@ -2619,7 +2664,7 @@ function openFunction(fnId) {
           <button class="btn btn-sm btn-rose" onclick="openAddFundModal('Chi')">+ Ghi khoản Chi mới</button>
           <button class="btn btn-sm btn-outline" onclick="openManageFundCategoriesModal()">🗂️ Danh mục Thu / Chi</button>
           <button class="btn btn-sm btn-amber" onclick="openManageUnpaidFundModal()">📋 Cập nhật HS chưa nộp</button>
-        ` : `<span class="badge badge-gold">🔒 Đăng nhập PIN Thủ quỹ (120705) hoặc GVCN (202607) để nhập Thu / Chi</span>`}
+        ` : `<span class="badge badge-gold">🔒 Đăng nhập PIN Thủ quỹ hoặc GVCN để nhập Thu / Chi</span>`}
         <button class="btn btn-sm btn-outline" onclick="exportFundExcel()">📥 Xuất Excel Thu Chi Quỹ Lớp (.CSV)</button>
       </div>
 
@@ -2744,7 +2789,7 @@ function openFunction(fnId) {
         </div>
       ` : `
         <div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:12px 14px; font-size:0.9rem; color:#92400e;">
-          🔒 <b>Chế độ bảo mật:</b> Các góp ý của học sinh và phụ huynh được chuyển thẳng vào hộp thư riêng của <b>GVCN Cô Lê Thị Bích Huyền</b> (mở khóa bằng PIN <code>202607</code> để xem).
+          🔒 <b>Chế độ bảo mật:</b> Các góp ý của học sinh và phụ huynh được chuyển thẳng vào hộp thư riêng của <b>GVCN Cô Lê Thị Bích Huyền</b> (chỉ GVCN sau khi mở khóa bằng mã PIN mới xem được).
         </div>
       `}
     `;
@@ -2753,7 +2798,7 @@ function openFunction(fnId) {
   else if (fnId === "fn-parent-log" || fnId === "fn-counseling" || fnId === "fn-zalo-portal") {
     titleEl.textContent = "Phụ Huynh, Tâm Tư HS & Cổng Tra Cứu Phụ Huynh (Bảo Mật GVCN)";
     if (!isAdmin) {
-      bodyEl.innerHTML = `<div class="alert-note danger"><b>Khu vực bảo mật riêng của GVCN:</b> Vui lòng nhập mã PIN của <b>Cô Lê Thị Bích Huyền (202607)</b> ở góc trên bên phải để xem nhật ký liên lạc phụ huynh, hồ sơ tâm tư học sinh và tạo tin nhắn Zalo.</div>`;
+      bodyEl.innerHTML = `<div class="alert-note danger"><b>Khu vực bảo mật riêng của GVCN:</b> Vui lòng nhập mã PIN của <b>Cô Lê Thị Bích Huyền</b> ở góc trên bên phải để xem nhật ký liên lạc phụ huynh, hồ sơ tâm tư học sinh và tạo tin nhắn Zalo.</div>`;
       return;
     }
     bodyEl.innerHTML = `
@@ -2837,8 +2882,13 @@ function openFunction(fnId) {
     `;
   }
 
+  else if (fnId === "fn-pins" && !isAdmin) {
+    titleEl.textContent = "Quản Lý Phân Quyền & Mã PIN (Bảo Mật GVCN)";
+    bodyEl.innerHTML = `<div class="alert-note danger"><b>🔐 Khu vực bảo mật riêng của GVCN:</b> Toàn bộ danh sách mã PIN phân quyền là thông tin riêng tư chỉ <b>GVCN Cô Lê Thị Bích Huyền</b> biết và gửi riêng cho từng thành viên được phân quyền. Vui lòng mở khóa bằng quyền GVCN ở góc trên bên phải để quản lý.</div>`;
+  }
+
   else if (fnId === "fn-sync" || fnId === "fn-pins") {
-    titleEl.textContent = "Đồng Bộ Google Trang Tính, Khởi Tạo Lớp Mới & Quản Lý PIN";
+    titleEl.textContent = fnId === "fn-pins" ? "Quản Lý Phân Quyền & Mã PIN (Chỉ GVCN)" : "Đồng Bộ Google Trang Tính, Khởi Tạo Lớp Mới & Quản Lý PIN";
     const activeSheetId = state.sheetId || "";
     bodyEl.innerHTML = `
       <div class="new-year-card">
@@ -2850,12 +2900,12 @@ function openFunction(fnId) {
             </p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-teal" onclick="openCloneToNewAccountModal()">📦 Sao chép 100% sang tài khoản mới (index.html)</button>
-            <button class="btn btn-sm btn-outline" onclick="exportFullBackupJSON()">💾 Sao lưu lớp ${cls} (.JSON)</button>
-            <label class="btn btn-sm btn-outline" style="cursor:pointer; margin:0;">📂 Khôi phục từ (.JSON)<input type="file" accept=".json" style="display:none;" onchange="importFullBackupJSON(event)"></label>
-            ${isAdmin
-              ? `<button class="btn btn-navy" onclick="openNewSchoolYearModal()">🆕 Khởi tạo Lớp & Năm học mới</button>`
-              : `<button class="btn btn-outline" onclick="openPinOrLockModal()">🔒 Mở PIN GVCN (202607) để đổi lớp</button>`}
+            ${isAdmin ? `
+              <button class="btn btn-sm btn-teal" onclick="openCloneToNewAccountModal()">📦 Sao chép 100% sang tài khoản mới (index.html)</button>
+              <button class="btn btn-sm btn-outline" onclick="exportFullBackupJSON()">💾 Sao lưu lớp ${cls} (.JSON)</button>
+              <label class="btn btn-sm btn-outline" style="cursor:pointer; margin:0;">📂 Khôi phục từ (.JSON)<input type="file" accept=".json" style="display:none;" onchange="importFullBackupJSON(event)"></label>
+              <button class="btn btn-navy" onclick="openNewSchoolYearModal()">🆕 Khởi tạo Lớp & Năm học mới</button>
+            ` : `<button class="btn btn-outline" onclick="openPinOrLockModal()">🔒 Mở khóa quyền GVCN để sao lưu / khởi tạo lớp mới</button>`}
           </div>
         </div>
       </div>
@@ -2893,21 +2943,28 @@ function openFunction(fnId) {
       </details>
 
       ${isAdmin ? `
-        <h4 style="color:var(--navy); margin-bottom:8px;">🔐 Bảng Quản Lý Mã PIN Phân Quyền (Chỉ GVCN thấy)</h4>
+        <h4 style="color:var(--navy); margin-bottom:6px;">🔐 Bảng Quản Lý Mã PIN Phân Quyền (Bảo Mật — Chỉ GVCN Thấy)</h4>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
+          Cô có thể đổi mã PIN bất kỳ lúc nào và bấm <b>📲 Copy gửi riêng</b> để gửi tin nhắn chứa mã PIN riêng tư qua Zalo cho đúng thành viên được phân quyền.
+        </p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Vai trò</th><th>Họ và tên</th><th>Phạm vi</th><th>Mã PIN</th><th>Đổi PIN mới</th></tr></thead>
+            <thead><tr><th>Vai trò</th><th>Họ và tên</th><th>Phạm vi quyền</th><th>Mã PIN</th><th>Gửi riêng</th><th>Đổi PIN mới</th></tr></thead>
             <tbody>
               ${state.pins.map((p, idx) => `
                 <tr>
-                  <td><b>${p.role}</b></td><td>${p.name}</td><td>${p.scope}</td><td><span class="badge badge-navy">${p.pin}</span></td>
-                  <td style="display:flex; gap:6px;"><input type="text" id="pinEdit_${idx}" placeholder="PIN mới" style="width:110px;"><button class="btn btn-sm btn-navy" onclick="updateUserPin(${idx})">Đổi</button></td>
+                  <td><b>${p.role}</b></td>
+                  <td>${p.name}</td>
+                  <td>${p.scope}</td>
+                  <td><span class="badge badge-navy">${p.pin}</span></td>
+                  <td>${p.level === "admin" ? `<span style="font-size:0.82rem; color:var(--muted);">Riêng GVCN</span>` : `<button class="btn btn-sm btn-teal" onclick="copyPrivatePinMessage(${idx})">📲 Copy gửi riêng</button>`}</td>
+                  <td style="display:flex; gap:6px;"><input type="text" id="pinEdit_${idx}" placeholder="PIN mới" style="width:105px;"><button class="btn btn-sm btn-navy" onclick="updateUserPin(${idx})">Đổi</button></td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
         </div>
-      ` : ''}
+      ` : `<div class="alert-note danger"><b>🔐 Quản lý mã PIN (Riêng GVCN):</b> Mã PIN phân quyền là thông tin bảo mật, chỉ GVCN Cô Lê Thị Bích Huyền sau khi mở khóa mới được xem, thay đổi và gửi riêng cho từng thành viên.</div>`}
     `;
   }
 
@@ -2917,7 +2974,7 @@ function openFunction(fnId) {
 // ==================== 7. KHỞI TẠO LỚP & NĂM HỌC MỚI + SAO CHÉP 100% ====================
 function openNewSchoolYearModal() {
   if (authSession.level !== "admin") {
-    showToast("Vui lòng mở khóa mã PIN GVCN (202607) trước khi khởi tạo lớp mới!");
+    showToast("Vui lòng mở khóa quyền GVCN trước khi khởi tạo lớp mới!");
     openPinOrLockModal();
     return;
   }
@@ -3118,6 +3175,7 @@ function applyNewSchoolYearSetup() {
 }
 
 function exportFullBackupJSON() {
+  if (authSession.level !== "admin") { showToast("Chỉ GVCN mới có quyền sao lưu dữ liệu hồ sơ lớp!"); return; }
   const cls = state.className || "12A07";
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8;" });
   const a = document.createElement("a");
@@ -3156,6 +3214,7 @@ function importFullBackupJSON(event) {
 }
 
 function openCloneToNewAccountModal() {
+  if (authSession.level !== "admin") { showToast("Chỉ GVCN mới có quyền xuất bản sao dữ liệu lớp!"); return; }
   document.getElementById("genModalTitle").textContent = "📦 Sao Chép 100% Sổ Sang Tài Khoản Mới (index.html)";
   document.getElementById("genModalBody").innerHTML = `
     <div class="alert-note info" style="margin-bottom:12px;">
@@ -3239,7 +3298,10 @@ function renderProfilesTable() {
 
   const list = state.students.filter(s => {
     if (gFilter !== "ALL" && s.group !== gFilter) return false;
-    if (q && !removeVietnameseTones(`${s.name} ${s.id} ${s.dad} ${s.mom} ${s.address}`).includes(q)) return false;
+    const searchable = isAdmin
+      ? `${s.name} ${s.id} ${s.group} ${s.role} ${s.combo} ${s.target} ${s.dad} ${s.mom} ${s.address}`
+      : `${s.name} ${s.id} ${s.group} ${s.role}`;
+    if (q && !removeVietnameseTones(searchable).includes(q)) return false;
     return true;
   });
 
@@ -3248,12 +3310,15 @@ function renderProfilesTable() {
       <td>${s.stt}</td>
       <td><code>${s.id}</code></td>
       <td><b>${s.name}</b></td>
-      <td>${s.dob}</td>
+      <td>${isAdmin ? s.dob : `<span style="color:var(--muted)">🔒 Riêng GVCN</span>`}</td>
       <td>${s.group}</td>
       <td>${s.role !== "Thành viên" ? `<span class="badge badge-teal">${s.role}</span>` : "Thành viên"}</td>
-      <td><span class="badge badge-navy">${s.combo}</span> <small>${s.target}</small></td>
+      <td>${isAdmin ? `<span class="badge badge-navy">${s.combo}</span> <small>${s.target}</small>` : `<span style="color:var(--muted)">🔒 Riêng GVCN</span>`}</td>
       <td>${isAdmin ? `${s.phone}<br><small style="color:var(--muted)">Bố: ${s.dad}</small>` : `<span style="color:var(--muted)">🔒 Riêng GVCN</span>`}</td>
-      <td><button class="btn btn-sm btn-outline" onclick="openStudentModal('${s.id}')">Chi tiết</button></td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm btn-outline" onclick="openStudentModal('${s.id}')">Chi tiết</button>
+        ${isAdmin ? `<button class="btn btn-sm btn-teal" onclick="openEditStudentCareerModal('${s.id}')">✏️ Sửa</button>` : ""}
+      </td>
     </tr>
   `).join("");
 }
@@ -3267,20 +3332,92 @@ function openStudentModal(stuId) {
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.93rem; line-height:1.7;">
       <div><b>Họ và tên:</b> ${s.name}</div>
       <div><b>Tổ / Chức vụ:</b> ${s.group} • ${s.role}</div>
-      <div><b>Ngày sinh / Giới tính:</b> ${s.dob} (${s.gender})</div>
-      <div><b>Tổ hợp thi ĐH:</b> <span class="badge badge-navy">${s.combo}</span></div>
-      <div style="grid-column:1/-1;"><b>Nguyện vọng & Trường:</b> ${s.target}</div>
-      <div><b>Khu vực & Tài chính:</b> ${s.region} (${s.finance})</div>
-      <div><b>SĐT cá nhân HS:</b> ${isAdmin ? s.phone : "🔒 Chỉ GVCN xem"}</div>
-      <div style="grid-column:1/-1;"><b>Địa chỉ hiện nay:</b> ${isAdmin ? s.address : s.address.split(",").slice(-2).join(",")}</div>
+      <div><b>Giới tính:</b> ${s.gender}</div>
+      <div><b>Ngày sinh:</b> ${isAdmin ? s.dob : `<span style="color:var(--muted)">🔒 Chỉ GVCN xem</span>`}</div>
+      <div><b>Tổ hợp thi ĐH:</b> ${isAdmin ? `<span class="badge badge-navy">${s.combo}</span>` : `<span style="color:var(--muted)">🔒 Chỉ GVCN xem</span>`}</div>
+      <div><b>Khu vực & Tài chính:</b> ${isAdmin ? `${s.region} (${s.finance})` : `<span style="color:var(--muted)">🔒 Chỉ GVCN xem</span>`}</div>
+      <div style="grid-column:1/-1;"><b>Nguyện vọng & Trường:</b> ${isAdmin ? s.target : `<span style="color:var(--muted)">🔒 Chỉ GVCN xem</span>`}</div>
+      <div><b>SĐT cá nhân HS:</b> ${isAdmin ? s.phone : `<span style="color:var(--muted)">🔒 Chỉ GVCN xem</span>`}</div>
+      <div style="grid-column:1/-1;"><b>Địa chỉ hiện nay:</b> ${isAdmin ? s.address : `<span style="color:var(--muted)">🔒 Chỉ GVCN xem</span>`}</div>
       <div style="grid-column:1/-1; background:#f8fafc; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
         ${isAdmin
           ? `<b>Thông tin Gia đình (Bảo mật GVCN):</b><br>• <b>Bố:</b> ${s.dad}<br>• <b>Mẹ:</b> ${s.mom}<br>• <b>Ghi chú hoàn cảnh:</b> ${s.family}`
-          : `<i>Thông tin chi tiết số điện thoại Bố/Mẹ và hoàn cảnh gia đình được ẩn bảo mật với chế độ hiện tại.</i>`}
+          : `<i>🔒 Mọi thông tin riêng tư (ngày sinh, tổ hợp thi, nguyện vọng ĐH, tài chính, SĐT, địa chỉ và thông tin gia đình) được bảo mật tuyệt đối — chỉ GVCN Cô Lê Thị Bích Huyền mới xem được.</i>`}
       </div>
+      ${isAdmin ? `
+        <div style="grid-column:1/-1; display:flex; justify-content:flex-end; margin-top:4px;">
+          <button class="btn btn-sm btn-teal" onclick="closeModal('studentModal'); openEditStudentCareerModal('${s.id}')">✏️ Cập nhật Tổ hợp thi & Nguyện vọng</button>
+        </div>
+      ` : ""}
     </div>
   `;
   document.getElementById("studentModal").classList.add("open");
+}
+
+function openEditStudentCareerModal(stuId) {
+  if (authSession.level !== "admin") { showToast("Chỉ GVCN mới có quyền cập nhật thông tin riêng tư của học sinh!"); return; }
+  const s = state.students.find(x => x.id === stuId);
+  if (!s) return;
+  const ac = state.academics.find(x => x.id === stuId);
+  document.getElementById("genModalTitle").textContent = `✏️ Cập Nhật Tổ Hợp & Nguyện Vọng: ${s.name}`;
+  document.getElementById("genModalBody").innerHTML = `
+    <div class="form-grid" style="margin-bottom:10px;">
+      <div>
+        <label>Tổ hợp xét tuyển ĐH</label>
+        <input type="text" id="edStuCombo" value="${s.combo || ''}" placeholder="VD: A00, C01, D01...">
+      </div>
+      <div>
+        <label>Khu vực dự kiến</label>
+        <input type="text" id="edStuRegion" value="${s.region || ''}" placeholder="VD: TP.HCM / Miền Trung">
+      </div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label>Nguyện vọng ngành & Trường mục tiêu</label>
+      <textarea id="edStuTarget" rows="2">${s.target || ''}</textarea>
+    </div>
+    <div class="form-grid" style="margin-bottom:10px;">
+      <div>
+        <label>Khả năng tài chính gia đình</label>
+        <input type="text" id="edStuFinance" value="${s.finance || ''}" placeholder="VD: 3-5 triệu/tháng">
+      </div>
+      <div>
+        <label>Phân loại hỗ trợ học tập</label>
+        <select id="edStuTag">
+          <option ${(ac?.groupTag || 'Ổn định') === 'Ổn định' ? 'selected' : ''}>Ổn định</option>
+          <option ${(ac?.groupTag || '') === 'Cần tư vấn' ? 'selected' : ''}>Cần tư vấn</option>
+          <option ${(ac?.groupTag || '') === 'Cần cải thiện' ? 'selected' : ''}>Cần cải thiện</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <label>Môn cần hỗ trợ</label>
+      <input type="text" id="edStuWeak" value="${ac?.weak || 'Không'}">
+    </div>
+    <div>
+      <label>Ghi chú hoàn cảnh / lưu ý riêng của GVCN</label>
+      <input type="text" id="edStuFamily" value="${s.family || ''}">
+    </div>
+  `;
+  const btn = document.getElementById("genModalSubmitBtn");
+  btn.textContent = "💾 Lưu cập nhật";
+  btn.onclick = () => {
+    s.combo = document.getElementById("edStuCombo").value.trim() || s.combo;
+    s.region = document.getElementById("edStuRegion").value.trim() || s.region;
+    s.target = document.getElementById("edStuTarget").value.trim() || s.target;
+    s.finance = document.getElementById("edStuFinance").value.trim() || s.finance;
+    s.family = document.getElementById("edStuFamily").value.trim() || s.family;
+    if (ac) {
+      ac.combo = s.combo;
+      ac.target = s.target;
+      ac.groupTag = document.getElementById("edStuTag").value;
+      ac.weak = document.getElementById("edStuWeak").value.trim() || "Không";
+    }
+    saveState();
+    closeModal("genericFormModal");
+    if (activeFunctionId) openFunction(activeFunctionId);
+    showToast(`Đã cập nhật tổ hợp & nguyện vọng cho em ${s.name}!`);
+  };
+  document.getElementById("genericFormModal").classList.add("open");
 }
 
 function openBcsEvalModal(idx) {
@@ -3981,15 +4118,31 @@ async function sendAiQuestion() {
   const input = document.getElementById("aiUserQuestion");
   const q = input.value.trim();
   if (!q) return;
-  const stu = state.students.find(s => s.id === selectedCareerStuId) || state.students[0];
+  const isAdmin = authSession.level === "admin";
+  let profileLabel, combo, target, region, finance;
+
+  if (isAdmin) {
+    const stu = state.students.find(s => s.id === selectedCareerStuId) || state.students[0];
+    profileLabel = stu.name;
+    combo = stu.combo;
+    target = stu.target;
+    region = stu.region;
+    finance = stu.finance;
+  } else {
+    profileLabel = "em";
+    combo = document.getElementById("selfAiCombo")?.value.trim() || "A00";
+    target = document.getElementById("selfAiTarget")?.value.trim() || "Ngành học em đang cân nhắc";
+    region = document.getElementById("selfAiRegion")?.value || "Miền Trung / TP.HCM";
+    finance = document.getElementById("selfAiFinance")?.value || "3-5 triệu/tháng";
+  }
+
   aiChatHistory.push({ sender: "user", text: q });
   input.value = "";
-  openFunction("fn-career-ai");
 
-  const reply = `<b>Gợi ý định hướng cho ${stu.name} (Tổ hợp ${stu.combo}):</b><br>
-  • <b>Nguyện vọng mục tiêu:</b> ${stu.target} (Khu vực ${stu.region}, mức chi phí ${stu.finance}).<br>
-  • <b>Chiến lược 5 nguyện vọng (2-2-1):</b> Đặt 2 nguyện vọng yêu thích nhất ở nhóm trường top đầu khu vực ${stu.region}; 2 nguyện vọng vừa sức ở các trường công lập có điểm chuẩn ổn định (như ĐH SPKT Đà Nẵng, ĐH Kinh tế Đà Nẵng, ĐH Quy Nhơn, ĐH Công Thương TP.HCM); và 1 nguyện vọng an toàn chắc chắn trúng tuyển.<br>
-  • <b>Lưu ý thực tế:</b> Em nên làm thêm bài trắc nghiệm Holland ở cột bên trái và đối chiếu đề án tuyển sinh chính thức của từng trường để tối ưu phương thức xét tuyển học bạ + thi tốt nghiệp THPT.`;
+  const reply = `<b>Gợi ý định hướng cho ${profileLabel} (Tổ hợp ${combo}):</b><br>
+  • <b>Nguyện vọng mục tiêu:</b> ${target} (Khu vực ${region}, mức chi phí ${finance}).<br>
+  • <b>Chiến lược 5 nguyện vọng (2-2-1):</b> Đặt 2 nguyện vọng yêu thích nhất ở nhóm trường top đầu khu vực ${region}; 2 nguyện vọng vừa sức ở các trường công lập có điểm chuẩn ổn định (như ĐH SPKT Đà Nẵng, ĐH Kinh tế Đà Nẵng, ĐH Quy Nhơn, ĐH Công Thương TP.HCM); và 1 nguyện vọng an toàn chắc chắn trúng tuyển.<br>
+  • <b>Lưu ý thực tế 2027:</b> Em nên làm thêm bài trắc nghiệm Holland ở cột bên trái và đối chiếu đề án tuyển sinh chính thức 2027 của từng trường để tối ưu phương thức xét tuyển (tối đa 3 phương thức/ngành).`;
 
   aiChatHistory.push({ sender: "bot", text: reply });
   openFunction("fn-career-ai");
@@ -4435,6 +4588,22 @@ function updateUserPin(idx) {
   saveState();
   openFunction("fn-pins");
   showToast("Đã cập nhật mã PIN mới!");
+}
+
+function copyPrivatePinMessage(idx) {
+  if (authSession.level !== "admin") return;
+  const p = state.pins[idx];
+  if (!p) return;
+  const cls = state.className || "12A07";
+  const appUrl = window.location.href.split("#")[0];
+  const msg = `🔐 THÔNG TIN PHÂN QUYỀN RIÊNG TƯ – SỔ CHỦ NHIỆM LỚP ${cls}\n` +
+    `• Thành viên: ${p.name}\n` +
+    `• Vai trò: ${p.role}\n` +
+    `• Phạm vi được phân quyền: ${p.scope}\n` +
+    `• Mã PIN đăng nhập riêng: ${p.pin}\n` +
+    `• Link mở Sổ: ${appUrl}\n` +
+    `⚠️ Lưu ý: Em giữ kín mã PIN này, không chia sẻ cho người khác nhé!`;
+  copyTextSafe(msg, `Đã copy tin nhắn gửi riêng mã PIN cho ${p.name}!`);
 }
 
 // Pháo hoa & Định dạng ngày
